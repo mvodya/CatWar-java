@@ -7,32 +7,18 @@ import com.gentelmen.catwar.screens.MenuScreen;
 import com.gentelmen.catwar.screens.GameScreen;
 
 /**
- * The most important class, engaged in switching screens and other important matters (probably)
+ * Самый главный класс, занимается переключением окон и прочими важными вещяим (надеюсь)
  */
 public class CatWarGame extends Game {
-	/* Instances of the window that can be displayed in the game */
-	Screen bootScreen;
-	Screen menuScreen;
-	Screen gameScreen;
+
 
 	@Override
 	public void create () {
-		// Create screens instances
-		bootScreen = new BootScreen();
-		menuScreen = new MenuScreen();
-		gameScreen = new GameScreen();
-
-		setScreen(gameScreen); // TODO: not yet invented :P
-	}
-
-	@Override
-	public void render () {
+		setScreen(new GameScreen(this)); // TODO: not yet invented :P
 	}
 	
 	@Override
 	public void dispose () {
-		bootScreen.dispose();
-		menuScreen.dispose();
-		gameScreen.dispose();
+
 	}
 }

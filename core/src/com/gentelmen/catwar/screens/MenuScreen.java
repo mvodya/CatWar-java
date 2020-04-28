@@ -1,11 +1,12 @@
 package com.gentelmen.catwar.screens;
 
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.ScreenAdapter;
 
 /**
- * Displays the main start menu of the game
+ * Отображение главного меню игры
  */
-public class MenuScreen implements Screen {
+public class MenuScreen extends ScreenAdapter {
     @Override
     public void show() {
 

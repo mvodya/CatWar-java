@@ -1,11 +1,11 @@
 package com.gentelmen.catwar.screens;
 
-import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.ScreenAdapter;
 
 /**
- * Displays the <s>fun</s> boot logo on application startup
+ * Отображение <s>прикольного</s> логотипа при старте программы
  */
-public class BootScreen implements Screen {
+public class BootScreen extends ScreenAdapter {
     @Override
     public void show() {
 
