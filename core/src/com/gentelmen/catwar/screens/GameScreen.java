@@ -4,8 +4,13 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.PerspectiveCamera;
+import com.badlogic.gdx.graphics.g3d.Environment;
 import com.badlogic.gdx.graphics.g3d.ModelBatch;
+import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
+import com.badlogic.gdx.graphics.g3d.environment.DirectionalLight;
+import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
 import com.gentelmen.catwar.CatWarGame;
+import com.gentelmen.catwar.map.GameMap;
 
 /**
  * Отображение и управление игровым процессом на игровой карте
@@ -15,8 +20,14 @@ public class GameScreen extends ScreenAdapter {
 
     // Игровая камера, следящая за игроком
     public PerspectiveCamera camera;
+    public CameraInputController camController;
+    // Освещение / окружение
+    public Environment environment;
     // Группа 3D моделей (для отрисоки)
     public ModelBatch modelBatch;
+
+    // Игровая карта
+    GameMap gameMap;
 
     public GameScreen(CatWarGame game) {
         this.game = game;
@@ -31,7 +42,17 @@ public class GameScreen extends ScreenAdapter {
         camera.near = 1f;
         camera.far = 300f;
         camera.update();
+        camController = new CameraInputController(camera);
+        Gdx.input.setInputProcessor(camController);
 
+        environment = new Environment();
+        environment.set(new ColorAttribute(ColorAttribute.AmbientLight, 0.4f, 0.4f, 0.4f, 1f));
+        environment.add(new DirectionalLight().set(0.8f, 0.8f, 0.8f, -1f, -0.8f, -0.2f));
+
+        // Создаем карту
+        gameMap = new GameMap();
+        gameMap.Generate();
+        gameMap.Caching();
     }
 
     @Override
@@ -45,6 +66,7 @@ public class GameScreen extends ScreenAdapter {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
 
         modelBatch.begin(camera);
+        modelBatch.render(gameMap.getCache(), environment);
         //modelBatch.render(...);
         modelBatch.end();
     }
