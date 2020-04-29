@@ -19,15 +19,20 @@ public class GameMap {
     private Array<ModelInstance> instances = new Array<ModelInstance>();
     private ModelCache cache;
 
+    private GameMapData gameMapData;
+
     public GameMap() {
         // TODO: Подготовка массивов карт
         modelBuilder = new ModelBuilder();
+
+        gameMapData = new GameMapData();
+        gameMapData.LoadData();
     }
 
     public void Generate() {
         // TODO: Генерация карты
-        for(int z = 0; z < 100; z++) {
-            for (int x = 0; x < 100; x++) {
+        for(int z = 0; z < 50; z++) {
+            for (int x = 0; x < 50; x++) {
                 GenerateLandscape(x, z);
                 GenerateBuildingsAndRoads(x, z);
                 GenerateSpecialBuildings(x, z);
@@ -45,13 +50,24 @@ public class GameMap {
 
     private void GenerateLandscape(int x, int z) {
         // TODO: Генерация ландшафта
-        ModelBuilder modelBuilder = new ModelBuilder();
-        Model model = modelBuilder.createBox(0.5f, 0.5f, 0.5f,
-                new Material(ColorAttribute.createDiffuse(Color.LIGHT_GRAY)),
-                VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
-        ModelInstance instance = new ModelInstance(model);
-        instance.transform.setToTranslation(x * 2, 0, z * 2);
-        instances.add(instance);
+        if (gameMapData.landscape[x][z] == 1) {
+            ModelBuilder modelBuilder = new ModelBuilder();
+            Model model = modelBuilder.createBox(5f, 5f, 5f,
+                    new Material(ColorAttribute.createDiffuse(new Color(0.35f, 0.35f, 0.35f, 1))),
+                    VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
+            ModelInstance instance = new ModelInstance(model);
+            instance.transform.setToTranslation(x * 5, 0, z * 5);
+            instances.add(instance);
+        }
+        if (gameMapData.landscape[x][z] == 4) {
+            ModelBuilder modelBuilder = new ModelBuilder();
+            Model model = modelBuilder.createBox(5f, 5f, 5f,
+                    new Material(ColorAttribute.createDiffuse(new Color(0.29f, 0.35f, 0.52f, 1))),
+                    VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
+            ModelInstance instance = new ModelInstance(model);
+            instance.transform.setToTranslation(x * 5, -5, z * 5);
+            instances.add(instance);
+        }
     }
 
     private void GenerateBuildingsAndRoads(int x, int y) {
