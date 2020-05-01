@@ -74,22 +74,24 @@ public class GameMap {
         }
     }
 
-    private void GenerateBuildingsAndRoads(int x, int y) {
+    private void GenerateBuildingsAndRoads(int x, int z) {
         // TODO: Генерация простых коробочных зданий и дорог
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                float height = random.nextInt(3) + 1;
-                Model model = modelBuilder.createBox(1f, height, 1f,
-                        new Material(ColorAttribute.createDiffuse(new Color(0.55f, 0.55f, 0.55f, 1))),
-                        VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
-                ModelInstance instance = new ModelInstance(model);
-                instance.transform.setToTranslation(x*5 + i*1.8f, height/2 + 2.5f, y*5 + j*1.8f);
-                instances.add(instance);
+        if (gameMapData.buildings[x][z] == 1) {
+            for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                    float height = random.nextInt(3) + 1;
+                    Model model = modelBuilder.createBox(1f, height, 1f,
+                            new Material(ColorAttribute.createDiffuse(new Color(0.55f, 0.55f, 0.55f, 1))),
+                            VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
+                    ModelInstance instance = new ModelInstance(model);
+                    instance.transform.setToTranslation(x * 5 + i * 1.8f - 2f, height / 2 + 2.5f, z * 5 + j * 1.8f - 2f);
+                    instances.add(instance);
+                }
             }
         }
     }
 
-    private void GenerateSpecialBuildings(int x, int y) {
+    private void GenerateSpecialBuildings(int x, int z) {
         // TODO: Генерация специальных объектов (мостов, прикольных штук и т.п.)
     }
 
