@@ -14,16 +14,20 @@ import com.badlogic.gdx.graphics.g3d.utils.MeshPartBuilder;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.utils.Array;
 
+import java.util.Random;
+
 public class GameMap {
     private ModelBuilder modelBuilder;
     private Array<ModelInstance> instances = new Array<ModelInstance>();
     private ModelCache cache;
+    private Random random;
 
     private GameMapData gameMapData;
 
     public GameMap() {
         // TODO: Подготовка массивов карт
         modelBuilder = new ModelBuilder();
+        random = new Random();
 
         gameMapData = new GameMapData();
         gameMapData.LoadData();
@@ -51,7 +55,7 @@ public class GameMap {
     private void GenerateLandscape(int x, int z) {
         // TODO: Генерация ландшафта
         if (gameMapData.landscape[x][z] == 1) {
-            ModelBuilder modelBuilder = new ModelBuilder();
+            //ModelBuilder modelBuilder = new ModelBuilder();
             Model model = modelBuilder.createBox(5f, 5f, 5f,
                     new Material(ColorAttribute.createDiffuse(new Color(0.35f, 0.35f, 0.35f, 1))),
                     VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
@@ -60,7 +64,7 @@ public class GameMap {
             instances.add(instance);
         }
         if (gameMapData.landscape[x][z] == 4) {
-            ModelBuilder modelBuilder = new ModelBuilder();
+            //ModelBuilder modelBuilder = new ModelBuilder();
             Model model = modelBuilder.createBox(5f, 5f, 5f,
                     new Material(ColorAttribute.createDiffuse(new Color(0.29f, 0.35f, 0.52f, 1))),
                     VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
@@ -72,6 +76,17 @@ public class GameMap {
 
     private void GenerateBuildingsAndRoads(int x, int y) {
         // TODO: Генерация простых коробочных зданий и дорог
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                float height = random.nextInt(3) + 1;
+                Model model = modelBuilder.createBox(1f, height, 1f,
+                        new Material(ColorAttribute.createDiffuse(new Color(0.55f, 0.55f, 0.55f, 1))),
+                        VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
+                ModelInstance instance = new ModelInstance(model);
+                instance.transform.setToTranslation(x*5 + i*1.8f, height/2 + 2.5f, y*5 + j*1.8f);
+                instances.add(instance);
+            }
+        }
     }
 
     private void GenerateSpecialBuildings(int x, int y) {
