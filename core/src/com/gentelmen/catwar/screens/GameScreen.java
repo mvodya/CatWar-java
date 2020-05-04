@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.environment.DirectionalLight;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
+import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
 import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.map.GameMap;
@@ -28,6 +29,7 @@ public class GameScreen extends ScreenAdapter {
 
     // Игровая камера, следящая за игроком
     public PerspectiveCamera camera;
+    public Vector3 cameraPivot;
     // Освещение / окружение
     public Environment environment;
     // Группа 3D моделей (для отрисоки)
@@ -63,6 +65,8 @@ public class GameScreen extends ScreenAdapter {
         camera.near = 1f;
         camera.far = 300f;
         camera.update();
+        cameraPivot = player.getPosition();
+
         Gdx.input.setInputProcessor(player);
 
         environment = new Environment();
@@ -93,7 +97,8 @@ public class GameScreen extends ScreenAdapter {
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
 
-        camera.position.set(player.getPosition().x + 8f, player.getPosition().y + 8f, player.getPosition().z + 8f);
+        cameraPivot = cameraPivot.lerp(player.getPosition(), cameraPivot.dst(player.getPosition()) * delta * 2f);
+        camera.position.set(cameraPivot.x + 8f, 15f, cameraPivot.z + 8f);
         camera.lookAt(player.getPosition());
         camera.update();
 
