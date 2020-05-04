@@ -6,16 +6,27 @@ import com.badlogic.gdx.graphics.g3d.Material;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
+import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class Triship extends Entity {
+    protected Vector3 controlDirection;
+    protected float speed;
 
-    public Triship(GameScreen gameScreen, float health) {
+    public Triship(GameScreen gameScreen, float health, float speed) {
         super(gameScreen, health);
+        controlDirection = new Vector3();
+        this.speed = speed;
     }
 
     @Override
     public boolean tick(float delta) {
+        Vector3 position = getPosition();
+        controlDirection = controlDirection.nor().scl(delta * speed);
+        position.add(controlDirection);
+        instance.transform.setToTranslation(position);
+
+        controlDirection = new Vector3(0, 0, 0);
         return super.tick(delta);
     }
 

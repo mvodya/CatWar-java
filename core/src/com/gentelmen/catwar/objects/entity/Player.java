@@ -12,31 +12,27 @@ public class Player extends Triship implements InputProcessor {
     boolean moveRight = false;
 
     public Player(GameScreen gameScreen) {
-        super(gameScreen, 6);
+        super(gameScreen, 6, 10);
     }
 
     @Override
     public boolean tick(float delta) {
-        Vector3 position = getPosition();
-
         if (moveUp) {
-            position.x -= delta * 5;
-            position.z -= delta * 5;
+            controlDirection.x += -1;
+            controlDirection.z += -1;
         }
         if (moveDown) {
-            position.x += delta * 5;
-            position.z += delta * 5;
+            controlDirection.x += 1;
+            controlDirection.z += 1;
         }
         if (moveRight) {
-            position.x += delta * 5;
-            position.z -= delta * 5;
+            controlDirection.x += 1;
+            controlDirection.z += -1;
         }
         if (moveLeft) {
-            position.x -= delta * 5;
-            position.z += delta * 5;
+            controlDirection.x += -1;
+            controlDirection.z += 1;
         }
-
-        instance.transform.setToTranslation(position);
 
         return super.tick(delta);
     }
