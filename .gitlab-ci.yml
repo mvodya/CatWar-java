@@ -11,6 +11,7 @@ pages:
     - 'gradle --build-cache html:dist'
     - 'ls -la'
     - 'pwd'
+    - 'cp -R html/build/dist public'
   environment:
     name: test
     url: http://gentelmens.s.frogling.com/catwar-java
