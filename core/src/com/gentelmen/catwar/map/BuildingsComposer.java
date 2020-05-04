@@ -16,7 +16,7 @@ public class BuildingsComposer extends MapComposer {
     public Array<ModelInstance> generate(int x, int z) {
         Array<ModelInstance> instances = new Array<ModelInstance>();
         // TODO: Генерация простых коробочных зданий и дорог
-        if (map[x][z] == 1) {
+        if (map[x][z] == 2) {
             for (int i = 0; i < 3; i++) {
                 for (int j = 0; j < 3; j++) {
                     float height = random.nextInt(3) + 1;

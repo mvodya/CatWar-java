@@ -11,14 +11,14 @@ import com.badlogic.gdx.utils.Array;
 public class LandscapeComposer extends MapComposer {
 
     public LandscapeComposer() {
-        super("mapdata/mp_landscape_data.txt");
+        super("mapdata/mp_buildings_data.txt");
     }
 
     @Override
     public Array<ModelInstance> generate(int x, int z) {
         Array<ModelInstance> instances = new Array<ModelInstance>();
         // TODO: Генерация ландшафта
-        if (map[x][z] == 1) {
+        if (map[x][z] == 1 || map[x][z] == 2) {
             Model model = modelBuilder.createBox(5f, 5f, 5f,
                     new Material(ColorAttribute.createDiffuse(new Color(0.35f, 0.35f, 0.35f, 1))),
                     VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
