@@ -10,6 +10,11 @@ public class Player extends Triship implements InputProcessor {
     boolean moveDown = false;
     boolean moveRight = false;
 
+    public void Player() {
+        maxHealth = 6;
+        health = maxHealth;
+    }
+
     @Override
     public boolean tick(float delta) {
         Vector3 position = getPosition();
