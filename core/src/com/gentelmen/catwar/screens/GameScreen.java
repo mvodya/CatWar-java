@@ -6,13 +6,19 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.PerspectiveCamera;
 import com.badlogic.gdx.graphics.g3d.Environment;
 import com.badlogic.gdx.graphics.g3d.ModelBatch;
+import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.environment.DirectionalLight;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
+import com.badlogic.gdx.utils.Array;
 import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.map.GameMap;
+import com.gentelmen.catwar.objects.GameObject;
+import com.gentelmen.catwar.objects.entity.Player;
 import com.gentelmen.catwar.ui.DebugUI;
 import com.gentelmen.catwar.ui.GameUI;
+
+import java.util.Iterator;
 
 /**
  * Отображение и управление игровым процессом на игровой карте
@@ -22,7 +28,6 @@ public class GameScreen extends ScreenAdapter {
 
     // Игровая камера, следящая за игроком
     public PerspectiveCamera camera;
-    public CameraInputController camController;
     // Освещение / окружение
     public Environment environment;
     // Группа 3D моделей (для отрисоки)
@@ -35,21 +40,28 @@ public class GameScreen extends ScreenAdapter {
     GameUI gameUI;
     DebugUI debugUI;
 
+    // Массив игровых объектов
+    public Array<GameObject> gameObjects = new Array<GameObject>();
+    public Player player;
+
     public GameScreen(CatWarGame game) {
         this.game = game;
 
         modelBatch = new ModelBatch();
 
+        // Создаем игрока
+        player = new Player();
+        gameObjects.add(player);
+
         // Создаем камеру
         // TODO: Вытащить в отдельный класс
         camera = new PerspectiveCamera(67, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        camera.position.set(10f, 10f, 10f);
-        camera.lookAt(0,0,0);
+        camera.position.set(player.getPosition().x + 8f, player.getPosition().y + 8f, player.getPosition().z + 8f);
+        camera.lookAt(player.getPosition());
         camera.near = 1f;
         camera.far = 300f;
         camera.update();
-        camController = new CameraInputController(camera);
-        Gdx.input.setInputProcessor(camController);
+        Gdx.input.setInputProcessor(player);
 
         environment = new Environment();
         environment.set(new ColorAttribute(ColorAttribute.AmbientLight, 0.4f, 0.4f, 0.4f, 1f));
@@ -74,18 +86,36 @@ public class GameScreen extends ScreenAdapter {
 
     @Override
     public void render(float delta) {
+        tick(delta);
+
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
 
+        camera.position.set(player.getPosition().x + 8f, player.getPosition().y + 8f, player.getPosition().z + 8f);
+        camera.lookAt(player.getPosition());
         camera.update();
 
         modelBatch.begin(camera);
         modelBatch.render(gameMap.getCache(), environment);
-        //modelBatch.render(...);
+        for(GameObject object : gameObjects) {
+            modelBatch.render(object.getInstance(), environment);
+        }
         modelBatch.end();
 
         gameUI.render(delta);
         debugUI.render(delta);
+    }
+
+    void tick(float delta) {
+        GameObject object;
+        Iterator<GameObject> objectIterator = gameObjects.iterator();
+        while (objectIterator.hasNext()) {
+            object = objectIterator.next();
+            if (!object.tick(delta)) {
+                object.dispose();
+                objectIterator.remove();
+            }
+        }
     }
 
     @Override
