@@ -11,6 +11,8 @@ import com.badlogic.gdx.graphics.g3d.environment.DirectionalLight;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
 import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.map.GameMap;
+import com.gentelmen.catwar.ui.DebugUI;
+import com.gentelmen.catwar.ui.GameUI;
 
 /**
  * Отображение и управление игровым процессом на игровой карте
@@ -28,6 +30,10 @@ public class GameScreen extends ScreenAdapter {
 
     // Игровая карта
     GameMap gameMap;
+
+    // Интерфейс
+    GameUI gameUI;
+    DebugUI debugUI;
 
     public GameScreen(CatWarGame game) {
         this.game = game;
@@ -53,6 +59,12 @@ public class GameScreen extends ScreenAdapter {
         gameMap = new GameMap();
         gameMap.Generate();
         gameMap.Caching();
+
+        // Инициализируем интерфейс
+        gameUI = new GameUI();
+        gameUI.setup(this, gameMap);
+        debugUI = new DebugUI();
+        debugUI.setup(this, gameMap);
     }
 
     @Override
@@ -69,6 +81,9 @@ public class GameScreen extends ScreenAdapter {
         modelBatch.render(gameMap.getCache(), environment);
         //modelBatch.render(...);
         modelBatch.end();
+
+        gameUI.render(delta);
+        debugUI.render(delta);
     }
 
     @Override
