@@ -9,13 +9,16 @@ import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
+import com.gentelmen.catwar.screens.GameScreen;
 
 public class GameObject {
     private boolean alive = true;
+    protected GameScreen gameScreen;
     protected Model model;
     protected ModelInstance instance;
 
-    public GameObject() {
+    public GameObject(GameScreen gameScreen) {
+        this.gameScreen = gameScreen;
         setup();
     }
 

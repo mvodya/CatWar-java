@@ -1,12 +1,20 @@
 package com.gentelmen.catwar.objects.entity;
 
 import com.gentelmen.catwar.objects.GameObject;
+import com.gentelmen.catwar.screens.GameScreen;
 
 public class Entity extends GameObject {
-    protected float maxHealth;
-    protected float health;
+    private float maxHealth;
+    private float health;
+
+    public Entity(GameScreen gameScreen, float health) {
+        super(gameScreen);
+        maxHealth = health;
+        this.health = health;
+    }
 
     public float getHealth() { return health; }
+    public float getMaxHealth() { return maxHealth; }
 
     public void setHealth(float value) {
         health = value;

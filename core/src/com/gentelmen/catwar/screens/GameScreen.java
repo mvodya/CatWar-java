@@ -37,8 +37,10 @@ public class GameScreen extends ScreenAdapter {
     GameMap gameMap;
 
     // Интерфейс
-    GameUI gameUI;
-    DebugUI debugUI;
+    public GameUI gameUI;
+    public DebugUI debugUI;
+    // Включен ли режим debug?
+    public boolean debugMode = true; // TODO: Временно включен по умолчанию
 
     // Массив игровых объектов
     public Array<GameObject> gameObjects = new Array<GameObject>();
@@ -50,7 +52,7 @@ public class GameScreen extends ScreenAdapter {
         modelBatch = new ModelBatch();
 
         // Создаем игрока
-        player = new Player();
+        player = new Player(this);
         gameObjects.add(player);
 
         // Создаем камеру
@@ -103,7 +105,7 @@ public class GameScreen extends ScreenAdapter {
         modelBatch.end();
 
         gameUI.render(delta);
-        debugUI.render(delta);
+        if(debugMode) debugUI.render(delta);
     }
 
     void tick(float delta) {
