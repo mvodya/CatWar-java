@@ -1,0 +1,26 @@
+image: gradle:alpine
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+before_script:
+  - export GRADLE_USER_HOME=`pwd`/.gradle
+
+pages:
+  script:
+    - 'gradle --build-cache html:dist'
+  environment:
+    name: test
+    url: http://gentelmens.s.frogling.com/catwar-java
+  artifacts:
+    paths:
+      - html/build/dist
+    expire_in: 1 hrs
+  only:
+    - master
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: pull
+    paths:
+      - .gradle
+
