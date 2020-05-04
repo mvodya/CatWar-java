@@ -9,15 +9,13 @@ before_script:
 pages:
   script:
     - 'gradle --build-cache html:dist'
-    - 'ls -la'
-    - 'pwd'
-    - 'cp -R html/build/dist public'
+    - 'mv -R html/build/dist public'
   environment:
     name: test
     url: http://gentelmens.s.frogling.com/catwar-java
   artifacts:
     paths:
-      - 'html/build/dist'
+      - public
     expire_in: 1 hrs
   only:
     - master
