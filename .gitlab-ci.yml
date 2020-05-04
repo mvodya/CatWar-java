@@ -9,7 +9,7 @@ before_script:
 pages:
   script:
     - 'gradle --build-cache html:dist'
-    - 'mv -R html/build/dist public'
+    - 'mv html/build/dist public'
   environment:
     name: test
     url: http://gentelmens.s.frogling.com/catwar-java
