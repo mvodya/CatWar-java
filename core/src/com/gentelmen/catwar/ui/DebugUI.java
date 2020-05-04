@@ -8,7 +8,8 @@ public class DebugUI extends UI {
     CharSequence str;
 
     public DebugUI() {
-        standartFont = new BitmapFont();
+        standartFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
+        standartFont.getData().setScale(1);
     }
 
     @Override
