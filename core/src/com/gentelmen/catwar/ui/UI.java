@@ -1,5 +1,6 @@
 package com.gentelmen.catwar.ui;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.gentelmen.catwar.map.GameMap;
@@ -23,4 +24,8 @@ public abstract class UI {
     }
 
     public void draw(float delta) {}
+
+    public void resize(int width, int height) {
+        batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
+    }
 }

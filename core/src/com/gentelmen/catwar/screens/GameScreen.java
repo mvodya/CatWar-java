@@ -77,6 +77,8 @@ public class GameScreen extends ScreenAdapter {
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
 
+        camera.update();
+
         modelBatch.begin(camera);
         modelBatch.render(gameMap.getCache(), environment);
         //modelBatch.render(...);
@@ -88,7 +90,11 @@ public class GameScreen extends ScreenAdapter {
 
     @Override
     public void resize(int width, int height) {
+        camera.viewportWidth = width;
+        camera.viewportHeight = height;
 
+        gameUI.resize(width, height);
+        debugUI.resize(width, height);
     }
 
     @Override
