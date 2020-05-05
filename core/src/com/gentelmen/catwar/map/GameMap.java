@@ -1,5 +1,6 @@
 package com.gentelmen.catwar.map;
 
+import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.g3d.ModelCache;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.utils.Array;
@@ -11,10 +12,10 @@ public class GameMap {
     private LandscapeComposer landscape;
     private BuildingsComposer buildings;
 
-    public GameMap() {
+    public GameMap(AssetManager assetManager) {
         // TODO: Подготовка массивов карт
-        landscape = new LandscapeComposer();
-        buildings = new BuildingsComposer();
+        landscape = new LandscapeComposer(assetManager);
+        buildings = new BuildingsComposer(assetManager);
     }
 
     public void Generate() {

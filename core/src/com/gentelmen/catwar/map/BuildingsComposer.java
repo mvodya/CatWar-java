@@ -1,5 +1,6 @@
 package com.gentelmen.catwar.map;
 
+import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.VertexAttributes;
 import com.badlogic.gdx.graphics.g3d.Material;
@@ -10,7 +11,7 @@ import com.badlogic.gdx.utils.Array;
 
 public class BuildingsComposer extends MapComposer {
 
-    public BuildingsComposer() { super("mapdata/mp_data.txt"); }
+    public BuildingsComposer(AssetManager assetManager) { super("mapdata/mp_data.txt", assetManager); }
 
     @Override
     public Array<ModelInstance> generate(int x, int z) {

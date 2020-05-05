@@ -1,10 +1,12 @@
 package com.gentelmen.catwar.map;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.utils.Array;
+import com.gentelmen.catwar.screens.GameScreen;
 
 import java.util.Random;
 
@@ -12,13 +14,15 @@ public class MapComposer {
     protected String dataFilePath;
     protected ModelBuilder modelBuilder;
     protected Random random;
+    protected AssetManager assetManager;
 
     protected int[][] map;
 
-    public MapComposer(String file) {
+    public MapComposer(String file, AssetManager assetManager) {
         dataFilePath = file;
         modelBuilder = new ModelBuilder();
         random = new Random();
+        this.assetManager = assetManager;
         load();
     }
 

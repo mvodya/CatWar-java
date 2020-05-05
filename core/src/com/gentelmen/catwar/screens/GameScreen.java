@@ -61,6 +61,7 @@ public class GameScreen extends ScreenAdapter {
 
         // Загрузка ассетов
         assetManager.load("models/triship.g3dj", Model.class);
+        assetManager.load("models/roads.g3dj", Model.class);
         assetManager.finishLoading();
 
         // Создаем игрока
@@ -84,7 +85,7 @@ public class GameScreen extends ScreenAdapter {
         environment.add(new DirectionalLight().set(0.8f, 0.8f, 0.8f, -1f, -0.8f, -0.2f));
 
         // Создаем карту
-        gameMap = new GameMap();
+        gameMap = new GameMap(assetManager);
         gameMap.Generate();
         gameMap.Caching();
 
