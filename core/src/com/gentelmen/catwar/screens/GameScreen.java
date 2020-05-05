@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.environment.DirectionalLight;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
 import com.gentelmen.catwar.CatWarGame;
@@ -97,7 +98,7 @@ public class GameScreen extends ScreenAdapter {
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
 
-        cameraPivot = cameraPivot.lerp(player.getPosition(), cameraPivot.dst(player.getPosition()) * delta * 2f);
+        cameraPivot = cameraPivot.lerp(player.getPosition(), MathUtils.clamp(cameraPivot.dst(player.getPosition()) * delta * 2f, 0f, 1f));
         camera.position.set(cameraPivot.x + 8f, 15f, cameraPivot.z + 8f);
         camera.lookAt(player.getPosition());
         camera.update();
