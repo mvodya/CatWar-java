@@ -3,8 +3,10 @@ package com.gentelmen.catwar.objects.entity;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.VertexAttributes;
 import com.badlogic.gdx.graphics.g3d.Material;
+import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
+import com.badlogic.gdx.graphics.g3d.model.Node;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.screens.GameScreen;
@@ -16,12 +18,13 @@ public class Triship extends Entity {
     private Vector3 velocity;
     private float friction;
 
-    public Triship(GameScreen gameScreen, float health, float speed) {
+    public Triship(GameScreen gameScreen, float health, float speed, Color color) {
         super(gameScreen, health);
         controlDirection = new Vector3();
         this.speed = speed;
         velocity = new Vector3(0, 0, 0);
         friction = 0.99f;
+        instance.materials.get(0).set(ColorAttribute.createDiffuse(color));
     }
 
     @Override
@@ -49,9 +52,7 @@ public class Triship extends Entity {
     @Override
     public void setup() {
         ModelBuilder modelBuilder = new ModelBuilder();
-        model = modelBuilder.createBox(1f, 1f, 1f,
-                new Material(ColorAttribute.createDiffuse(new Color(0.29f, 0.25f, 0.92f, 1))),
-                VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
+        model = gameScreen.assetManager.get("models/triship.g3dj", Model.class);
         instance = new ModelInstance(model);
         instance.transform.setToTranslation(10, 8, 10);
     }

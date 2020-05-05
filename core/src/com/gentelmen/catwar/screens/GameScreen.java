@@ -2,9 +2,11 @@ package com.gentelmen.catwar.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.PerspectiveCamera;
 import com.badlogic.gdx.graphics.g3d.Environment;
+import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.ModelBatch;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
@@ -49,10 +51,17 @@ public class GameScreen extends ScreenAdapter {
     public Array<GameObject> gameObjects = new Array<GameObject>();
     public Player player;
 
+    // 3D Ассеты
+    public AssetManager assetManager = new AssetManager();
+
     public GameScreen(CatWarGame game) {
         this.game = game;
 
         modelBatch = new ModelBatch();
+
+        // Загрузка ассетов
+        assetManager.load("models/triship.g3dj", Model.class);
+        assetManager.finishLoading();
 
         // Создаем игрока
         player = new Player(this);

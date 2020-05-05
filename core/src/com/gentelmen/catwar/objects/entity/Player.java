@@ -2,6 +2,7 @@ package com.gentelmen.catwar.objects.entity;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputProcessor;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.screens.GameScreen;
 
@@ -12,7 +13,7 @@ public class Player extends Triship implements InputProcessor {
     boolean moveRight = false;
 
     public Player(GameScreen gameScreen) {
-        super(gameScreen, 6, 15);
+        super(gameScreen, 6, 15, new Color(0.29f, 0.25f, 0.92f, 1));
     }
 
     @Override
