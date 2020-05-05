@@ -11,7 +11,7 @@ import com.badlogic.gdx.utils.Array;
 public class LandscapeComposer extends MapComposer {
 
     public LandscapeComposer() {
-        super("mapdata/mp_buildings_data.txt");
+        super("mapdata/mp_data.txt");
     }
 
     @Override

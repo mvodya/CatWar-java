@@ -10,7 +10,7 @@ import com.badlogic.gdx.utils.Array;
 
 public class BuildingsComposer extends MapComposer {
 
-    public BuildingsComposer() { super("mapdata/mp_buildings_data.txt"); }
+    public BuildingsComposer() { super("mapdata/mp_data.txt"); }
 
     @Override
     public Array<ModelInstance> generate(int x, int z) {
