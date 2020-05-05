@@ -13,17 +13,28 @@ public class Triship extends Entity {
     protected Vector3 controlDirection;
     protected float speed;
 
+    private Vector3 velocity;
+    private float friction;
+
     public Triship(GameScreen gameScreen, float health, float speed) {
         super(gameScreen, health);
         controlDirection = new Vector3();
         this.speed = speed;
+        velocity = new Vector3(0, 0, 0);
+        friction = 0.99f;
     }
 
     @Override
     public boolean tick(float delta) {
         Vector3 position = getPosition();
-        controlDirection = controlDirection.nor().scl(delta * speed);
-        position.add(controlDirection);
+
+        controlDirection = controlDirection.nor();
+
+        velocity.add(controlDirection);
+        velocity.scl(friction);
+        velocity.clamp(0, speed);
+
+        position.add(velocity.cpy().scl(delta));
         instance.transform.setToTranslation(position);
 
         controlDirection = new Vector3(0, 0, 0);

@@ -12,7 +12,7 @@ public class Player extends Triship implements InputProcessor {
     boolean moveRight = false;
 
     public Player(GameScreen gameScreen) {
-        super(gameScreen, 6, 10);
+        super(gameScreen, 6, 15);
     }
 
     @Override
