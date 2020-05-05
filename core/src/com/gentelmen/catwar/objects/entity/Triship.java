@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.model.Node;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
+import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.screens.GameScreen;
 
@@ -39,6 +40,8 @@ public class Triship extends Entity {
 
         position.add(velocity.cpy().scl(delta));
         instance.transform.setToTranslation(position);
+
+        instance.transform.rotate(Vector3.Z, velocity.cpy().nor());
 
         controlDirection = new Vector3(0, 0, 0);
         return super.tick(delta);
