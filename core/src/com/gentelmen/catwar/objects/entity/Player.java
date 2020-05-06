@@ -7,6 +7,8 @@ import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class Player extends Triship implements InputProcessor {
+    private int score;
+
     boolean moveUp = false;
     boolean moveLeft = false;
     boolean moveDown = false;
@@ -14,6 +16,7 @@ public class Player extends Triship implements InputProcessor {
 
     public Player(GameScreen gameScreen) {
         super(gameScreen, 6, 15, new Color(0.29f, 0.25f, 0.92f, 1));
+        score = 0;
     }
 
     @Override
@@ -120,4 +123,8 @@ public class Player extends Triship implements InputProcessor {
     public boolean scrolled(int amount) {
         return false;
     }
+
+    public int getScore() { return score; }
+
+    public void addScore(int value) { score += value; }
 }
