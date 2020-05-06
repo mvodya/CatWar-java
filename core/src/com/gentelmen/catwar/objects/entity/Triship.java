@@ -10,6 +10,8 @@ import com.badlogic.gdx.graphics.g3d.model.Node;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
+import com.gentelmen.catwar.objects.Bullet;
+import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class Triship extends Entity {
@@ -19,10 +21,18 @@ public class Triship extends Entity {
     private Vector3 velocity;
     private float friction;
 
-    public Triship(GameScreen gameScreen, float health, float speed, Color color) {
+    private float fireCooldown = 0.3f;
+    private float fireCooldownState = 0f;
+
+    private Color color;
+    boolean enemyFire;
+
+    public Triship(GameScreen gameScreen, float health, float speed, Color color, boolean enemyFire) {
         super(gameScreen, health);
         controlDirection = new Vector3();
         this.speed = speed;
+        this.color = color;
+        this.enemyFire = enemyFire;
         velocity = new Vector3(0, 0, 0);
         friction = 0.99f;
         instance.materials.get(0).set(ColorAttribute.createDiffuse(color));
@@ -44,7 +54,18 @@ public class Triship extends Entity {
         instance.transform.rotate(Vector3.Z, velocity.cpy().nor());
 
         controlDirection = new Vector3(0, 0, 0);
+
+        if (fireCooldownState > 0) fireCooldownState -= delta;
         return super.tick(delta);
+    }
+
+    protected void fire() {
+        if (fireCooldownState > 0) return;
+
+        GameObject bullet = new Bullet(gameScreen, getPosition(), getRotation(), color, enemyFire);
+        gameScreen.gameObjects.add(bullet);
+
+        fireCooldownState = fireCooldown;
     }
 
     @Override

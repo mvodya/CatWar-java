@@ -1,0 +1,55 @@
+package com.gentelmen.catwar.objects;
+
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.VertexAttributes;
+import com.badlogic.gdx.graphics.g3d.Material;
+import com.badlogic.gdx.graphics.g3d.ModelInstance;
+import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
+import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
+import com.badlogic.gdx.math.Quaternion;
+import com.badlogic.gdx.math.Vector3;
+import com.gentelmen.catwar.screens.GameScreen;
+
+public class Bullet extends GameObject {
+
+    boolean enemyFire;
+
+    public Bullet(GameScreen gameScreen, Vector3 position, Quaternion rotation, Color color, boolean isEnemy) {
+        super(gameScreen);
+        instance.transform.setToTranslation(position);
+        instance.transform.rotate(rotation);
+        instance.materials.get(0).set(ColorAttribute.createDiffuse(color));
+        enemyFire = isEnemy;
+    }
+
+    float lifetime = 0f;
+
+    @Override
+    public boolean tick(float delta) {
+        Vector3 direction = new Vector3(0, 0, 1);
+        direction.mul(getRotation());
+
+        Vector3 position = getPosition();
+        position.add(direction);
+
+        instance.transform.setTranslation(position);
+
+        lifetime += delta;
+        if (lifetime > 5f) kill();
+        return super.tick(delta);
+    }
+
+    @Override
+    public void dispose() {
+        super.dispose();
+    }
+
+    @Override
+    public void setup() {
+        ModelBuilder modelBuilder = new ModelBuilder();
+        model = modelBuilder.createBox(0.3f, 0.3f, 1f,
+                new Material(ColorAttribute.createDiffuse(new Color(0.89f, 0.85f, 0.52f, 1))),
+                VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
+        instance = new ModelInstance(model);
+    }
+}
