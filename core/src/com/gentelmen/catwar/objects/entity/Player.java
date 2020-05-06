@@ -18,7 +18,7 @@ public class Player extends Triship implements InputProcessor {
     boolean canMove;
 
     public Player(GameScreen gameScreen) {
-        super(gameScreen, 6, 15, new Color(0.29f, 0.25f, 0.92f, 1));
+        super(gameScreen, 6, 15, new Color(0.29f, 0.25f, 0.92f, 1), false);
         score = 0;
         canMove = true;
     }

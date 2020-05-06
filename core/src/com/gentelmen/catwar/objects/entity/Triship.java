@@ -24,10 +24,15 @@ public class Triship extends Entity {
     private float fireCooldown = 0.3f;
     private float fireCooldownState = 0f;
 
-    public Triship(GameScreen gameScreen, float health, float speed, Color color) {
+    private Color color;
+    boolean enemyFire;
+
+    public Triship(GameScreen gameScreen, float health, float speed, Color color, boolean enemyFire) {
         super(gameScreen, health);
         controlDirection = new Vector3();
         this.speed = speed;
+        this.color = color;
+        this.enemyFire = enemyFire;
         velocity = new Vector3(0, 0, 0);
         friction = 0.99f;
         instance.materials.get(0).set(ColorAttribute.createDiffuse(color));
@@ -57,7 +62,7 @@ public class Triship extends Entity {
     protected void fire() {
         if (fireCooldownState > 0) return;
 
-        GameObject bullet = new Bullet(gameScreen, getPosition());
+        GameObject bullet = new Bullet(gameScreen, getPosition(), getRotation(), color, enemyFire);
         gameScreen.gameObjects.add(bullet);
 
         fireCooldownState = fireCooldown;
