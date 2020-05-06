@@ -74,6 +74,12 @@ public class Player extends Triship implements InputProcessor {
             case Input.Keys.F12:
                 gameScreen.debugMode = !gameScreen.debugMode;
                 break;
+            case Input.Keys.F6:
+                damage(1f);
+                break;
+            case Input.Keys.F7:
+                heal(1f);
+                break;
         }
 
         return true;
