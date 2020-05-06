@@ -1,12 +1,18 @@
 package com.gentelmen.catwar.objects.entity;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputProcessor;
+import com.badlogic.gdx.controllers.Controller;
+import com.badlogic.gdx.controllers.ControllerListener;
+import com.badlogic.gdx.controllers.Controllers;
+import com.badlogic.gdx.controllers.PovDirection;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.screens.GameScreen;
 
-public class Player extends Triship implements InputProcessor {
+public class Player extends Triship implements InputProcessor, ControllerListener {
     private int score;
 
     boolean moveUp = false;
@@ -16,6 +22,9 @@ public class Player extends Triship implements InputProcessor {
     boolean firePressed = false;
 
     boolean canMove;
+
+    float gamepadAxisZ = 0f;
+    float gamepadAxisX = 0f;
 
     public Player(GameScreen gameScreen) {
         super(gameScreen, 6, 15, new Color(0.29f, 0.25f, 0.92f, 1), false);
@@ -44,6 +53,12 @@ public class Player extends Triship implements InputProcessor {
             }
 
             if (firePressed) fire();
+
+            if (Math.abs(gamepadAxisZ) > 0.2 || Math.abs(gamepadAxisX) > 0.2) {
+                controlDirection.z = gamepadAxisZ;
+                controlDirection.x = gamepadAxisX;
+                controlDirection.rotate(new Vector3(0, 1, 0), 45);
+            }
         }
 
         return super.tick(delta);
@@ -147,6 +162,67 @@ public class Player extends Triship implements InputProcessor {
     @Override
     protected void death() {
         canMove = false;
+    }
+
+    @Override
+    public void connected(Controller controller) {
+    }
+
+    @Override
+    public void disconnected(Controller controller) {
+    }
+
+    @Override
+    public boolean buttonDown(Controller controller, int buttonCode) {
+        switch (buttonCode) {
+            case 2:
+                firePressed = true;
+                break;
+        }
+        return true;
+    }
+
+    @Override
+    public boolean buttonUp(Controller controller, int buttonCode) {
+        switch (buttonCode) {
+            case 2:
+                firePressed = false;
+                break;
+        }
+        return true;
+    }
+
+    @Override
+    public boolean axisMoved(Controller controller, int axisCode, float value) {
+        switch (axisCode) {
+            case 0:
+                gamepadAxisZ = value;
+                break;
+            case 1:
+                gamepadAxisX = value;
+                break;
+        }
+        return true;
+    }
+
+    @Override
+    public boolean povMoved(Controller controller, int povCode, PovDirection value) {
+        return false;
+    }
+
+    @Override
+    public boolean xSliderMoved(Controller controller, int sliderCode, boolean value) {
+        return false;
+    }
+
+    @Override
+    public boolean ySliderMoved(Controller controller, int sliderCode, boolean value) {
+        return false;
+    }
+
+    @Override
+    public boolean accelerometerMoved(Controller controller, int accelerometerCode, Vector3 value) {
+        return false;
     }
 
     public int getScore() { return score; }

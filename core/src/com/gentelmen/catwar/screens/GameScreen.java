@@ -3,6 +3,7 @@ package com.gentelmen.catwar.screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.controllers.Controllers;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.PerspectiveCamera;
 import com.badlogic.gdx.graphics.g3d.Environment;
@@ -79,6 +80,7 @@ public class GameScreen extends ScreenAdapter {
         cameraPivot = player.getPosition();
 
         Gdx.input.setInputProcessor(player);
+        Controllers.addListener(player);
 
         environment = new Environment();
         environment.set(new ColorAttribute(ColorAttribute.AmbientLight, 0.4f, 0.4f, 0.4f, 1f));
