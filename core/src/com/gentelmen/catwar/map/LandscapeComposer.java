@@ -43,8 +43,6 @@ public class LandscapeComposer extends MapComposer {
             left = map[(x - 1) % 50][z] == 5;
             up = map[x][(z - 1) % 50] == 5;
 
-            System.out.println(up + " " + right + " " + down + " " + left);
-
             if(left || right) id = 2;
             if(up || down) id = 1;
 
