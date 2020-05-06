@@ -1,12 +1,40 @@
 import sys
 
 from PySide2.QtWidgets import (
-  QApplication, QDialog, QLineEdit, QVBoxLayout, QPushButton, QWidget
+  QApplication, 
+  QDialog, 
+  QLineEdit, 
+  QVBoxLayout, 
+  QPushButton, 
+  QWidget
 )
 
 
-class App(object):
-  pass
+length, width = 0, 0
+
+class MainWindow(QWidget):
+  
+  def __init__(self):
+    super().__init__()
+    self.main_window_ui()
+    self.show()
+  
+  def main_window_ui(self):
+    self.setWindowTitle("Редактор карты")
+    self.setGeometry(300, 300, 400, 400)
+    self.dialog_call_button = QPushButton("Размер")
+    layout = QVBoxLayout()
+    layout.addWidget(self.dialog_call_button)
+    self.setLayout(layout)
+    self.dialog_call_button.clicked.connect(self.dialog_call)
+
+  def dialog_call(self):
+    self.ex_dialog = Dialog()
+    # Показать окно диалога
+    self.show()
+    # Закрыть основное окно
+    self.close()
+
 
 class Dialog(QDialog):
 
@@ -18,8 +46,8 @@ class Dialog(QDialog):
   # Создание диалогового окна
   def dialog_ui(self):
     # Создание виджетов
-    self.dialog_length = QLineEdit("1")
-    self.dialog_width = QLineEdit("1")
+    self.dialog_length = QLineEdit("")
+    self.dialog_width = QLineEdit("")
     self.dialog_button = QPushButton("Задать")
     # Создание макета и добавление виджетов
     layout = QVBoxLayout()
@@ -33,17 +61,20 @@ class Dialog(QDialog):
 
   # Получение значений длины и ширины
   def set_field_size(self):
+    global length
     length = int(self.dialog_length.text())
+    global width
     width = int(self.dialog_width.text())
     self.close()
+    self.ex_main_window = MainWindow()
 
 
 # Создание Qt приложения
 app = QApplication(sys.argv)
-# Создание и вызова диалогового окна
-ex_app = App()
+# Создание и вызов диалогового окна
 ex_dialog = Dialog()
 # Запуск основного Qt цикла
 sys.exit(app.exec_())
 
 # TODO: Ограничения в поля ввода
+# TODO: Отдельный модуль под импорты (опционально)
