@@ -13,6 +13,15 @@ public class Entity extends GameObject {
         this.health = health;
     }
 
+    @Override
+    public boolean tick(float delta) {
+        if (health <= 0 && !deathExecuted) {
+            death();
+            deathExecuted = true;
+        }
+        return super.tick(delta);
+    }
+
     public float getHealth() { return health; }
     public float getMaxHealth() { return maxHealth; }
 
@@ -36,4 +45,7 @@ public class Entity extends GameObject {
         if (health > maxHealth) health = maxHealth;
         return true;
     }
+
+    private boolean deathExecuted = false;
+    protected void death() {}
 }

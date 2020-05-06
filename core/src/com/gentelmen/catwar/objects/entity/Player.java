@@ -14,28 +14,33 @@ public class Player extends Triship implements InputProcessor {
     boolean moveDown = false;
     boolean moveRight = false;
 
+    boolean canMove;
+
     public Player(GameScreen gameScreen) {
         super(gameScreen, 6, 15, new Color(0.29f, 0.25f, 0.92f, 1));
         score = 0;
+        canMove = true;
     }
 
     @Override
     public boolean tick(float delta) {
-        if (moveUp) {
-            controlDirection.x += -1;
-            controlDirection.z += -1;
-        }
-        if (moveDown) {
-            controlDirection.x += 1;
-            controlDirection.z += 1;
-        }
-        if (moveRight) {
-            controlDirection.x += 1;
-            controlDirection.z += -1;
-        }
-        if (moveLeft) {
-            controlDirection.x += -1;
-            controlDirection.z += 1;
+        if (canMove) {
+            if (moveUp) {
+                controlDirection.x += -1;
+                controlDirection.z += -1;
+            }
+            if (moveDown) {
+                controlDirection.x += 1;
+                controlDirection.z += 1;
+            }
+            if (moveRight) {
+                controlDirection.x += 1;
+                controlDirection.z += -1;
+            }
+            if (moveLeft) {
+                controlDirection.x += -1;
+                controlDirection.z += 1;
+            }
         }
 
         return super.tick(delta);
@@ -122,6 +127,11 @@ public class Player extends Triship implements InputProcessor {
     @Override
     public boolean scrolled(int amount) {
         return false;
+    }
+
+    @Override
+    protected void death() {
+        canMove = false;
     }
 
     public int getScore() { return score; }
