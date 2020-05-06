@@ -2,15 +2,10 @@ package com.gentelmen.catwar.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.utils.JsonValue;
-import com.gentelmen.catwar.CatWarGame;
-import com.gentelmen.catwar.objects.GameObject;
-
 
 public class DebugUI extends UI {
     BitmapFont standartFont;
     CharSequence str, coordinates_camera, coordinates_player, inf_health, vsync, inf_monitor, max_fps, num_obj;
-    JsonValue.PrettyPrintSettings vs;
 
     public DebugUI() {
         standartFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
