@@ -6,7 +6,10 @@ from PySide2.QtWidgets import (
   QLineEdit, 
   QVBoxLayout, 
   QPushButton, 
-  QWidget
+  QWidget,
+  QScrollArea,
+  QGridLayout,
+  QGroupBox
 )
 
 
@@ -20,13 +23,16 @@ class MainWindow(QWidget):
     self.show()
   
   def main_window_ui(self):
+    # Параметры основного окна
     self.setWindowTitle("Редактор карты")
     self.setGeometry(300, 300, 400, 400)
-    self.dialog_call_button = QPushButton("Размер")
     layout = QVBoxLayout()
-    layout.addWidget(self.dialog_call_button)
     self.setLayout(layout)
+    # Создание виджетов
+    self.dialog_call_button = QPushButton("Размер")
+    layout.addWidget(self.dialog_call_button)
     self.dialog_call_button.clicked.connect(self.dialog_call)
+    
 
   def dialog_call(self):
     self.ex_dialog = Dialog()
