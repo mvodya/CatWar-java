@@ -46,8 +46,8 @@ class Dialog(QDialog):
   # Создание диалогового окна
   def dialog_ui(self):
     # Создание виджетов
-    self.dialog_length = QLineEdit("1")
-    self.dialog_width = QLineEdit("1")
+    self.dialog_length = QLineEdit("")
+    self.dialog_width = QLineEdit("")
     self.dialog_button = QPushButton("Задать")
     # Создание макета и добавление виджетов
     layout = QVBoxLayout()
@@ -77,3 +77,4 @@ ex_dialog = Dialog()
 sys.exit(app.exec_())
 
 # TODO: Ограничения в поля ввода
+# TODO: Отдельный модуль под импорты (опционально)
