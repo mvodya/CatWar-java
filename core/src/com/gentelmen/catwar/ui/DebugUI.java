@@ -4,17 +4,22 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 
 public class DebugUI extends UI {
-    BitmapFont standartFont;
-    CharSequence str, coordinates_camera, coordinates_player, inf_health, vsync, inf_monitor, max_fps, num_obj;
+    BitmapFont standartFont, smallFont;
+    CharSequence fps, inf_fps, coordinates_camera, coordinates_player, inf_health, vsync, inf_monitor, max_fps, num_obj;
 
     public DebugUI() {
         standartFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
+        smallFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
         standartFont.getData().setScale(1);
+        smallFont.getData().setScale((float)0.5);
     }
 
     @Override
     public void draw(float delta) {
-        str = "FPS: " + Math.round(Float.parseFloat(String.valueOf(1000/(delta*1000)))*1000)/1000f;
+        fps = "FPS: " + Math.round(Float.parseFloat(String.valueOf(1000/(delta*1000)))*100)/100f + " "
+                + Math.round(Float.parseFloat(String.valueOf(1000/(delta*100)))*10)/10f + " "
+                + Math.round(Float.parseFloat(String.valueOf(1000/(delta*1000/60)))*10)/10f;
+        inf_fps = "1 sec          10 sec         60 sec";
         coordinates_camera = "camera: "
                 + Math.round(gameScreen.camera.position.x * 1000)/1000f + " "
                 + Math.round(gameScreen.camera.position.y * 1000)/1000f + " "
@@ -28,7 +33,8 @@ public class DebugUI extends UI {
         inf_monitor = "Screen: " + Gdx.graphics.getWidth()+ "x" + Gdx.graphics.getHeight();
         max_fps = "max fps " ;
         num_obj = "num " + gameScreen.gameObjects.size;
-        standartFont.draw(batch, str, 10, Gdx.graphics.getHeight()-20);
+        standartFont.draw(batch, fps, 10, Gdx.graphics.getHeight()-20);
+        smallFont.draw(batch, inf_fps, 60, Gdx.graphics.getHeight() - 10);
         standartFont.draw(batch, coordinates_camera, Gdx.graphics.getWidth() - 280, Gdx.graphics.getHeight()-20);
         standartFont.draw(batch, coordinates_player, Gdx.graphics.getWidth() - 280, Gdx.graphics.getHeight()-40);
         standartFont.draw(batch, inf_health, 10, Gdx.graphics.getHeight()/16);
@@ -40,8 +46,8 @@ public class DebugUI extends UI {
 
     public void debugPrint(String message){
         CharSequence printMess;
-        printMess = message;
-        standartFont.draw(batch, printMess, Gdx.graphics.getWidth() - 280, Gdx.graphics.getHeight()/10);
+        printMess = "message " + message;
+        standartFont.draw(batch, printMess, 320, 400);
     }
 
     public void debugPrint(String message, float pos_x, float pos_y){
