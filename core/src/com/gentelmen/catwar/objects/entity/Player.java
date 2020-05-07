@@ -71,7 +71,8 @@ public class Player extends Triship implements InputProcessor, ControllerListene
                 }
                 controlDirection.z += Math.abs(gamepadZ) > 0.2f ? gamepadZ : 0f;
                 controlDirection.x += Math.abs(gamepadX) > 0.2f ? gamepadX : 0f;
-                controlDirection.rotate(new Vector3(0, 1, 0), 45);
+                if (Math.abs(gamepadZ) > 0.2f && Math.abs(gamepadZ) > 0.2f)
+                    controlDirection.rotate(new Vector3(0, 1, 0), 45);
 
                 if (gamepad.getButton(0) || gamepad.getButton(2)) fire();
             }
