@@ -2,10 +2,11 @@ package com.gentelmen.catwar.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.gentelmen.catwar.map.GameMap;
 
 public class DebugUI extends UI {
     BitmapFont standartFont, smallFont;
-    CharSequence fps, inf_fps, coordinates_camera, coordinates_player, inf_health, vsync, inf_monitor, max_fps, num_obj;
+    CharSequence fps, inf_fps, coordinates_camera, coordinates_player, inf_health, vsync, inf_monitor, max_fps, num_obj, inf_map;
     private static final int left_position_x = 5;
 
     public DebugUI() {
@@ -33,7 +34,8 @@ public class DebugUI extends UI {
         vsync = "vsync " + Gdx.graphics.getRawDeltaTime() + " " + Gdx.app.getGraphics().getMonitors();
         inf_monitor = "Screen: " + Gdx.graphics.getWidth()+ "x" + Gdx.graphics.getHeight();
         max_fps = "max fps " ;
-        num_obj = "num " + gameScreen.gameObjects.size;
+        num_obj = "Num objects: " + gameScreen.gameObjects.size;
+        inf_map = "Num instances:  " + gameMap.getSizeInstances() + " Size: 250X250";
         standartFont.draw(batch, fps, left_position_x, Gdx.graphics.getHeight()-20);
         smallFont.draw(batch, inf_fps, 60, Gdx.graphics.getHeight() - 10);
         standartFont.draw(batch, coordinates_camera, Gdx.graphics.getWidth() - 250, Gdx.graphics.getHeight()-20);
@@ -43,6 +45,7 @@ public class DebugUI extends UI {
         standartFont.draw(batch, inf_monitor, left_position_x, Gdx.graphics.getHeight()-60);
         //standartFont.draw(batch, max_fps, Gdx.graphics.getWidth() - 280, Gdx.graphics.getHeight()/10);
         standartFont.draw(batch, num_obj, left_position_x, Gdx.graphics.getHeight()-80);
+        standartFont.draw(batch, inf_map, left_position_x, Gdx.graphics.getHeight()-100);
     }
 
     public void debugPrint(String message){
