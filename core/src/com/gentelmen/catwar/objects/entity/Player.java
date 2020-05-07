@@ -1,5 +1,6 @@
 package com.gentelmen.catwar.objects.entity;
 
+import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputProcessor;
@@ -15,6 +16,8 @@ import com.gentelmen.catwar.screens.GameScreen;
 public class Player extends Triship implements InputProcessor, ControllerListener {
     private int score;
 
+    private int selectedController = 1;
+
     boolean moveUp = false;
     boolean moveLeft = false;
     boolean moveDown = false;
@@ -23,8 +26,7 @@ public class Player extends Triship implements InputProcessor, ControllerListene
 
     boolean canMove;
 
-    float gamepadAxisZ = 0f;
-    float gamepadAxisX = 0f;
+    Controller gamepad = null;
 
     public Player(GameScreen gameScreen) {
         super(gameScreen, 6, 15, new Color(0.29f, 0.25f, 0.92f, 1), false);
@@ -34,6 +36,10 @@ public class Player extends Triship implements InputProcessor, ControllerListene
 
     @Override
     public boolean tick(float delta) {
+        if (Controllers.getControllers().isEmpty())
+            gamepad = null;
+        else gamepad = Controllers.getControllers().peek();
+
         if (canMove) {
             if (moveUp) {
                 controlDirection.x += -1;
@@ -54,10 +60,20 @@ public class Player extends Triship implements InputProcessor, ControllerListene
 
             if (firePressed) fire();
 
-            if (Math.abs(gamepadAxisZ) > 0.2 || Math.abs(gamepadAxisX) > 0.2) {
-                controlDirection.z = gamepadAxisZ;
-                controlDirection.x = gamepadAxisX;
+            if (gamepad != null) {
+                float gamepadZ = 0f, gamepadX = 0f;
+                if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
+                    gamepadZ += gamepad.getAxis(0);
+                    gamepadX += gamepad.getAxis(1);
+                } else {
+                    gamepadZ += gamepad.getAxis(1);
+                    gamepadX += gamepad.getAxis(0);
+                }
+                controlDirection.z += Math.abs(gamepadZ) > 0.2f ? gamepadZ : 0f;
+                controlDirection.x += Math.abs(gamepadX) > 0.2f ? gamepadX : 0f;
                 controlDirection.rotate(new Vector3(0, 1, 0), 45);
+
+                if (gamepad.getButton(0) || gamepad.getButton(2)) fire();
             }
         }
 
@@ -174,35 +190,17 @@ public class Player extends Triship implements InputProcessor, ControllerListene
 
     @Override
     public boolean buttonDown(Controller controller, int buttonCode) {
-        switch (buttonCode) {
-            case 2:
-                firePressed = true;
-                break;
-        }
-        return true;
+        return false;
     }
 
     @Override
     public boolean buttonUp(Controller controller, int buttonCode) {
-        switch (buttonCode) {
-            case 2:
-                firePressed = false;
-                break;
-        }
-        return true;
+        return false;
     }
 
     @Override
     public boolean axisMoved(Controller controller, int axisCode, float value) {
-        switch (axisCode) {
-            case 0:
-                gamepadAxisZ = value;
-                break;
-            case 1:
-                gamepadAxisX = value;
-                break;
-        }
-        return true;
+        return false;
     }
 
     @Override
