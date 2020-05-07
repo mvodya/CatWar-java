@@ -9,7 +9,8 @@ from PySide2.QtWidgets import (
   QWidget,
   QScrollArea,
   QGridLayout,
-  QGroupBox
+  QGroupBox,
+  QSizePolicy
 )
 
 
@@ -30,9 +31,28 @@ class MainWindow(QWidget):
     self.setLayout(layout)
     # Создание виджетов
     self.dialog_call_button = QPushButton("Размер")
-    layout.addWidget(self.dialog_call_button)
     self.dialog_call_button.clicked.connect(self.dialog_call)
-    
+    self.scrollArea = QScrollArea()
+    self.scrollAreaWidgetContents = QWidget()
+    sizePolicy = QSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+    sizePolicy.setHorizontalStretch(0)
+    sizePolicy.setVerticalStretch(0)
+    sizePolicy.setHeightForWidth(self.scrollAreaWidgetContents.sizePolicy().hasHeightForWidth())
+    self.gridLayout = QGridLayout(self.scrollAreaWidgetContents)
+    # Создание массива кнопок 
+    self.buttons = []
+    for i in range(width):
+      self.buttons.append([])
+      for j in range(length):
+        self.buttons[i].append(QPushButton(self.scrollAreaWidgetContents))
+    # Добавление кнопок на форму
+    for i in range(width):
+      for j in range(length):
+        self.gridLayout.addWidget(self.buttons[i][j], i, j)
+    # Добавление виджетов в макет
+    self.scrollArea.setWidget(self.scrollAreaWidgetContents)
+    layout.addWidget(self.dialog_call_button)
+    layout.addWidget(self.scrollArea)
 
   def dialog_call(self):
     self.ex_dialog = Dialog()
