@@ -22,28 +22,28 @@ public class GameUI extends UI {
 
     @Override
     public void draw(float delta) {
-        boolean halflife = false; // true - если есть только полужизнь
-        int lifeX = 0; //координаты полужизни по х
-        int lifes = (int) gameScreen.player.getHealth() / 2; // колво целых жизней
-        if ((int) gameScreen.player.getHealth() % 2 != 0) {
+        boolean halflife = false;                                       // true - если есть только полужизнь
+        int lifeX = 0;                                                  // координаты полужизни по х
+        int lifes = (int) gameScreen.player.getHealth() / 2;            // колво целых жизней
+        if ((int) gameScreen.player.getHealth() % 2 != 0) {             // чек наличия полужизни
             halflife = true;
-        } // чек наличия полужизни
+        }
         for (int i = 0; i < lifes; i++) {
-            batch.draw(img_health, 50 * i, 0); // отрисовка всех целых хп
-            lifeX += 50; // для норм вывода положения полужизни
+            batch.draw(img_health, 50 * i, 0);                    // отрисовка всех целых хп
+            lifeX += 50;                                                // для норм вывода положения полужизни
         }
         if (halflife) {
-            batch.draw(regionlife, lifeX, -10); //отрисовка полужизни при ее наличии
+            batch.draw(regionlife, lifeX, -10);                      // отрисовка полужизни при ее наличии
         }
-        // TODO rescale
-        // TODO resize
-        //System.out.println(Gdx.graphics.getHeight()+" " + Gdx.graphics.getWidth()); // monitor for Danil
         inf_points = "points " + gameScreen.player.getScore();
         fontpoint.draw(batch, inf_points, 5, 50);
     }
 
     @Override
     public void resize(int width, int height) {
-        batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
+        float koefX = (float) width/640;                                // расчитывем коэффициент
+        float koefY = (float) height/480;                               // для нормального изменения размера жизней и другого
+        float mincoef = koefX > koefY ? koefY : koefX;                  // берем меньший коэффицинет
+        batch.getProjectionMatrix().setToOrtho2D(0, 0, width/mincoef, height/mincoef);
     }
 }
