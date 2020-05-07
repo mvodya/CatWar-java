@@ -10,9 +10,11 @@ from PySide2.QtWidgets import (
   QScrollArea,
   QGridLayout,
   QGroupBox,
-  QSizePolicy
+  QSizePolicy,
+  QStyle
 )
-
+from PySide2.QtGui import QGuiApplication
+from PySide2.QtCore import Qt
 
 length, width = 0, 0
 
@@ -26,10 +28,19 @@ class MainWindow(QWidget):
   def main_window_ui(self):
     # Параметры основного окна
     self.setWindowTitle("Редактор карты")
-    self.setGeometry(300, 300, 400, 400)
+    screen_size = QGuiApplication.primaryScreen().availableGeometry()
+    self.setGeometry(
+      QStyle.alignedRect(
+        Qt.LeftToRight,
+        Qt.AlignCenter,
+        self.size(),
+        QGuiApplication.primaryScreen().availableGeometry(),
+      ),
+    )
+    self.resize(640, 480)
+    # Создание виджетов
     layout = QVBoxLayout()
     self.setLayout(layout)
-    # Создание виджетов
     self.dialog_call_button = QPushButton("Размер")
     self.dialog_call_button.clicked.connect(self.dialog_call)
     self.scrollArea = QScrollArea()
@@ -72,8 +83,8 @@ class Dialog(QDialog):
   # Создание диалогового окна
   def dialog_ui(self):
     # Создание виджетов
-    self.dialog_length = QLineEdit("")
-    self.dialog_width = QLineEdit("")
+    self.dialog_length = QLineEdit("20")
+    self.dialog_width = QLineEdit("20")
     self.dialog_button = QPushButton("Задать")
     # Создание макета и добавление виджетов
     layout = QVBoxLayout()
