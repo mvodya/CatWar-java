@@ -25,7 +25,7 @@ public class DebugUI extends UI {
                 + Math.round(gameScreen.player.getPosition().z * 1000)/1000f;
         inf_health = "health: " + gameScreen.player.getHealth() + "/" + gameScreen.player.getMaxHealth();
         vsync = "vsync " + Gdx.graphics.getRawDeltaTime() + " " + Gdx.app.getGraphics().getMonitors();
-        inf_monitor = "Monitor: " + Gdx.graphics.getWidth()+ "x" + Gdx.graphics.getHeight();
+        inf_monitor = "Screen: " + Gdx.graphics.getWidth()+ "x" + Gdx.graphics.getHeight();
         max_fps = "max fps " ;
         num_obj = "num " + gameScreen.gameObjects.size;
         standartFont.draw(batch, str, 10, Gdx.graphics.getHeight()-20);
@@ -34,8 +34,19 @@ public class DebugUI extends UI {
         standartFont.draw(batch, inf_health, 10, Gdx.graphics.getHeight()/16);
         //standartFont.draw(batch, vsync, 10, Gdx.graphics.getHeight()-40);
         standartFont.draw(batch, inf_monitor, 10, Gdx.graphics.getHeight()-60);
-        //standartFont.draw(batch, max_fps, 10, Gdx.graphics.getHeight()-80);
+        //standartFont.draw(batch, max_fps, Gdx.graphics.getWidth() - 280, Gdx.graphics.getHeight()/10);
         standartFont.draw(batch, num_obj, 10, Gdx.graphics.getHeight()-80);
+    }
 
+    public void debugPrint(String message){
+        CharSequence printMess;
+        printMess = message;
+        standartFont.draw(batch, printMess, Gdx.graphics.getWidth() - 280, Gdx.graphics.getHeight()/10);
+    }
+
+    public void debugPrint(String message, float pos_x, float pos_y){
+        CharSequence printMess;
+        printMess = message;
+        standartFont.draw(batch, printMess, pos_x, pos_y);
     }
 }

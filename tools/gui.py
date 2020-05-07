@@ -9,9 +9,12 @@ from PySide2.QtWidgets import (
   QWidget,
   QScrollArea,
   QGridLayout,
-  QGroupBox
+  QGroupBox,
+  QSizePolicy,
+  QStyle
 )
-
+from PySide2.QtGui import QGuiApplication
+from PySide2.QtCore import Qt
 
 length, width = 0, 0
 
@@ -25,14 +28,42 @@ class MainWindow(QWidget):
   def main_window_ui(self):
     # Параметры основного окна
     self.setWindowTitle("Редактор карты")
-    self.setGeometry(300, 300, 400, 400)
+    screen_size = QGuiApplication.primaryScreen().availableGeometry()
+    self.setGeometry(
+      QStyle.alignedRect(
+        Qt.LeftToRight,
+        Qt.AlignCenter,
+        self.size(),
+        QGuiApplication.primaryScreen().availableGeometry(),
+      ),
+    )
+    self.resize(640, 480)
+    # Создание виджетов
     layout = QVBoxLayout()
     self.setLayout(layout)
-    # Создание виджетов
     self.dialog_call_button = QPushButton("Размер")
-    layout.addWidget(self.dialog_call_button)
     self.dialog_call_button.clicked.connect(self.dialog_call)
-    
+    self.scrollArea = QScrollArea()
+    self.scrollAreaWidgetContents = QWidget()
+    sizePolicy = QSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+    sizePolicy.setHorizontalStretch(0)
+    sizePolicy.setVerticalStretch(0)
+    sizePolicy.setHeightForWidth(self.scrollAreaWidgetContents.sizePolicy().hasHeightForWidth())
+    self.gridLayout = QGridLayout(self.scrollAreaWidgetContents)
+    # Создание массива кнопок 
+    self.buttons = []
+    for i in range(width):
+      self.buttons.append([])
+      for j in range(length):
+        self.buttons[i].append(QPushButton(self.scrollAreaWidgetContents))
+    # Добавление кнопок на форму
+    for i in range(width):
+      for j in range(length):
+        self.gridLayout.addWidget(self.buttons[i][j], i, j)
+    # Добавление виджетов в макет
+    self.scrollArea.setWidget(self.scrollAreaWidgetContents)
+    layout.addWidget(self.dialog_call_button)
+    layout.addWidget(self.scrollArea)
 
   def dialog_call(self):
     self.ex_dialog = Dialog()
@@ -52,8 +83,8 @@ class Dialog(QDialog):
   # Создание диалогового окна
   def dialog_ui(self):
     # Создание виджетов
-    self.dialog_length = QLineEdit("")
-    self.dialog_width = QLineEdit("")
+    self.dialog_length = QLineEdit("20")
+    self.dialog_width = QLineEdit("20")
     self.dialog_button = QPushButton("Задать")
     # Создание макета и добавление виджетов
     layout = QVBoxLayout()
