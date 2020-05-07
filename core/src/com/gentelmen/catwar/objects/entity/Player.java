@@ -26,8 +26,6 @@ public class Player extends Triship implements InputProcessor, ControllerListene
 
     boolean canMove;
 
-    Controller gamepad = null;
-
     public Player(GameScreen gameScreen) {
         super(gameScreen, 6, 15, new Color(0.29f, 0.25f, 0.92f, 1), false);
         score = 0;
@@ -36,10 +34,6 @@ public class Player extends Triship implements InputProcessor, ControllerListene
 
     @Override
     public boolean tick(float delta) {
-        if (Controllers.getControllers().isEmpty())
-            gamepad = null;
-        else gamepad = Controllers.getControllers().peek();
-
         if (canMove) {
             if (moveUp) {
                 controlDirection.x += -1;
@@ -60,21 +54,32 @@ public class Player extends Triship implements InputProcessor, ControllerListene
 
             if (firePressed) fire();
 
-            if (gamepad != null) {
-                float gamepadZ = 0f, gamepadX = 0f;
+            boolean gamepadCorrection = false;
+            for (Controller gamepad : Controllers.getControllers()) {
+                float gamepadZR = 0f, gamepadXR = 0f;
+                float gamepadZL = 0f, gamepadXL = 0f;
                 if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
-                    gamepadZ += gamepad.getAxis(0);
-                    gamepadX += gamepad.getAxis(1);
+                    gamepadZR += gamepad.getAxis(0);
+                    gamepadXR += gamepad.getAxis(1);
+                    gamepadZL += gamepad.getAxis(2);
+                    gamepadXL += gamepad.getAxis(3);
                 } else {
-                    gamepadZ += gamepad.getAxis(1);
-                    gamepadX += gamepad.getAxis(0);
+                    gamepadZR += gamepad.getAxis(1);
+                    gamepadXR += gamepad.getAxis(0);
+                    gamepadZL += gamepad.getAxis(3);
+                    gamepadXL += gamepad.getAxis(2);
                 }
-                controlDirection.z += Math.abs(gamepadZ) > 0.2f ? gamepadZ : 0f;
-                controlDirection.x += Math.abs(gamepadX) > 0.2f ? gamepadX : 0f;
-                controlDirection.rotate(new Vector3(0, 1, 0), 45);
+                controlDirection.z += Math.abs(gamepadZR) > 0.2f ? gamepadZR : 0f;
+                controlDirection.x += Math.abs(gamepadXR) > 0.2f ? gamepadXR : 0f;
+                controlDirection.z += Math.abs(gamepadZL) > 0.2f ? gamepadZL : 0f;
+                controlDirection.x += Math.abs(gamepadXL) > 0.2f ? gamepadXL : 0f;
+                if (Math.abs(gamepadZR) > 0.2f || Math.abs(gamepadXR) > 0.2f || Math.abs(gamepadZL) > 0.2f || Math.abs(gamepadXL) > 0.2f)
+                    gamepadCorrection = true;
 
-                if (gamepad.getButton(0) || gamepad.getButton(2)) fire();
+                if (gamepad.getButton(0) || gamepad.getButton(2) || gamepad.getButton(4) || gamepad.getButton(5)) fire();
             }
+
+            if (gamepadCorrection) controlDirection.rotate(new Vector3(0, 1, 0), 45);
         }
 
         return super.tick(delta);
