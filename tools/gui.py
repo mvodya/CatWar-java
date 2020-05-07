@@ -13,7 +13,10 @@ from PySide2.QtWidgets import (
   QSizePolicy,
   QStyle
 )
-from PySide2.QtGui import QGuiApplication
+from PySide2.QtGui import (
+  QGuiApplication,
+  QIcon
+)
 from PySide2.QtCore import Qt
 
 length, width = 0, 0
@@ -38,6 +41,8 @@ class MainWindow(QWidget):
       ),
     )
     self.resize(640, 480)
+    icon_main_window = QIcon("icon_main_window.png")
+    self.setWindowIcon(icon_main_window)
     # Создание виджетов
     layout = QVBoxLayout()
     self.setLayout(layout)
@@ -82,6 +87,10 @@ class Dialog(QDialog):
 
   # Создание диалогового окна
   def dialog_ui(self):
+    # Параметры диалогового окна
+    icon_dialog = QIcon("icon_dialog.png")
+    self.setWindowIcon(icon_dialog)
+    self.setWindowTitle("Размер карты")
     # Создание виджетов
     self.dialog_length = QLineEdit("20")
     self.dialog_width = QLineEdit("20")
