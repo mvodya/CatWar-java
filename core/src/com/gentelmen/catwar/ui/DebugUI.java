@@ -25,7 +25,7 @@ public class DebugUI extends UI {
                 + Math.round(gameScreen.player.getPosition().z * 1000)/1000f;
         inf_health = "health: " + gameScreen.player.getHealth() + "/" + gameScreen.player.getMaxHealth();
         vsync = "vsync " + Gdx.graphics.getRawDeltaTime() + " " + Gdx.app.getGraphics().getMonitors();
-        inf_monitor = "Monitor: " + Gdx.graphics.getWidth()+ "x" + Gdx.graphics.getHeight();
+        inf_monitor = "Screen: " + Gdx.graphics.getWidth()+ "x" + Gdx.graphics.getHeight();
         max_fps = "max fps " ;
         num_obj = "num " + gameScreen.gameObjects.size;
         standartFont.draw(batch, str, 10, Gdx.graphics.getHeight()-20);
