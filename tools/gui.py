@@ -1,4 +1,5 @@
 import sys
+from functools import partial
 
 from PySide2.QtWidgets import (
   QApplication, 
@@ -26,6 +27,7 @@ class MainWindow(QWidget):
   
   def __init__(self):
     super().__init__()
+    self.switch = 0
     self.main_window_ui()
     self.show()
   
@@ -51,18 +53,26 @@ class MainWindow(QWidget):
     self.right_layout = QVBoxLayout()
     self.setLayout(self.main_layout)
     self.dialog_call_button = QPushButton("Размер")
+    self.land_button = QPushButton("Земля")
     self.water_button = QPushButton("Вода")
     self.road_button = QPushButton("Дорога")
     self.building_button = QPushButton("Здание")
     self.scrollArea = QScrollArea()
     self.scrollAreaWidgetContents = QWidget()
+    self.debug = QPushButton()
 
     # Действия кнопок
     self.dialog_call_button.clicked.connect(self.dialog_call)
+    self.land_button.clicked.connect(self.put_the_land)
+    self.water_button.clicked.connect(self.put_the_water)
+    self.road_button.clicked.connect(self.put_the_road)
+    self.building_button.clicked.connect(self.put_the_building)
+    self.debug.clicked.connect(self.debuger)
 
     # Политика размеров
     sizePolicy = QSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
     self.dialog_call_button.setSizePolicy(sizePolicy)
+    self.land_button.setSizePolicy(sizePolicy)
     self.water_button.setSizePolicy(sizePolicy)
     self.road_button.setSizePolicy(sizePolicy)
     self.building_button.setSizePolicy(sizePolicy)
@@ -71,10 +81,14 @@ class MainWindow(QWidget):
 
     # Создание массива кнопок 
     self.buttons = []
+    self.map = []
     for i in range(width):
       self.buttons.append([])
+      self.map.append([])
       for j in range(length):
         self.buttons[i].append(QPushButton())
+        self.buttons[i][j].clicked.connect(partial(self.set_label, i, j))
+        self.map[i].append(0)
 
     # Добавление кнопок на форму
     for i in range(width):
@@ -87,9 +101,11 @@ class MainWindow(QWidget):
     self.main_layout.addWidget(self.scrollArea, 0, 0)
     self.main_layout.addLayout(self.down_layout, 1, 0)
     self.main_layout.addLayout(self.right_layout, 0, 1)
+    self.down_layout.addWidget(self.land_button)
     self.down_layout.addWidget(self.water_button)
     self.down_layout.addWidget(self.road_button)
     self.down_layout.addWidget(self.building_button)
+    self.down_layout.addWidget(self.debug)
     self.down_layout.addStretch()
     self.right_layout.addWidget(self.dialog_call_button)
     self.right_layout.addStretch()
@@ -100,7 +116,26 @@ class MainWindow(QWidget):
     self.show()
     # Закрыть основное окно
     self.close()
+  
+  def put_the_land(self):
+    self.switch = 0
 
+  def put_the_water(self):
+    self.switch = 1
+
+  def put_the_road(self):
+    self.switch = 2
+
+  def put_the_building(self):
+    self.switch = 3
+
+  def set_label(self, i, j):
+    self.buttons[i][j].setText(str(self.switch))
+    self.map[i][j] = self.switch
+
+  def debuger(self):
+    for i in range(len(self.map)):
+      print(self.map[i])
 
 class Dialog(QDialog):
 
@@ -116,8 +151,8 @@ class Dialog(QDialog):
     self.setWindowIcon(icon_dialog)
     self.setWindowTitle("Размер карты")
     # Создание виджетов
-    self.dialog_length = QLineEdit("20")
-    self.dialog_width = QLineEdit("20")
+    self.dialog_length = QLineEdit("2")
+    self.dialog_width = QLineEdit("2")
     self.dialog_button = QPushButton("Задать")
     # Создание макета и добавление виджетов
     layout = QVBoxLayout()
