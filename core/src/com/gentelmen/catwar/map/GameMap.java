@@ -48,4 +48,8 @@ public class GameMap {
     public ModelCache getCache() {
         return cache;
     }
+
+    public int getSizeInstances() {
+        return instances.size;
+    }
 }
