@@ -43,34 +43,48 @@ class MainWindow(QWidget):
     self.resize(640, 480)
     icon_main_window = QIcon("icon_main_window.png")
     self.setWindowIcon(icon_main_window)
+
     # Создание виджетов
     self.layout = QVBoxLayout()
     self.setLayout(self.layout)
     self.dialog_call_button = QPushButton("Размер")
-    self.dialog_call_button.clicked.connect(self.dialog_call)
     self.water_button = QPushButton("Вода")
-    
+    self.road_button = QPushButton("Дорога")
+    self.building_button = QPushButton("Здание")
     self.scrollArea = QScrollArea()
     self.scrollAreaWidgetContents = QWidget()
+
+    # Действия кнопок
+    self.dialog_call_button.clicked.connect(self.dialog_call)
+
+    # Политика размеров
     sizePolicy = QSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
     self.dialog_call_button.setSizePolicy(sizePolicy)
+    self.water_button.setSizePolicy(sizePolicy)
+    self.road_button.setSizePolicy(sizePolicy)
+    self.building_button.setSizePolicy(sizePolicy)
     self.scrollAreaWidgetContents.setSizePolicy(sizePolicy)
     self.gridLayout = QGridLayout(self.scrollAreaWidgetContents)
+
     # Создание массива кнопок 
     self.buttons = []
     for i in range(width):
       self.buttons.append([])
       for j in range(length):
         self.buttons[i].append(QPushButton())
+
     # Добавление кнопок на форму
     for i in range(width):
       for j in range(length):
         self.gridLayout.addWidget(self.buttons[i][j], i, j)
+
     # Добавление виджетов в макет
     self.scrollArea.setWidget(self.scrollAreaWidgetContents)
     self.layout.addWidget(self.dialog_call_button)
     self.layout.addWidget(self.scrollArea)
-    
+    self.layout.addWidget(self.water_button)
+    self.layout.addWidget(self.road_button)
+    self.layout.addWidget(self.building_button)
 
   def dialog_call(self):
     self.ex_dialog = Dialog()
