@@ -44,16 +44,20 @@ class MainWindow(QWidget):
     icon_main_window = QIcon("icon_main_window.png")
     self.setWindowIcon(icon_main_window)
     # Создание виджетов
-    layout = QVBoxLayout()
-    self.setLayout(layout)
+    self.layout = QVBoxLayout()
+    self.setLayout(self.layout)
     self.dialog_call_button = QPushButton("Размер")
     self.dialog_call_button.clicked.connect(self.dialog_call)
+    self.water_button = QPushButton("Вода")
+    
     self.scrollArea = QScrollArea()
     self.scrollAreaWidgetContents = QWidget()
     sizePolicy = QSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
     sizePolicy.setHorizontalStretch(0)
     sizePolicy.setVerticalStretch(0)
     sizePolicy.setHeightForWidth(self.scrollAreaWidgetContents.sizePolicy().hasHeightForWidth())
+    self.dialog_call_button.setSizePolicy(sizePolicy)
+    self.scrollAreaWidgetContents.setSizePolicy(sizePolicy)
     self.gridLayout = QGridLayout(self.scrollAreaWidgetContents)
     # Создание массива кнопок 
     self.buttons = []
@@ -67,8 +71,9 @@ class MainWindow(QWidget):
         self.gridLayout.addWidget(self.buttons[i][j], i, j)
     # Добавление виджетов в макет
     self.scrollArea.setWidget(self.scrollAreaWidgetContents)
-    layout.addWidget(self.dialog_call_button)
-    layout.addWidget(self.scrollArea)
+    self.layout.addWidget(self.dialog_call_button)
+    self.layout.addWidget(self.scrollArea)
+    
 
   def dialog_call(self):
     self.ex_dialog = Dialog()
