@@ -54,4 +54,12 @@ public class GameObject {
         instance.transform.getRotation(rotation);
         return rotation;
     }
+
+    public float getColliderRadius() {
+        return 10f;
+    }
+
+    public void collision(GameObject other) {
+        System.out.println(this + " /// " + other);
+    }
 }

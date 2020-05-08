@@ -69,6 +69,10 @@ public class GameScreen extends ScreenAdapter {
         player = new Player(this);
         gameObjects.add(player);
 
+        // Тестовый объект
+        GameObject testObject = new GameObject(this);
+        gameObjects.add(testObject);
+
         // Создаем камеру
         // TODO: Вытащить в отдельный класс
         camera = new PerspectiveCamera(67, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -134,6 +138,18 @@ public class GameScreen extends ScreenAdapter {
             if (!object.tick(delta)) {
                 object.dispose();
                 objectIterator.remove();
+            }
+        }
+
+        // Player collision check
+        Vector3 playerPos = player.getPosition();
+        float playerRadius = player.getColliderRadius();
+        for(GameObject other : gameObjects) {
+            if (other == player) continue;
+            float checker = playerPos.dst(other.getPosition()) - playerRadius- other.getColliderRadius();
+            if (checker < 0) {
+                player.collision(other);
+                other.collision(player);
             }
         }
     }

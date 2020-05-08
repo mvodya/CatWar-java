@@ -11,6 +11,7 @@ import com.badlogic.gdx.controllers.PovDirection;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
+import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class Player extends Triship implements InputProcessor, ControllerListener {
@@ -93,6 +94,16 @@ public class Player extends Triship implements InputProcessor, ControllerListene
     @Override
     public void setup() {
         super.setup();
+    }
+
+    @Override
+    public float getColliderRadius() {
+        return 1f;
+    }
+
+    @Override
+    public void collision(GameObject other) {
+        super.collision(other);
     }
 
     @Override

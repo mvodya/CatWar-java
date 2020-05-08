@@ -52,4 +52,14 @@ public class Bullet extends GameObject {
                 VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
         instance = new ModelInstance(model);
     }
+
+    @Override
+    public float getColliderRadius() {
+        return 1f;
+    }
+
+    @Override
+    public void collision(GameObject other) {
+        super.collision(other);
+    }
 }
