@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.utils.Array;
+import com.gentelmen.catwar.GameConfig;
 
 public class LandscapeComposer extends MapComposer {
 
@@ -37,11 +38,12 @@ public class LandscapeComposer extends MapComposer {
         }
         if (map[x][z] == 5) {
             int id = 0;
+            int mapsize = GameConfig.mapSize;
             boolean up, right, down, left;
-            right = map[(x + 1) % 50][z] == 5;
-            down = map[x][(z + 1) % 50] == 5;
-            left = map[(x - 1) % 50][z] == 5;
-            up = map[x][(z - 1) % 50] == 5;
+            right = map[(x + 1) % mapsize][z] == 5;
+            down = map[x][(z + 1) % mapsize] == 5;
+            left = map[(x - 1) % mapsize][z] == 5;
+            up = map[x][(z - 1) % mapsize] == 5;
 
             if(left || right) id = 2;
             if(up || down) id = 1;

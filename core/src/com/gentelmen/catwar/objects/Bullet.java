@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
+import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class Bullet extends GameObject {
@@ -26,7 +27,7 @@ public class Bullet extends GameObject {
 
     @Override
     public boolean tick(float delta) {
-        Vector3 direction = new Vector3(0, 0, 1);
+        Vector3 direction = new Vector3(0, 0, GameConfig.bulletSpeed);
         direction.mul(getRotation());
 
         Vector3 position = getPosition();
@@ -35,7 +36,7 @@ public class Bullet extends GameObject {
         instance.transform.setTranslation(position);
 
         lifetime += delta;
-        if (lifetime > 5f) kill();
+        if (lifetime > GameConfig.bulletLifetime) kill();
         return super.tick(delta);
     }
 

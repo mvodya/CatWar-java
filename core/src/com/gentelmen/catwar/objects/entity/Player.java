@@ -11,6 +11,7 @@ import com.badlogic.gdx.controllers.PovDirection;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
+import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.screens.GameScreen;
 
@@ -28,7 +29,7 @@ public class Player extends Triship implements InputProcessor, ControllerListene
     boolean canMove;
 
     public Player(GameScreen gameScreen) {
-        super(gameScreen, 6, 15, new Color(0.29f, 0.25f, 0.92f, 1), false);
+        super(gameScreen, GameConfig.playerHealth, GameConfig.playerSpeed, GameConfig.playerColor, false);
         score = 0;
         canMove = true;
     }
@@ -70,11 +71,14 @@ public class Player extends Triship implements InputProcessor, ControllerListene
                     gamepadZL += gamepad.getAxis(3);
                     gamepadXL += gamepad.getAxis(2);
                 }
-                controlDirection.z += Math.abs(gamepadZR) > 0.2f ? gamepadZR : 0f;
-                controlDirection.x += Math.abs(gamepadXR) > 0.2f ? gamepadXR : 0f;
-                controlDirection.z += Math.abs(gamepadZL) > 0.2f ? gamepadZL : 0f;
-                controlDirection.x += Math.abs(gamepadXL) > 0.2f ? gamepadXL : 0f;
-                if (Math.abs(gamepadZR) > 0.2f || Math.abs(gamepadXR) > 0.2f || Math.abs(gamepadZL) > 0.2f || Math.abs(gamepadXL) > 0.2f)
+                controlDirection.z += Math.abs(gamepadZR) > GameConfig.gamepadDeadzone ? gamepadZR : 0f;
+                controlDirection.x += Math.abs(gamepadXR) > GameConfig.gamepadDeadzone ? gamepadXR : 0f;
+                controlDirection.z += Math.abs(gamepadZL) > GameConfig.gamepadDeadzone ? gamepadZL : 0f;
+                controlDirection.x += Math.abs(gamepadXL) > GameConfig.gamepadDeadzone ? gamepadXL : 0f;
+                if (Math.abs(gamepadZR) > GameConfig.gamepadDeadzone ||
+                        Math.abs(gamepadXR) > GameConfig.gamepadDeadzone ||
+                        Math.abs(gamepadZL) > GameConfig.gamepadDeadzone ||
+                        Math.abs(gamepadXL) > GameConfig.gamepadDeadzone)
                     gamepadCorrection = true;
 
                 if (gamepad.getButton(0) || gamepad.getButton(2) || gamepad.getButton(4) || gamepad.getButton(5)) fire();

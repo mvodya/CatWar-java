@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.g3d.model.Node;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
+import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.Bullet;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.screens.GameScreen;
@@ -21,7 +22,7 @@ public class Triship extends Entity {
     private Vector3 velocity;
     private float friction;
 
-    private float fireCooldown = 0.3f;
+    private float fireCooldown = GameConfig.bulletFireCooldown;
     private float fireCooldownState = 0f;
 
     private Color color;
@@ -34,7 +35,7 @@ public class Triship extends Entity {
         this.color = color;
         this.enemyFire = enemyFire;
         velocity = new Vector3(0, 0, 0);
-        friction = 0.99f;
+        friction = GameConfig.shipFriction;
         instance.materials.get(0).set(ColorAttribute.createDiffuse(color));
     }
 

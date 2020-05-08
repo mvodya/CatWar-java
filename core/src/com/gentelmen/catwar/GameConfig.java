@@ -1,0 +1,38 @@
+package com.gentelmen.catwar;
+
+import com.badlogic.gdx.graphics.Color;
+
+public class GameConfig {
+    /***   ВЕРСИЯ ИГРЫ                    ***/
+    public static final String gameVersion = "alpha 0.1";
+    public static final String gameGitInfo = "{CI_INFO}";
+
+    /***   Основные настройки игры        ***/
+    // Размер окна при старте
+    public static final int screenWidth = 990;
+    public static final int screenHeight = 640;
+    // Размеры карты
+    public static final int mapSize = 50;
+    // Предел реагирования джойстиков для геймпадов
+    public static final float gamepadDeadzone = 0.2f;
+
+    /***   Настройки вида                 ***/
+    // Цвет игрока
+    public static final Color playerColor = new Color(0.29f, 0.25f, 0.92f, 1);
+    // Цвет врагов
+    public static final Color enemyColor = new Color();
+
+    /***   Настройки геймплея             ***/
+    // Количество жизней игрока
+    public static final float playerHealth = 6f;
+    // Скорость игрока
+    public static final float playerSpeed = 15f;
+    // Скорость пули
+    public static final float bulletSpeed = 1f;
+    // Время жизни пули
+    public static final float bulletLifetime = 5f;
+    // Стандартная скорость стрельбы кораблей
+    public static final float bulletFireCooldown = 0.3f;
+    // Коэфициент замедления кораблей (трение в пространстве)
+    public static final float shipFriction = 0.99f;
+}
