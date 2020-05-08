@@ -11,7 +11,8 @@ from PySide2.QtWidgets import (
   QGridLayout,
   QGroupBox,
   QSizePolicy,
-  QStyle
+  QStyle,
+  QHBoxLayout
 )
 from PySide2.QtGui import (
   QGuiApplication,
@@ -45,8 +46,10 @@ class MainWindow(QWidget):
     self.setWindowIcon(icon_main_window)
 
     # Создание виджетов
-    self.layout = QVBoxLayout()
-    self.setLayout(self.layout)
+    self.main_layout = QGridLayout()
+    self.down_layout = QHBoxLayout()
+    self.right_layout = QVBoxLayout()
+    self.setLayout(self.main_layout)
     self.dialog_call_button = QPushButton("Размер")
     self.water_button = QPushButton("Вода")
     self.road_button = QPushButton("Дорога")
@@ -80,11 +83,16 @@ class MainWindow(QWidget):
 
     # Добавление виджетов в макет
     self.scrollArea.setWidget(self.scrollAreaWidgetContents)
-    self.layout.addWidget(self.dialog_call_button)
-    self.layout.addWidget(self.scrollArea)
-    self.layout.addWidget(self.water_button)
-    self.layout.addWidget(self.road_button)
-    self.layout.addWidget(self.building_button)
+    self.main_layout.addWidget(self.dialog_call_button)
+    self.main_layout.addWidget(self.scrollArea, 0, 0)
+    self.main_layout.addLayout(self.down_layout, 1, 0)
+    self.main_layout.addLayout(self.right_layout, 0, 1)
+    self.down_layout.addWidget(self.water_button)
+    self.down_layout.addWidget(self.road_button)
+    self.down_layout.addWidget(self.building_button)
+    self.down_layout.addStretch()
+    self.right_layout.addWidget(self.dialog_call_button)
+    self.right_layout.addStretch()
 
   def dialog_call(self):
     self.ex_dialog = Dialog()
