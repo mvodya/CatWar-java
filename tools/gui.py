@@ -53,9 +53,6 @@ class MainWindow(QWidget):
     self.scrollArea = QScrollArea()
     self.scrollAreaWidgetContents = QWidget()
     sizePolicy = QSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
-    sizePolicy.setHorizontalStretch(0)
-    sizePolicy.setVerticalStretch(0)
-    sizePolicy.setHeightForWidth(self.scrollAreaWidgetContents.sizePolicy().hasHeightForWidth())
     self.dialog_call_button.setSizePolicy(sizePolicy)
     self.scrollAreaWidgetContents.setSizePolicy(sizePolicy)
     self.gridLayout = QGridLayout(self.scrollAreaWidgetContents)
@@ -64,7 +61,7 @@ class MainWindow(QWidget):
     for i in range(width):
       self.buttons.append([])
       for j in range(length):
-        self.buttons[i].append(QPushButton(self.scrollAreaWidgetContents))
+        self.buttons[i].append(QPushButton())
     # Добавление кнопок на форму
     for i in range(width):
       for j in range(length):
