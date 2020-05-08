@@ -138,18 +138,16 @@ public class GameScreen extends ScreenAdapter {
             if (!object.tick(delta)) {
                 object.dispose();
                 objectIterator.remove();
+                continue;
             }
-        }
-
-        // Player collision check
-        Vector3 playerPos = player.getPosition();
-        float playerRadius = player.getColliderRadius();
-        for(GameObject other : gameObjects) {
-            if (other == player) continue;
-            float checker = playerPos.dst(other.getPosition()) - playerRadius- other.getColliderRadius();
-            if (checker < 0) {
-                player.collision(other);
-                other.collision(player);
+            // Collision check
+            Vector3 objectPos = object.getPosition();
+            float objectRadius = object.getColliderRadius();
+            for (int i = 0; i < gameObjects.size; i++) {
+                GameObject other = gameObjects.get(i);
+                if (other == object) continue;
+                float checker = objectPos.dst(other.getPosition()) - objectRadius - other.getColliderRadius();
+                if (checker < 0) object.collision(other);
             }
         }
     }

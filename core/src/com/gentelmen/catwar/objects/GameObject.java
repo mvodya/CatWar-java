@@ -56,7 +56,7 @@ public class GameObject {
     }
 
     public float getColliderRadius() {
-        return 10f;
+        return 3f;
     }
 
     public void collision(GameObject other) {
