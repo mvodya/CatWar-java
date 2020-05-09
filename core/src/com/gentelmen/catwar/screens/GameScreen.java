@@ -17,7 +17,9 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
 import com.gentelmen.catwar.CatWarGame;
+import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.map.GameMap;
+import com.gentelmen.catwar.map.SpawnCoordinator;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.objects.entity.Player;
 import com.gentelmen.catwar.ui.DebugUI;
@@ -42,7 +44,7 @@ public class GameScreen extends ScreenAdapter {
     // Игровая карта
     GameMap gameMap;
     // Время игры
-    float gameTime = 0f;
+    public float gameTime = 0f;
 
     // Интерфейс
     public GameUI gameUI;
@@ -53,6 +55,10 @@ public class GameScreen extends ScreenAdapter {
     // Массив игровых объектов
     public Array<GameObject> gameObjects = new Array<GameObject>();
     public Player player;
+
+    // Координатор спавна врагов
+    private float spawnCoordinatorTimer = 3f;
+    public SpawnCoordinator spawnCoordinator;
 
     // 3D Ассеты
     public AssetManager assetManager = new AssetManager();
@@ -68,7 +74,7 @@ public class GameScreen extends ScreenAdapter {
         assetManager.finishLoading();
 
         // Создаем игрока
-        player = new Player(this, new Vector3(10, 8, 10));
+        player = new Player(this, new Vector3(10, GameConfig.gameHeight, 10));
         gameObjects.add(player);
 
         // Создаем камеру
@@ -92,6 +98,9 @@ public class GameScreen extends ScreenAdapter {
         gameMap = new GameMap(assetManager);
         gameMap.Generate();
         gameMap.Caching();
+
+        // Координатор спавна врагов
+        spawnCoordinator = new SpawnCoordinator(this);
 
         // Инициализируем интерфейс
         gameUI = new GameUI();
@@ -135,6 +144,7 @@ public class GameScreen extends ScreenAdapter {
         while (objectIterator.hasNext()) {
             object = objectIterator.next();
             if (!object.tick(delta)) {
+                spawnCoordinator.killCounter(object);
                 object.dispose();
                 objectIterator.remove();
                 continue;
@@ -148,6 +158,12 @@ public class GameScreen extends ScreenAdapter {
                 float checker = objectPos.dst(other.getPosition()) - objectRadius - other.getColliderRadius();
                 if (checker < 0) object.collision(other);
             }
+        }
+
+        spawnCoordinatorTimer -= delta;
+        if (spawnCoordinatorTimer < 0) {
+            spawnCoordinatorTimer = 3f;
+            spawnCoordinator.update();
         }
     }
 
