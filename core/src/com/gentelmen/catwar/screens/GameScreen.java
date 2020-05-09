@@ -50,7 +50,7 @@ public class GameScreen extends ScreenAdapter {
     public GameUI gameUI;
     public DebugUI debugUI;
     // Включен ли режим debug?
-    public boolean debugMode = true; // TODO: Временно включен по умолчанию
+    public boolean debugMode = false;
 
     // Массив игровых объектов
     public Array<GameObject> gameObjects = new Array<GameObject>();
