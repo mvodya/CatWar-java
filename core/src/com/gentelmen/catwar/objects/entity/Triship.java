@@ -42,10 +42,12 @@ public class Triship extends Entity {
     @Override
     public boolean tick(float delta) {
         Vector3 position = getPosition();
+        float heightDelta = GameConfig.gameHeight - position.y;
 
         controlDirection = controlDirection.nor();
 
         velocity.add(controlDirection);
+        velocity.y = heightDelta;
         velocity.scl(friction);
         velocity.clamp(0, speed);
 
@@ -80,5 +82,10 @@ public class Triship extends Entity {
         model = gameScreen.assetManager.get("models/triship.g3dj", Model.class);
         instance = new ModelInstance(model);
         //instance.transform.setToTranslation(10, 8, 10);
+    }
+
+    @Override
+    public float getColliderRadius() {
+        return 2f;
     }
 }

@@ -7,7 +7,7 @@ import com.gentelmen.catwar.screens.GameScreen;
 
 public class EnemyTriship extends Triship {
 
-    float timer = 1f;
+    float timer = 3f;
     int movementState = 0;
     Vector3 lastPlayerPos;
     Vector3 lastDirectionToPlayer;
@@ -22,7 +22,7 @@ public class EnemyTriship extends Triship {
         timer -= delta;
 
         if (timer < 0) {
-            timer = 1f;
+            timer = 3f;
             logic();
         }
 
@@ -70,7 +70,7 @@ public class EnemyTriship extends Triship {
 
     @Override
     protected void death() {
-        gameScreen.player.addScore(50);
+        gameScreen.player.addScore(50 * (int)(gameScreen.gameTime / 30));
         kill();
     }
 }
