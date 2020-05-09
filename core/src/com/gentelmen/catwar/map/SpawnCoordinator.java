@@ -24,7 +24,7 @@ public class SpawnCoordinator {
                 Vector3 randomVector = new Vector3().setToRandomDirection();
                 randomVector.scl(10f);
                 spawnPosition.add(playerPosition).add(randomVector);
-                spawnPosition.y = GameConfig.gameHeight;
+                spawnPosition.y = GameConfig.gameHeight + 10f;
 
                 EnemyTriship enemyTriship = new EnemyTriship(gameScreen, spawnPosition);
                 gameScreen.gameObjects.add(enemyTriship);

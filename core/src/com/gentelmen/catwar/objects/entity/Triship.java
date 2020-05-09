@@ -42,10 +42,12 @@ public class Triship extends Entity {
     @Override
     public boolean tick(float delta) {
         Vector3 position = getPosition();
+        float heightDelta = GameConfig.gameHeight - position.y;
 
         controlDirection = controlDirection.nor();
 
         velocity.add(controlDirection);
+        velocity.y = heightDelta;
         velocity.scl(friction);
         velocity.clamp(0, speed);
 
