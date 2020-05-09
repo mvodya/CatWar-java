@@ -4,12 +4,13 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.MathUtils;
 
 public class GameUI extends UI {
     Texture img_health;
     TextureRegion regionlife;
     BitmapFont fontpoint;
-    CharSequence inf_points;
+    CharSequence inf_points, inf_time;
     Sprite sprite;
 
     public GameUI() {
@@ -35,8 +36,11 @@ public class GameUI extends UI {
         if (halflife) {
             batch.draw(regionlife, lifeX, -10);                      // отрисовка полужизни при ее наличии
         }
-        inf_points = "points " + gameScreen.player.getScore();
+        inf_points = "Score: " + gameScreen.player.getScore();
+        inf_time = "Game time: " + MathUtils.round(gameScreen.gameTime);
         fontpoint.draw(batch, inf_points, 5, 50);
+        fontpoint.draw(batch, inf_time, 5, 70);
+        //System.out.println(Gdx.graphics.getWidth() + " " + Gdx.graphics.getHeight() + " " + (Gdx.graphics.getHeight() - 400));
     }
 
     @Override
