@@ -71,7 +71,7 @@ public class Triship extends Entity {
 
     @Override
     public void dispose() {
-        super.dispose();
+        //super.dispose();
     }
 
     @Override
