@@ -4,6 +4,8 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.gentelmen.catwar.map.GameMap;
 
+import java.util.Queue;
+
 public class DebugUI extends UI {
     BitmapFont standartFont, smallFont;
     CharSequence fps, inf_fps, coordinates_camera, coordinates_player, inf_health, vsync, inf_monitor, max_fps, num_obj, inf_map;
@@ -18,10 +20,9 @@ public class DebugUI extends UI {
 
     @Override
     public void draw(float delta) {
-        fps = "FPS: " + Math.round(Float.parseFloat(String.valueOf(1000/(delta*1000)))*100)/100f + " "
-                + Math.round(Float.parseFloat(String.valueOf(1000/(delta*100)))*10)/10f + " "
-                + Math.round(Float.parseFloat(String.valueOf(1000/(delta*1000/60)))*10)/10f;
-        inf_fps = "1 sec          10 sec         60 sec";
+        fps = "FPS:  " + Gdx.graphics.getFramesPerSecond() + "    "
+                + delta * 1000;
+        inf_fps = "FPS         ms";
         coordinates_camera = "camera: "
                 + Math.round(gameScreen.camera.position.x * 100)/100f + " "
                 + Math.round(gameScreen.camera.position.y * 100)/100f + " "
