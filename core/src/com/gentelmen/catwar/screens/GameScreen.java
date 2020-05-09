@@ -41,6 +41,8 @@ public class GameScreen extends ScreenAdapter {
 
     // Игровая карта
     GameMap gameMap;
+    // Время игры
+    float gameTime = 0f;
 
     // Интерфейс
     public GameUI gameUI;
@@ -68,10 +70,6 @@ public class GameScreen extends ScreenAdapter {
         // Создаем игрока
         player = new Player(this, new Vector3(10, 8, 10));
         gameObjects.add(player);
-
-        // Тестовый объект
-        GameObject testObject = new GameObject(this);
-        gameObjects.add(testObject);
 
         // Создаем камеру
         // TODO: Вытащить в отдельный класс
@@ -131,6 +129,7 @@ public class GameScreen extends ScreenAdapter {
     }
 
     void tick(float delta) {
+        gameTime += delta;
         GameObject object;
         Iterator<GameObject> objectIterator = gameObjects.iterator();
         while (objectIterator.hasNext()) {
