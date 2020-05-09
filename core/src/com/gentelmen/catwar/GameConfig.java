@@ -27,6 +27,10 @@ public class GameConfig {
     public static final float playerHealth = 6f;
     // Скорость игрока
     public static final float playerSpeed = 15f;
+    // Количество жизней врага
+    public static final float enemyTrishipHealth = 6f;
+    // Скорость врага
+    public static final float enemyTrishipSpeed = 10f;
     // Скорость пули
     public static final float bulletSpeed = 1f;
     // Время жизни пули
