@@ -21,7 +21,10 @@ from PySide2.QtGui import (
 )
 from PySide2.QtCore import Qt
 
+
 length, width = 0, 0
+trigger = False
+mapa = []
 
 hole_style = u"QPushButton { background-color: #FFFFFF; }"
 land_style = u"QPushButton { background-color: #228B22; }"
@@ -39,9 +42,19 @@ class MainWindow(QWidget):
   def __init__(self):
     super().__init__()
     self.switch = 1
+    if trigger is False:
+      self.read_file()
     self.main_window_ui()
     self.show()
   
+  def read_file(self):
+    input_file = open("../core/assets/mapdata/mp_data.txt", "r")
+    for i in input_file:
+      mapa.append(i.split())
+    global width, length
+    width = len(mapa)
+    length = len(mapa[0])
+    
   def main_window_ui(self):
     # Параметры основного окна
     self.setWindowTitle("Редактор карты")
@@ -63,7 +76,7 @@ class MainWindow(QWidget):
     self.down_layout = QHBoxLayout()
     self.right_layout = QVBoxLayout()
     self.setLayout(self.main_layout)
-    self.dialog_call_button = QPushButton("Задать новый размер")
+    self.dialog_call_button = QPushButton("Создать новую карту")
     self.reset_button = QPushButton("Сброс")
     self.hole_button = QPushButton("Пустота")
     self.hole_button.setStyleSheet(hole_style_button)
@@ -104,15 +117,21 @@ class MainWindow(QWidget):
 
     # Создание массива кнопок 
     self.buttons = []
-    self.map = []
     for i in range(width):
       self.buttons.append([])
-      self.map.append([])
       for j in range(length):
         self.buttons[i].append(QPushButton())
-        self.buttons[i][j].setStyleSheet(land_style)
+        if int(mapa[i][j]) == 0:
+          self.buttons[i][j].setStyleSheet(hole_style)
+        elif int(mapa[i][j]) == 1:
+          self.buttons[i][j].setStyleSheet(land_style)
+        elif int(mapa[i][j]) == 2:
+          self.buttons[i][j].setStyleSheet(building_style)
+        elif int(mapa[i][j]) == 4:
+          self.buttons[i][j].setStyleSheet(water_style)
+        elif int(mapa[i][j]) == 5:
+          self.buttons[i][j].setStyleSheet(road_style)
         self.buttons[i][j].clicked.connect(partial(self.set_label, i, j))
-        self.map[i].append(1)
 
     # Добавление кнопок на форму
     for i in range(width):
@@ -174,11 +193,11 @@ class MainWindow(QWidget):
     elif self.switch == 5:
       self.buttons[i][j].setStyleSheet(road_style)
 
-    self.map[i][j] = self.switch
+    mapa[i][j] = self.switch
 
   def debuger(self):
-    for i in range(len(self.map)):
-      print(self.map[i])
+    for i in range(len(mapa)):
+      print(mapa[i])
 
 class Dialog(QDialog):
 
@@ -209,10 +228,17 @@ class Dialog(QDialog):
 
   # Получение значений длины и ширины
   def set_field_size(self):
-    global length
+    global length, width
     length = int(self.dialog_length.text())
-    global width
     width = int(self.dialog_width.text())
+    global trigger, mapa
+    trigger = True
+    mapa = []
+    print(width)
+    for i in range(width):
+      mapa.append([])
+      for j in range(length):
+        mapa[i].append(1)
     self.close()
     self.ex_main_window = MainWindow()
 
@@ -220,6 +246,6 @@ class Dialog(QDialog):
 # Создание Qt приложения
 app = QApplication(sys.argv)
 # Создание и вызов диалогового окна
-ex_dialog = Dialog()
+ex_main_window = MainWindow()
 # Запуск основного Qt цикла
 sys.exit(app.exec_())
