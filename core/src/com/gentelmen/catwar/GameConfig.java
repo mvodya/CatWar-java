@@ -26,15 +26,15 @@ public class GameConfig {
     // Высота полета всех воздушных существ
     public static final float gameHeight = 8f;
     // Количество жизней игрока
-    public static final float playerHealth = 6f;
+    public static final float playerHealth = 10f;
     // Скорость игрока
     public static final float playerSpeed = 15f;
     // Количество жизней врага
-    public static final float enemyTrishipHealth = 6f;
+    public static final float enemyTrishipHealth = 2f;
     // Скорость врага
     public static final float enemyTrishipSpeed = 10f;
     // Скорость пули
-    public static final float bulletSpeed = 1f;
+    public static final float bulletSpeed = 0.5f;
     // Время жизни пули
     public static final float bulletLifetime = 5f;
     // Стандартная скорость стрельбы кораблей
