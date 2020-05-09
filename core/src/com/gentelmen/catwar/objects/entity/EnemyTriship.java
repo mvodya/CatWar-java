@@ -1,13 +1,71 @@
 package com.gentelmen.catwar.objects.entity;
 
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class EnemyTriship extends Triship {
 
+    float timer = 1f;
+    int movementState = 0;
+    Vector3 lastPlayerPos;
+    Vector3 lastDirectionToPlayer;
+
     public EnemyTriship(GameScreen gameScreen, Vector3 spawnPosition){
         super(gameScreen, spawnPosition, GameConfig.enemyTrishipHealth, GameConfig.enemyTrishipSpeed, GameConfig.enemyColor, true);
+        lastPlayerPos = gameScreen.player.getPosition();
+    }
+
+    @Override
+    public boolean tick(float delta) {
+        timer -= delta;
+
+        if (timer < 0) {
+            timer = 1f;
+            logic();
+        }
+
+        switch (movementState) {
+            case 0:
+                controlDirection.x = MathUtils.sin(gameScreen.gameTime);
+                controlDirection.z = MathUtils.cos(gameScreen.gameTime);
+                break;
+            case 1:
+                controlDirection.x = MathUtils.cos(gameScreen.gameTime);
+                controlDirection.z = MathUtils.sin(gameScreen.gameTime);
+                break;
+            case 2:
+            case 3:
+                controlDirection.x = lastDirectionToPlayer.x + MathUtils.cos(gameScreen.gameTime*2f) / 2f;
+                controlDirection.z = lastDirectionToPlayer.z + MathUtils.sin(gameScreen.gameTime*2f) / 2f;
+                break;
+            case 4:
+                controlDirection.x = lastDirectionToPlayer.x + MathUtils.cos(gameScreen.gameTime*2f) / 2f;
+                controlDirection.z = lastDirectionToPlayer.z + MathUtils.sin(gameScreen.gameTime*2f) / 2f;
+                fire();
+                break;
+            case 5:
+            case 6:
+                controlDirection.x = lastDirectionToPlayer.x + MathUtils.sin(gameScreen.gameTime*5f) / 3f;
+                controlDirection.z = lastDirectionToPlayer.z + MathUtils.cos(gameScreen.gameTime*5f) / 3f;
+                break;
+            case 7:
+                controlDirection.x = lastDirectionToPlayer.x + MathUtils.sin(gameScreen.gameTime*5f) / 3f;
+                controlDirection.z = lastDirectionToPlayer.z + MathUtils.cos(gameScreen.gameTime*5f) / 3f;
+                fire();
+                break;
+
+        }
+
+        return super.tick(delta);
+    }
+
+    private void logic() {
+        movementState = MathUtils.random(0, 7); //movementState  = 3;
+        lastPlayerPos = gameScreen.player.getPosition();
+        lastDirectionToPlayer = lastPlayerPos.cpy();
+        lastDirectionToPlayer.sub(getPosition()).nor();
     }
 
     @Override
