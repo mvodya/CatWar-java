@@ -1,5 +1,6 @@
 package com.gentelmen.catwar;
 
+import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
@@ -15,7 +16,8 @@ public class CatWarGame extends Game {
 
 	@Override
 	public void create () {
-		Gdx.graphics.setWindowedMode(GameConfig.screenWidth, GameConfig.screenHeight);
+		if (Gdx.app.getType() == Application.ApplicationType.Desktop)
+			Gdx.graphics.setWindowedMode(GameConfig.screenWidth, GameConfig.screenHeight);
 		setScreen(new GameScreen(this)); // TODO: not yet invented :P
 	}
 	
