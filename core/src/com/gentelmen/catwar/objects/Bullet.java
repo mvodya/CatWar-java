@@ -9,6 +9,8 @@ import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
+import com.gentelmen.catwar.objects.entity.Entity;
+import com.gentelmen.catwar.objects.entity.Player;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class Bullet extends GameObject {
@@ -61,6 +63,15 @@ public class Bullet extends GameObject {
 
     @Override
     public void collision(GameObject other) {
+        if (other instanceof Entity) {
+            if (((Entity) other).isEnemy() && !enemyFire) {
+                ((Entity) other).damage(1f);
+                kill();
+            } else if (other instanceof Player && enemyFire) {
+                ((Player) other).damage(1f);
+                kill();
+            }
+        }
         super.collision(other);
     }
 }
