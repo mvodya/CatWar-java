@@ -125,6 +125,7 @@ public class Player extends Triship implements InputProcessor, ControllerListene
             case Input.Keys.D:
                 moveRight = true;
                 break;
+            case Input.Keys.APOSTROPHE:
             case Input.Keys.F12:
                 gameScreen.debugMode = !gameScreen.debugMode;
                 break;
