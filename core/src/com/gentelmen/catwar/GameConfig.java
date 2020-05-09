@@ -23,6 +23,8 @@ public class GameConfig {
     public static final Color enemyColor = new Color(0.92f,0.25f,0.29f,1);
 
     /***   Настройки геймплея             ***/
+    // Высота полета всех воздушных существ
+    public static final float gameHeight = 8f;
     // Количество жизней игрока
     public static final float playerHealth = 6f;
     // Скорость игрока
