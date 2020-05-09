@@ -1,6 +1,6 @@
 # Cat WAR
 
-![catwar-logo](uploads/81184759e0349656a5170e2bc291ed29/catwar-logo.png)
+![catwar-logo](assets/catwar-logo.png)
 
 [[Открыть WEB игру]](http://gentlemens.s.frogling.com/catwar-java) (обновляется автоматически)
 
