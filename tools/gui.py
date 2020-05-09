@@ -2,11 +2,11 @@ import sys
 from functools import partial
 
 from PySide2.QtWidgets import (
-  QApplication, 
-  QDialog, 
-  QLineEdit, 
-  QVBoxLayout, 
-  QPushButton, 
+  QApplication,
+  QDialog,
+  QLineEdit,
+  QVBoxLayout,
+  QPushButton,
   QWidget,
   QScrollArea,
   QGridLayout,
@@ -21,24 +21,28 @@ from PySide2.QtGui import (
 )
 from PySide2.QtCore import Qt
 
-
+# Глобальные переменные
 length, width = 0, 0
 trigger = False
 mapa = []
 
+# CSS стили для кнопок в скролле
 hole_style = u"QPushButton { background-color: #FFFFFF; }"
 land_style = u"QPushButton { background-color: #228B22; }"
 building_style = u"QPushButton { background-color: #808080; }"
 water_style = u"QPushButton { background-color: #4682B4; }"
 road_style = u"QPushButton { background-color: #000000; }"
+
+# CSS стили для управляющих кнопок
 hole_style_button = u"QPushButton { color: #FFFFFF; font-weight: bold; }"
 land_style_button = u"QPushButton { color: #228B22; font-weight: bold; }"
 building_style_button = u"QPushButton { color: #808080; font-weight: bold; }"
 water_style_button = u"QPushButton { color: #4682B4; font-weight: bold; }"
 road_style_button = u"QPushButton { color: #000000; font-weight: bold; }"
 
+# Основное окно
 class MainWindow(QWidget):
-  
+
   def __init__(self):
     super().__init__()
     self.switch = 1
@@ -46,7 +50,8 @@ class MainWindow(QWidget):
       self.read_file()
     self.main_window_ui()
     self.show()
-  
+
+  # Чтение карты из файла
   def read_file(self):
     input_file = open("../core/assets/mapdata/mp_data.txt", "r")
     for i in input_file:
@@ -54,7 +59,8 @@ class MainWindow(QWidget):
     global width, length
     width = len(mapa)
     length = len(mapa[0])
-    
+
+  # Интерфейс основного окна
   def main_window_ui(self):
     # Параметры основного окна
     self.setWindowTitle("Редактор карты")
@@ -71,11 +77,13 @@ class MainWindow(QWidget):
     icon_main_window = QIcon("icon_main_window.png")
     self.setWindowIcon(icon_main_window)
 
-    # Создание виджетов
+    ## Создание виджетов
+    # Макеты
     self.main_layout = QGridLayout()
     self.down_layout = QHBoxLayout()
     self.right_layout = QVBoxLayout()
     self.setLayout(self.main_layout)
+    # Кнопки
     self.dialog_call_button = QPushButton("Создать новую карту")
     self.save_button = QPushButton("Сохранить")
     self.hole_button = QPushButton("Пустота")
@@ -88,9 +96,9 @@ class MainWindow(QWidget):
     self.road_button.setStyleSheet(road_style_button)
     self.building_button = QPushButton("Здание")
     self.building_button.setStyleSheet(building_style_button)
+    # Скролл
     self.scrollArea = QScrollArea()
     self.scrollAreaWidgetContents = QWidget()
-    self.debug = QPushButton()
 
     # Действия кнопок
     self.dialog_call_button.clicked.connect(self.dialog_call)
@@ -100,7 +108,6 @@ class MainWindow(QWidget):
     self.building_button.clicked.connect(self.put_the_building)
     self.water_button.clicked.connect(self.put_the_water)
     self.road_button.clicked.connect(self.put_the_road)
-    self.debug.clicked.connect(self.debuger)
 
     # Политика размеров
     sizePolicy = QSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
@@ -137,30 +144,35 @@ class MainWindow(QWidget):
       for j in range(length):
         self.gridLayout.addWidget(self.buttons[i][j], i, j)
 
-    # Добавление виджетов в макет
+    ## Добавление виджетов в макет
+    # Скролл
     self.scrollArea.setWidget(self.scrollAreaWidgetContents)
+    # Основной макет
     self.main_layout.addWidget(self.dialog_call_button)
     self.main_layout.addWidget(self.scrollArea, 0, 0)
     self.main_layout.addLayout(self.down_layout, 1, 0)
     self.main_layout.addLayout(self.right_layout, 0, 1)
+    # Нижний макет
     self.down_layout.addWidget(self.hole_button)
     self.down_layout.addWidget(self.land_button)
     self.down_layout.addWidget(self.building_button)
     self.down_layout.addWidget(self.water_button)
     self.down_layout.addWidget(self.road_button)
-    self.down_layout.addWidget(self.debug)
     self.down_layout.addStretch()
+    # Правый макет
     self.right_layout.addWidget(self.dialog_call_button)
     self.right_layout.addWidget(self.save_button)
     self.right_layout.addStretch()
 
+  # Вызов диалогового окна
   def dialog_call(self):
     self.ex_dialog = Dialog()
     # Показать окно диалога
     self.show()
     # Закрыть основное окно
     self.close()
-  
+
+  # Сохранение карты в файл
   def save(self):
     output_file = open("../core/assets/mapdata/mp_data.txt", "w")
     for i in range(width):
@@ -169,22 +181,27 @@ class MainWindow(QWidget):
         if j == width - 1:
           output_file.write("\n")
 
-
+  # Поставть пустоту
   def put_the_hole(self):
     self.switch = 0
 
+  # Поставить землю
   def put_the_land(self):
     self.switch = 1
 
+  # Поставить здание
   def put_the_building(self):
     self.switch = 2
 
+  # Поставить воду
   def put_the_water(self):
     self.switch = 4
 
+  # Поставить дорогу
   def put_the_road(self):
     self.switch = 5
 
+  # Покраска кнопки в скролле
   def set_label(self, i, j):
     if self.switch == 0:
       self.buttons[i][j].setStyleSheet(hole_style)
@@ -196,13 +213,10 @@ class MainWindow(QWidget):
       self.buttons[i][j].setStyleSheet(water_style)
     elif self.switch == 5:
       self.buttons[i][j].setStyleSheet(road_style)
-
     mapa[i][j] = self.switch
 
-  def debuger(self):
-    for i in range(len(mapa)):
-      print(mapa[i])
 
+# Диалоговое окно
 class Dialog(QDialog):
 
   def __init__(self):
