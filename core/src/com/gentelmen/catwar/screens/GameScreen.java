@@ -162,7 +162,7 @@ public class GameScreen extends ScreenAdapter {
 
         spawnCoordinatorTimer -= delta;
         if (spawnCoordinatorTimer < 0) {
-            spawnCoordinatorTimer = 3f;
+            spawnCoordinatorTimer = 1f;
             spawnCoordinator.update();
         }
     }

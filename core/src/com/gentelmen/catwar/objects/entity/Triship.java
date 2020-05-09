@@ -81,4 +81,9 @@ public class Triship extends Entity {
         instance = new ModelInstance(model);
         //instance.transform.setToTranslation(10, 8, 10);
     }
+
+    @Override
+    public float getColliderRadius() {
+        return 2f;
+    }
 }
