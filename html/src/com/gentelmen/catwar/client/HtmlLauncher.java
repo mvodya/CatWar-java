@@ -5,6 +5,7 @@ import com.badlogic.gdx.backends.gwt.GwtApplication;
 import com.badlogic.gdx.backends.gwt.GwtApplicationConfiguration;
 import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.GameConfig;
+import com.google.gwt.user.client.Window;
 
 public class HtmlLauncher extends GwtApplication {
 
@@ -12,7 +13,7 @@ public class HtmlLauncher extends GwtApplication {
         @Override
         public GwtApplicationConfiguration getConfig () {
                 System.out.println(GameConfig.gameVersion + " / " + GameConfig.gameGitInfo);
-                return new GwtApplicationConfiguration(GameConfig.screenWidth, GameConfig.screenHeight);
+                return new GwtApplicationConfiguration(Window.getClientWidth(), Window.getClientHeight());
         }
         // END CODE FOR FIXED SIZE APPLICATION
 
