@@ -3,16 +3,13 @@ package com.gentelmen.catwar.ui;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.GameConfig;
-import com.gentelmen.catwar.map.GameMap;
 
-import java.util.Queue;
 
 public class DebugUI extends UI {
     BitmapFont standartFont, smallFont;
     CharSequence fps, inf_fps, coordinates_camera, coordinates_player, inf_health, vsync, inf_monitor, max_fps, num_obj, inf_map,
-    version;
+    version, last_commit, inf_enemy;
     Texture img_cat;
     private static final int left_position_x = 5;
 
@@ -26,6 +23,7 @@ public class DebugUI extends UI {
 
     @Override
     public void draw(float delta) {
+        float mincoef = Math.max(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         fps = "FPS:  " + Gdx.graphics.getFramesPerSecond() + "    "
                 + delta * 1000;
         inf_fps = "FPS         ms";
@@ -44,6 +42,8 @@ public class DebugUI extends UI {
         num_obj = "Num objects: " + gameScreen.gameObjects.size;
         inf_map = "Num instances:  " + gameMap.getSizeInstances() + " Size: " + GameConfig.mapSize + "x" + GameConfig.mapSize;
         version = "Version: " + GameConfig.gameVersion;
+        last_commit = "Last commit: " + GameConfig.gameGitInfo;
+        inf_enemy = "Num enemies: " + gameScreen.spawnCoordinator.trishipCount;
         standartFont.draw(batch, fps, left_position_x, Gdx.graphics.getHeight()-20);
         smallFont.draw(batch, inf_fps, 60, Gdx.graphics.getHeight() - 10);
         standartFont.draw(batch, coordinates_camera, Gdx.graphics.getWidth() - 250, Gdx.graphics.getHeight()-20);
@@ -54,9 +54,15 @@ public class DebugUI extends UI {
         //standartFont.draw(batch, max_fps, Gdx.graphics.getWidth() - 280, Gdx.graphics.getHeight()/10);
         standartFont.draw(batch, num_obj, left_position_x, Gdx.graphics.getHeight()-80);
         standartFont.draw(batch, inf_map, left_position_x, Gdx.graphics.getHeight()-100);
-        standartFont.draw(batch, version, Gdx.graphics.getWidth() - 250, Gdx.graphics.getHeight()/16);
-        batch.draw(img_cat, Gdx.graphics.getWidth() - 50, Gdx.graphics.getHeight()/20 - 10, Gdx.graphics.getWidth()/20, Gdx.graphics.getHeight()/20);
-        //batch.draw(img_cat, Gdx.graphics.getWidth() - 210, Gdx.graphics.getHeight()/12);
+        standartFont.draw(batch, version, Gdx.graphics.getWidth() - 250, Gdx.graphics.getHeight()/15);
+        batch.draw(img_cat, Gdx.graphics.getWidth() - 70, Gdx.graphics.getHeight()/20 - 10, mincoef/18, mincoef/19);
+        standartFont.draw(batch, last_commit, Gdx.graphics.getWidth() - 250, Gdx.graphics.getHeight()/28);
+        standartFont.draw(batch, inf_enemy, left_position_x, Gdx.graphics.getHeight()-120);
+    }
+
+    public float imageSize(float width, float height){
+        float mincoef = width > height ? width : height;
+        return mincoef;
     }
 
     public void debugPrint(String message){
