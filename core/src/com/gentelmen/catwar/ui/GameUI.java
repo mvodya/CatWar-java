@@ -26,6 +26,7 @@ public class GameUI extends UI {
         boolean halflife = false;                                       // true - если есть только полужизнь
         int lifeX = 0;                                                  // координаты полужизни по х
         int lifes = (int) gameScreen.player.getHealth() / 2;            // колво целых жизней
+        int timegame = MathUtils.round(gameScreen.gameTime); // время
         if ((int) gameScreen.player.getHealth() % 2 != 0) {             // чек наличия полужизни
             halflife = true;
         }
@@ -37,10 +38,13 @@ public class GameUI extends UI {
             batch.draw(regionlife, lifeX, -10);                      // отрисовка полужизни при ее наличии
         }
         inf_points = "Score: " + gameScreen.player.getScore();
-        inf_time = "Game time: " + MathUtils.round(gameScreen.gameTime);
+        if(timegame < 60) {
+            inf_time = "Game time: " + timegame + "s";
+        } else{
+            inf_time = "Game time: " + timegame/60 + "m " + timegame%60 + "s";
+        }
         fontpoint.draw(batch, inf_points, 5, 50);
         fontpoint.draw(batch, inf_time, 5, 70);
-        //System.out.println(Gdx.graphics.getWidth() + " " + Gdx.graphics.getHeight() + " " + (Gdx.graphics.getHeight() - 400));
     }
 
     @Override
