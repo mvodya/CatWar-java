@@ -59,7 +59,5 @@ public class GameObject {
         return 3f;
     }
 
-    public void collision(GameObject other) {
-        System.out.println(this + " /// " + other);
-    }
+    public void collision(GameObject other) { }
 }
