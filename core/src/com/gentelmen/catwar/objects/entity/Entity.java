@@ -1,5 +1,6 @@
 package com.gentelmen.catwar.objects.entity;
 
+import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.screens.GameScreen;
 
@@ -7,8 +8,9 @@ public class Entity extends GameObject {
     private float maxHealth;
     private float health;
 
-    public Entity(GameScreen gameScreen, float health) {
+    public Entity(GameScreen gameScreen, Vector3 spawnPosition, float health) {
         super(gameScreen);
+        instance.transform.setTranslation(spawnPosition);
         maxHealth = health;
         this.health = health;
     }

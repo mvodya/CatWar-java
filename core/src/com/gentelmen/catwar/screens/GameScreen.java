@@ -66,7 +66,7 @@ public class GameScreen extends ScreenAdapter {
         assetManager.finishLoading();
 
         // Создаем игрока
-        player = new Player(this);
+        player = new Player(this, new Vector3(10, 8, 10));
         gameObjects.add(player);
 
         // Тестовый объект

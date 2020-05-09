@@ -28,8 +28,8 @@ public class Triship extends Entity {
     private Color color;
     boolean enemyFire;
 
-    public Triship(GameScreen gameScreen, float health, float speed, Color color, boolean enemyFire) {
-        super(gameScreen, health);
+    public Triship(GameScreen gameScreen, Vector3 spawnPosition, float health, float speed, Color color, boolean enemyFire) {
+        super(gameScreen, spawnPosition, health);
         controlDirection = new Vector3();
         this.speed = speed;
         this.color = color;
@@ -79,6 +79,6 @@ public class Triship extends Entity {
         ModelBuilder modelBuilder = new ModelBuilder();
         model = gameScreen.assetManager.get("models/triship.g3dj", Model.class);
         instance = new ModelInstance(model);
-        instance.transform.setToTranslation(10, 8, 10);
+        //instance.transform.setToTranslation(10, 8, 10);
     }
 }

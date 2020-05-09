@@ -28,8 +28,8 @@ public class Player extends Triship implements InputProcessor, ControllerListene
 
     boolean canMove;
 
-    public Player(GameScreen gameScreen) {
-        super(gameScreen, GameConfig.playerHealth, GameConfig.playerSpeed, GameConfig.playerColor, false);
+    public Player(GameScreen gameScreen, Vector3 spawnPosition) {
+        super(gameScreen, spawnPosition, GameConfig.playerHealth, GameConfig.playerSpeed, GameConfig.playerColor, false);
         score = 0;
         canMove = true;
     }
