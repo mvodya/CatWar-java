@@ -17,7 +17,7 @@ public class SpawnCoordinator {
     }
 
     public void update() {
-        if (trishipCount < 4 + (int)(gameScreen.gameTime / 25)) {
+        if (trishipCount < 4 + (int)(gameScreen.gameTime / 25) && trishipCount < 25) {
             if (trishipCount < 3 || MathUtils.randomBoolean()) {
                 Vector3 spawnPosition = new Vector3();
                 Vector3 playerPosition = gameScreen.player.getPosition();
