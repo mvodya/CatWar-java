@@ -20,7 +20,7 @@ public class GameConfig {
     // Цвет игрока
     public static final Color playerColor = new Color(0.29f, 0.25f, 0.92f, 1);
     // Цвет врагов
-    public static final Color enemyColor = new Color();
+    public static final Color enemyColor = new Color(0.92f,0.25f,0.29f,1);
 
     /***   Настройки геймплея             ***/
     // Количество жизней игрока
