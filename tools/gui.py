@@ -17,17 +17,28 @@ from PySide2.QtWidgets import (
 )
 from PySide2.QtGui import (
   QGuiApplication,
-  QIcon
+  QIcon,
 )
 from PySide2.QtCore import Qt
 
 length, width = 0, 0
 
+hole_style = u"QPushButton { background-color: #FFFFFF; }"
+land_style = u"QPushButton { background-color: #228B22; }"
+building_style = u"QPushButton { background-color: #808080; }"
+water_style = u"QPushButton { background-color: #4682B4; }"
+road_style = u"QPushButton { background-color: #000000; }"
+hole_style_button = u"QPushButton { color: #FFFFFF; font-weight: bold; }"
+land_style_button = u"QPushButton { color: #228B22; font-weight: bold; }"
+building_style_button = u"QPushButton { color: #808080; font-weight: bold; }"
+water_style_button = u"QPushButton { color: #4682B4; font-weight: bold; }"
+road_style_button = u"QPushButton { color: #000000; font-weight: bold; }"
+
 class MainWindow(QWidget):
   
   def __init__(self):
     super().__init__()
-    self.switch = 0
+    self.switch = 1
     self.main_window_ui()
     self.show()
   
@@ -52,32 +63,44 @@ class MainWindow(QWidget):
     self.down_layout = QHBoxLayout()
     self.right_layout = QVBoxLayout()
     self.setLayout(self.main_layout)
-    self.dialog_call_button = QPushButton("Размер")
+    self.dialog_call_button = QPushButton("Задать новый размер")
+    self.reset_button = QPushButton("Сброс")
+    self.hole_button = QPushButton("Пустота")
+    self.hole_button.setStyleSheet(hole_style_button)
     self.land_button = QPushButton("Земля")
+    self.land_button.setStyleSheet(land_style_button)
     self.water_button = QPushButton("Вода")
+    self.water_button.setStyleSheet(water_style_button)
     self.road_button = QPushButton("Дорога")
+    self.road_button.setStyleSheet(road_style_button)
     self.building_button = QPushButton("Здание")
+    self.building_button.setStyleSheet(building_style_button)
     self.scrollArea = QScrollArea()
     self.scrollAreaWidgetContents = QWidget()
     self.debug = QPushButton()
 
     # Действия кнопок
     self.dialog_call_button.clicked.connect(self.dialog_call)
+    self.reset_button.clicked.connect(self.reset)
+    self.hole_button.clicked.connect(self.put_the_hole)
     self.land_button.clicked.connect(self.put_the_land)
+    self.building_button.clicked.connect(self.put_the_building)
     self.water_button.clicked.connect(self.put_the_water)
     self.road_button.clicked.connect(self.put_the_road)
-    self.building_button.clicked.connect(self.put_the_building)
     self.debug.clicked.connect(self.debuger)
 
     # Политика размеров
     sizePolicy = QSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
     self.dialog_call_button.setSizePolicy(sizePolicy)
+    #self.reset_button.setSizePolicy(sizePolicy)
+    self.hole_button.setSizePolicy(sizePolicy)
     self.land_button.setSizePolicy(sizePolicy)
+    self.building_button.setSizePolicy(sizePolicy)
     self.water_button.setSizePolicy(sizePolicy)
     self.road_button.setSizePolicy(sizePolicy)
-    self.building_button.setSizePolicy(sizePolicy)
     self.scrollAreaWidgetContents.setSizePolicy(sizePolicy)
     self.gridLayout = QGridLayout(self.scrollAreaWidgetContents)
+    self.gridLayout.setSpacing(0)
 
     # Создание массива кнопок 
     self.buttons = []
@@ -87,8 +110,9 @@ class MainWindow(QWidget):
       self.map.append([])
       for j in range(length):
         self.buttons[i].append(QPushButton())
+        self.buttons[i][j].setStyleSheet(land_style)
         self.buttons[i][j].clicked.connect(partial(self.set_label, i, j))
-        self.map[i].append(0)
+        self.map[i].append(1)
 
     # Добавление кнопок на форму
     for i in range(width):
@@ -101,10 +125,12 @@ class MainWindow(QWidget):
     self.main_layout.addWidget(self.scrollArea, 0, 0)
     self.main_layout.addLayout(self.down_layout, 1, 0)
     self.main_layout.addLayout(self.right_layout, 0, 1)
+    self.main_layout.addWidget(self.reset_button, 1, 1)
+    self.down_layout.addWidget(self.hole_button)
     self.down_layout.addWidget(self.land_button)
+    self.down_layout.addWidget(self.building_button)
     self.down_layout.addWidget(self.water_button)
     self.down_layout.addWidget(self.road_button)
-    self.down_layout.addWidget(self.building_button)
     self.down_layout.addWidget(self.debug)
     self.down_layout.addStretch()
     self.right_layout.addWidget(self.dialog_call_button)
@@ -117,20 +143,37 @@ class MainWindow(QWidget):
     # Закрыть основное окно
     self.close()
   
-  def put_the_land(self):
+  def reset(self):
+    self.close()
+    self.ex_main_window = MainWindow()
+
+  def put_the_hole(self):
     self.switch = 0
 
-  def put_the_water(self):
+  def put_the_land(self):
     self.switch = 1
 
-  def put_the_road(self):
+  def put_the_building(self):
     self.switch = 2
 
-  def put_the_building(self):
-    self.switch = 3
+  def put_the_water(self):
+    self.switch = 4
+
+  def put_the_road(self):
+    self.switch = 5
 
   def set_label(self, i, j):
-    self.buttons[i][j].setText(str(self.switch))
+    if self.switch == 0:
+      self.buttons[i][j].setStyleSheet(hole_style)
+    elif self.switch == 1:
+      self.buttons[i][j].setStyleSheet(land_style)
+    elif self.switch == 2:
+      self.buttons[i][j].setStyleSheet(building_style)
+    elif self.switch == 4:
+      self.buttons[i][j].setStyleSheet(water_style)
+    elif self.switch == 5:
+      self.buttons[i][j].setStyleSheet(road_style)
+
     self.map[i][j] = self.switch
 
   def debuger(self):
@@ -151,8 +194,8 @@ class Dialog(QDialog):
     self.setWindowIcon(icon_dialog)
     self.setWindowTitle("Размер карты")
     # Создание виджетов
-    self.dialog_length = QLineEdit("2")
-    self.dialog_width = QLineEdit("2")
+    self.dialog_length = QLineEdit("50")
+    self.dialog_width = QLineEdit("50")
     self.dialog_button = QPushButton("Задать")
     # Создание макета и добавление виджетов
     layout = QVBoxLayout()
@@ -180,6 +223,3 @@ app = QApplication(sys.argv)
 ex_dialog = Dialog()
 # Запуск основного Qt цикла
 sys.exit(app.exec_())
-
-# TODO: Ограничения в поля ввода
-# TODO: Отдельный модуль под импорты (опционально)
