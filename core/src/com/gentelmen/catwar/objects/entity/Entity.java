@@ -50,4 +50,6 @@ public class Entity extends GameObject {
 
     private boolean deathExecuted = false;
     protected void death() {}
+
+    public boolean isEnemy() { return true; }
 }

@@ -246,4 +246,7 @@ public class Player extends Triship implements InputProcessor, ControllerListene
     public int getScore() { return score; }
 
     public void addScore(int value) { score += value; }
+
+    @Override
+    public boolean isEnemy() { return false; }
 }
