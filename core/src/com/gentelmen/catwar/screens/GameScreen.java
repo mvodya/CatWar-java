@@ -50,7 +50,7 @@ public class GameScreen extends ScreenAdapter {
     public GameUI gameUI;
     public DebugUI debugUI;
     // Включен ли режим debug?
-    public boolean debugMode = true; // TODO: Временно включен по умолчанию
+    public boolean debugMode = false;
 
     // Массив игровых объектов
     public Array<GameObject> gameObjects = new Array<GameObject>();
@@ -124,6 +124,7 @@ public class GameScreen extends ScreenAdapter {
         cameraPivot = cameraPivot.lerp(player.getPosition(), MathUtils.clamp(cameraPivot.dst(player.getPosition()) * delta * 2f, 0f, 1f));
         camera.position.set(cameraPivot.x + 8f, 15f, cameraPivot.z + 8f);
         camera.lookAt(player.getPosition());
+        camera.rotate(new Vector3(-1f, 0f, -1f).nor(), 0);
         camera.update();
 
         modelBatch.begin(camera);
