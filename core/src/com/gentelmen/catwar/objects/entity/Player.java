@@ -137,6 +137,12 @@ public class Player extends Triship implements InputProcessor, ControllerListene
             case Input.Keys.F7:
                 heal(1f);
                 break;
+            case Input.Keys.F11:
+                if (!Gdx.graphics.isFullscreen())
+                    Gdx.graphics.setFullscreenMode(Gdx.graphics.getDisplayMode());
+                else
+                    Gdx.graphics.setWindowedMode(GameConfig.screenWidth, GameConfig.screenHeight);
+                break;
         }
 
         return true;
