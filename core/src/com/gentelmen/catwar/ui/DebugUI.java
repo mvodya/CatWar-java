@@ -9,7 +9,7 @@ import com.gentelmen.catwar.GameConfig;
 public class DebugUI extends UI {
     BitmapFont standartFont, smallFont;
     CharSequence fps, inf_fps, coordinates_camera, coordinates_player, inf_health, vsync, inf_monitor, max_fps, num_obj, inf_map,
-    version, last_commit, inf_enemy, speed;
+    version, last_commit, inf_enemy, speed, help;
     Texture img_cat;
     private static final int left_position_x = 5;
     float mincoef, last_pos_x = 10, last_pos_z = 10;
@@ -51,6 +51,10 @@ public class DebugUI extends UI {
         }
         else
             speed = "Speed " + Math.round((Math.sqrt(Math.pow(gameScreen.player.getPosition().x - last_pos_x, 2) + Math.pow(gameScreen.player.getPosition().z - last_pos_z, 2))/delta) * 100) / 100f;
+        help = "F6/F7 - damage/heal\n"
+                + "F12 - debugUI ON/OFF\n"
+                + "Rctrl - resurrection\n"
+                + "F11 - Fullscreen";
         standartFont.draw(batch, fps, left_position_x, Gdx.graphics.getHeight()-20);
         smallFont.draw(batch, inf_fps, 60, Gdx.graphics.getHeight() - 10);
         standartFont.draw(batch, coordinates_camera, Gdx.graphics.getWidth() - 250, Gdx.graphics.getHeight()-20);
@@ -66,6 +70,7 @@ public class DebugUI extends UI {
         standartFont.draw(batch, last_commit, Gdx.graphics.getWidth() - 250, Gdx.graphics.getHeight()/28);
         standartFont.draw(batch, inf_enemy, left_position_x, Gdx.graphics.getHeight()-120);
         standartFont.draw(batch, speed, left_position_x, Gdx.graphics.getHeight()-140);
+        standartFont.draw(batch, help, left_position_x, Gdx.graphics.getHeight()-160);
     }
 
     public float imageSize(float width, float height){
