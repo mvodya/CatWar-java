@@ -71,6 +71,7 @@ public class GameScreen extends ScreenAdapter {
         // Загрузка ассетов
         assetManager.load("models/triship.g3dj", Model.class);
         assetManager.load("models/roads.g3dj", Model.class);
+        assetManager.load("models/buildings.g3dj", Model.class);
         assetManager.finishLoading();
 
         // Создаем игрока

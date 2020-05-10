@@ -20,12 +20,10 @@ public class BuildingsComposer extends MapComposer {
         if (map[x][z] == 2) {
             for (int i = 0; i < 3; i++) {
                 for (int j = 0; j < 3; j++) {
-                    float height = random.nextInt(3) + 1;
-                    Model model = modelBuilder.createBox(1f, height, 1f,
-                            new Material(ColorAttribute.createDiffuse(new Color(0.55f, 0.55f, 0.55f, 1))),
-                            VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
-                    ModelInstance instance = new ModelInstance(model);
-                    instance.transform.setToTranslation(x * 5 + i * 1.8f - 2f, height / 2 + 2.5f, z * 5 + j * 1.8f - 2f);
+                    int id = random.nextInt(3);
+                    Model model = assetManager.get("models/buildings.g3dj", Model.class);
+                    ModelInstance instance = new ModelInstance(model, model.nodes.get(id).id);
+                    instance.transform.setToTranslation(x * 5 + i * 1.8f - 2f, 2.5f, z * 5 + j * 1.8f - 2f);
                     instances.add(instance);
                 }
             }
