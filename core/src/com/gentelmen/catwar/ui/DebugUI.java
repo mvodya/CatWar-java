@@ -9,9 +9,10 @@ import com.gentelmen.catwar.GameConfig;
 public class DebugUI extends UI {
     BitmapFont standartFont, smallFont;
     CharSequence fps, inf_fps, coordinates_camera, coordinates_player, inf_health, vsync, inf_monitor, max_fps, num_obj, inf_map,
-    version, last_commit, inf_enemy;
+    version, last_commit, inf_enemy, speed;
     Texture img_cat;
     private static final int left_position_x = 5;
+    float mincoef, last_pos_x = 10, last_pos_z = 10;
 
     public DebugUI() {
         standartFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
@@ -23,7 +24,7 @@ public class DebugUI extends UI {
 
     @Override
     public void draw(float delta) {
-        float mincoef = Math.max(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        mincoef = Math.max(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         fps = "FPS:  " + Gdx.graphics.getFramesPerSecond() + "    "
                 + delta * 1000;
         inf_fps = "FPS         ms";
@@ -44,6 +45,12 @@ public class DebugUI extends UI {
         version = "Version: " + GameConfig.gameVersion;
         last_commit = "Last commit: " + GameConfig.gameGitInfo;
         inf_enemy = "Num enemies: " + gameScreen.spawnCoordinator.trishipCount;
+        if(Gdx.graphics.getFrameId()%2 != 0) {
+            last_pos_x = gameScreen.player.getPosition().x;
+            last_pos_z = gameScreen.player.getPosition().z;
+        }
+        else
+            speed = "Speed " + Math.round((Math.sqrt(Math.pow(gameScreen.player.getPosition().x - last_pos_x, 2) + Math.pow(gameScreen.player.getPosition().z - last_pos_z, 2))/delta) * 100) / 100f;
         standartFont.draw(batch, fps, left_position_x, Gdx.graphics.getHeight()-20);
         smallFont.draw(batch, inf_fps, 60, Gdx.graphics.getHeight() - 10);
         standartFont.draw(batch, coordinates_camera, Gdx.graphics.getWidth() - 250, Gdx.graphics.getHeight()-20);
@@ -58,6 +65,7 @@ public class DebugUI extends UI {
         batch.draw(img_cat, Gdx.graphics.getWidth() - 70, Gdx.graphics.getHeight()/20 - 10, mincoef/18, mincoef/19);
         standartFont.draw(batch, last_commit, Gdx.graphics.getWidth() - 250, Gdx.graphics.getHeight()/28);
         standartFont.draw(batch, inf_enemy, left_position_x, Gdx.graphics.getHeight()-120);
+        standartFont.draw(batch, speed, left_position_x, Gdx.graphics.getHeight()-140);
     }
 
     public float imageSize(float width, float height){
