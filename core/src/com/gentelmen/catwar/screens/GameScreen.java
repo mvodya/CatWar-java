@@ -115,9 +115,9 @@ public class GameScreen extends ScreenAdapter {
         // Создаем карту
         gameMap = new GameMap(assetManager);
         // Генерируем (т.е. загружаем) карту
-        gameMap.Generate();
+        gameMap.generate();
         // Создаем кеш карты
-        gameMap.Caching();
+        gameMap.caching();
 
         // Координатор спавна врагов
         spawnCoordinator = new SpawnCoordinator(this);

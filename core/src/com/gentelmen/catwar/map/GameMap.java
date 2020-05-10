@@ -5,42 +5,47 @@ import com.badlogic.gdx.graphics.g3d.ModelCache;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.utils.Array;
 
+/**
+ * Занимается запуском композиторов (генерации и загрузки) и хранением кеша карты.
+ */
 public class GameMap {
+    // Массив всех объектов карты (дя отрисовки не используется)
     private Array<ModelInstance> instances = new Array<ModelInstance>();
+    // Кеш всех объектов карты, получается из массива выше и используется для отрисовки
     private ModelCache cache;
 
+    // Композитор ландшафта
     private LandscapeComposer landscape;
+    // Композитор строений (записанных в общей с ландшафтом карте)
     private BuildingsComposer buildings;
 
     public GameMap(AssetManager assetManager) {
-        // TODO: Подготовка массивов карт
+        // Подготовка композиторов
         landscape = new LandscapeComposer(assetManager);
         buildings = new BuildingsComposer(assetManager);
     }
 
-    public void Generate() {
-        // TODO: Генерация карты
+    public void generate() {
+        // Генерация карты
+        // По сути карта состоит и чанков
         for(int z = 0; z < 50; z++) {
             for (int x = 0; x < 50; x++) {
+                // Генерация вызывается для каждого чанка в отдельности
                 instances.addAll(landscape.generate(x, z));
                 instances.addAll(buildings.generate(x, z));
             }
         }
     }
 
-    // Кеширование моделей на карте
-    public void Caching() {
+    // Кеширование всех объектов
+    public void caching() {
         cache = new ModelCache();
         cache.begin();
         cache.add(instances);
         cache.end();
     }
 
-    private void GenerateSpecialBuildings(int x, int z) {
-        // TODO: Генерация специальных объектов (мостов, прикольных штук и т.п.)
-    }
-
-    private void SetupCollision() {
+    private void setupCollision() {
         // TODO: Генерация и установка коллизии
         // может эта стадия не понадобится, пока хз
     }
