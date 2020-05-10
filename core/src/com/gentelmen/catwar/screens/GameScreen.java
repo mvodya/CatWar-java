@@ -80,7 +80,7 @@ public class GameScreen extends ScreenAdapter {
         // Создаем камеру
         // TODO: Вытащить в отдельный класс
         camera = new PerspectiveCamera(67, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        camera.position.set(player.getPosition().x + 8f, player.getPosition().y + 8f, player.getPosition().z + 8f);
+        camera.position.set(player.getPosition().x + 8f, player.getPosition().y + 10f, player.getPosition().z + 8f);
         camera.lookAt(player.getPosition());
         camera.near = 1f;
         camera.far = 300f;
