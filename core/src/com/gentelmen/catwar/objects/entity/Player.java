@@ -148,6 +148,10 @@ public class Player extends Triship implements InputProcessor, ControllerListene
                 else
                     Gdx.graphics.setWindowedMode(GameConfig.screenWidth, GameConfig.screenHeight);
                 break;
+            case Input.Keys.CONTROL_RIGHT:
+                heal(6f);
+                canMove = true;
+                break;
         }
 
         return true;
