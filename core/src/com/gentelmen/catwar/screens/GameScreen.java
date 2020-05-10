@@ -121,11 +121,7 @@ public class GameScreen extends ScreenAdapter {
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
 
-        cameraPivot = cameraPivot.lerp(player.getPosition(), MathUtils.clamp(cameraPivot.dst(player.getPosition()) * delta * 2f, 0f, 1f));
-        camera.position.set(cameraPivot.x + 8f, 15f, cameraPivot.z + 8f);
-        camera.lookAt(player.getPosition());
-        camera.rotate(new Vector3(-1f, 0f, -1f).nor(), 0);
-        camera.update();
+        cameraUpdate(delta);
 
         modelBatch.begin(camera);
         modelBatch.render(gameMap.getCache(), environment);
@@ -136,6 +132,14 @@ public class GameScreen extends ScreenAdapter {
 
         gameUI.render(delta);
         if(debugMode) debugUI.render(delta);
+    }
+
+    void cameraUpdate(float delta) {
+        cameraPivot = cameraPivot.lerp(player.getPosition(), MathUtils.clamp(cameraPivot.dst(player.getPosition()) * delta * 2f, 0f, 1f));
+        camera.position.set(cameraPivot.x + 8f, 15f, cameraPivot.z + 8f);
+        camera.lookAt(player.getPosition());
+        camera.up.set(0, 1, 0);
+        camera.update();
     }
 
     void tick(float delta) {
