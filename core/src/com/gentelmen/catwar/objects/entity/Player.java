@@ -48,11 +48,11 @@ public class Player extends Triship implements InputProcessor, ControllerListene
                 controlDirection.sub(cameraDirection);
             }
             if (moveRight) {
-                if (moveDown) controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), 180));
+                if (moveDown) controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), -90));
                 else controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), -90));
             }
             if (moveLeft) {
-                if (moveDown) controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), -180));
+                if (moveDown) controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), 90));
                 else controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), 90));
             }
 

@@ -140,7 +140,7 @@ public class GameScreen extends ScreenAdapter {
         Vector3 deltaPlayerPos = cameraPivot.cpy().sub(camera.position);
         deltaPlayerPos.y = 0;
         deltaPlayerPos.nor();
-        deltaPlayerPos.scl(MathUtils.clamp((camera.position.dst(cameraPivot))-15f, 0, 1f));
+        deltaPlayerPos.scl(MathUtils.clamp((camera.position.dst(cameraPivot))-15f, -0.5f, 1f));
         camera.position.add(deltaPlayerPos);
         camera.lookAt(player.getPosition());
         camera.up.set(0, 1, 0);
