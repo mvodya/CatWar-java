@@ -36,22 +36,24 @@ public class Player extends Triship implements InputProcessor, ControllerListene
 
     @Override
     public boolean tick(float delta) {
+        Vector3 cameraDirection = gameScreen.camera.direction.cpy();
+        cameraDirection.y = 0;
+        cameraDirection.nor();
+
         if (canMove) {
             if (moveUp) {
-                controlDirection.x += -1;
-                controlDirection.z += -1;
+                controlDirection.add(cameraDirection);
             }
             if (moveDown) {
-                controlDirection.x += 1;
-                controlDirection.z += 1;
+                controlDirection.sub(cameraDirection);
             }
             if (moveRight) {
-                controlDirection.x += 1;
-                controlDirection.z += -1;
+                if (moveDown) controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), 180));
+                else controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), -90));
             }
             if (moveLeft) {
-                controlDirection.x += -1;
-                controlDirection.z += 1;
+                if (moveDown) controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), -180));
+                else controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), 90));
             }
 
             if (firePressed) fire();
@@ -71,20 +73,22 @@ public class Player extends Triship implements InputProcessor, ControllerListene
                     gamepadZL += gamepad.getAxis(3);
                     gamepadXL += gamepad.getAxis(2);
                 }
-                controlDirection.z += Math.abs(gamepadZR) > GameConfig.gamepadDeadzone ? gamepadZR : 0f;
-                controlDirection.x += Math.abs(gamepadXR) > GameConfig.gamepadDeadzone ? gamepadXR : 0f;
-                controlDirection.z += Math.abs(gamepadZL) > GameConfig.gamepadDeadzone ? gamepadZL : 0f;
-                controlDirection.x += Math.abs(gamepadXL) > GameConfig.gamepadDeadzone ? gamepadXL : 0f;
-                if (Math.abs(gamepadZR) > GameConfig.gamepadDeadzone ||
-                        Math.abs(gamepadXR) > GameConfig.gamepadDeadzone ||
-                        Math.abs(gamepadZL) > GameConfig.gamepadDeadzone ||
-                        Math.abs(gamepadXL) > GameConfig.gamepadDeadzone)
-                    gamepadCorrection = true;
+
+                if (Math.abs(gamepadZR) > GameConfig.gamepadDeadzone) {
+                    controlDirection.add(cameraDirection.cpy().scl(-1*gamepadZR));
+                }
+                if (Math.abs(gamepadXR) > GameConfig.gamepadDeadzone) {
+                    controlDirection.add(cameraDirection.cpy().rotate(new Vector3(0, 1, 0), -90).scl(gamepadXR));
+                }
+                if (Math.abs(gamepadZL) > GameConfig.gamepadDeadzone) {
+                    controlDirection.add(cameraDirection.cpy().scl(-1*gamepadZL));
+                }
+                if (Math.abs(gamepadXL) > GameConfig.gamepadDeadzone) {
+                    controlDirection.add(cameraDirection.cpy().rotate(new Vector3(0, 1, 0), -90).scl(gamepadXL));
+                }
 
                 if (gamepad.getButton(0) || gamepad.getButton(2) || gamepad.getButton(4) || gamepad.getButton(5)) fire();
             }
-
-            if (gamepadCorrection) controlDirection.rotate(new Vector3(0, 1, 0), 45);
         }
 
         return super.tick(delta);
