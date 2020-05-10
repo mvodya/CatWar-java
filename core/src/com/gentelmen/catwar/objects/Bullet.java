@@ -11,17 +11,20 @@ import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.entity.Entity;
 import com.gentelmen.catwar.objects.entity.Player;
+import com.gentelmen.catwar.objects.fx.BulletDerbitFX;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class Bullet extends GameObject {
 
     boolean enemyFire;
+    Color color;
 
     public Bullet(GameScreen gameScreen, Vector3 position, Quaternion rotation, Color color, boolean isEnemy) {
         super(gameScreen);
         instance.transform.setToTranslation(position);
         instance.transform.rotate(rotation);
         instance.materials.get(0).set(ColorAttribute.createDiffuse(color));
+        this.color = color;
         enemyFire = isEnemy;
     }
 
@@ -66,12 +69,25 @@ public class Bullet extends GameObject {
         if (other instanceof Entity) {
             if (((Entity) other).isEnemy() && !enemyFire) {
                 ((Entity) other).damage(1f);
+                spawnDerbits();
                 kill();
             } else if (other instanceof Player && enemyFire) {
                 ((Player) other).damage(1f);
+                spawnDerbits();
                 kill();
             }
         }
         super.collision(other);
+    }
+
+    void spawnDerbits() {
+        Vector3 position = getPosition();
+        Quaternion rotation = getRotation();
+        for (float i = -1; i < 1; i+=0.5) {
+            for (float j = -1; j < 1; j+=0.5) {
+                BulletDerbitFX derbit = new BulletDerbitFX(gameScreen, position, rotation, color.cpy(), i, j);
+                gameScreen.gameObjects.add(derbit);
+            }
+        }
     }
 }

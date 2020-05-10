@@ -22,6 +22,7 @@ import com.gentelmen.catwar.map.GameMap;
 import com.gentelmen.catwar.map.SpawnCoordinator;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.objects.entity.Player;
+import com.gentelmen.catwar.objects.fx.FX;
 import com.gentelmen.catwar.ui.DebugUI;
 import com.gentelmen.catwar.ui.GameUI;
 
@@ -159,12 +160,13 @@ public class GameScreen extends ScreenAdapter {
                 objectIterator.remove();
                 continue;
             }
+            if (object instanceof FX) continue;
             // Collision check
             Vector3 objectPos = object.getPosition();
             float objectRadius = object.getColliderRadius();
             for (int i = 0; i < gameObjects.size; i++) {
                 GameObject other = gameObjects.get(i);
-                if (other == object) continue;
+                if (other == object || other instanceof FX) continue;
                 float checker = objectPos.dst(other.getPosition()) - objectRadius - other.getColliderRadius();
                 if (checker < 0) object.collision(other);
             }
