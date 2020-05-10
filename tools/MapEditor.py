@@ -181,7 +181,7 @@ class MainWindow(QWidget):
         if j == width - 1:
           output_file.write("\n")
 
-  # Поставть пустоту
+  # Поставить пустоту
   def put_the_hole(self):
     self.switch = 0
 
@@ -252,7 +252,6 @@ class Dialog(QDialog):
     global trigger, mapa
     trigger = True
     mapa = []
-    print(width)
     for i in range(width):
       mapa.append([])
       for j in range(length):
