@@ -12,7 +12,7 @@ public class DebugUI extends UI {
     version, last_commit, inf_enemy, speed, help;
     Texture img_cat;
     private static final int left_position_x = 5;
-    float mincoef, last_pos_x = 10, last_pos_z = 10;
+    float mincoef, last_pos_x = 10, last_pos_z = 10, tick = 2;
 
     public DebugUI() {
         standartFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
@@ -45,12 +45,16 @@ public class DebugUI extends UI {
         version = "Version: " + GameConfig.gameVersion;
         last_commit = "Last commit: " + GameConfig.gameGitInfo;
         inf_enemy = "Num enemies: " + gameScreen.spawnCoordinator.trishipCount;
-        if(Gdx.graphics.getFrameId()%2 != 0) {
+        speed = "Speed ";
+        if(tick % 2 == 0) {
             last_pos_x = gameScreen.player.getPosition().x;
             last_pos_z = gameScreen.player.getPosition().z;
+            tick++;
         }
-        else
-            speed = "Speed " + Math.round((Math.sqrt(Math.pow(gameScreen.player.getPosition().x - last_pos_x, 2) + Math.pow(gameScreen.player.getPosition().z - last_pos_z, 2))/delta) * 100) / 100f;
+        else {
+            speed = "Speed " + Math.round((Math.sqrt(Math.pow(gameScreen.player.getPosition().x - last_pos_x, 2) + Math.pow(gameScreen.player.getPosition().z - last_pos_z, 2)) / delta) * 100) / 100f;
+            tick = 2;
+        }
         help = "F6/F7 - damage/heal\n"
                 + "F12 - debugUI ON/OFF\n"
                 + "Rctrl - resurrection\n"
