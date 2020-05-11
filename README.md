@@ -4,6 +4,6 @@
 
 [[Открыть WEB игру]](http://gentlemens.s.frogling.com/catwar-java) (обновляется автоматически)
 
-[[Гайд для тестеров]](Testing/how-to), [[Соглашение с тестером]](Testing/legal-info), [[Game Design Document]](https://git.frogling.com/gentlemens/catwar-java/uploads/f5238797df46d173f9a29fd81c5e0d81/CatWAR.pdf)
+[[Гайд для тестеров]](https://git.frogling.com/gentlemens/catwar-java/-/wikis/Testing/how-to), [[Соглашение с тестером]](https://git.frogling.com/gentlemens/catwar-java/-/wikis/Testing/legal-info), [[Game Design Document]](https://git.frogling.com/gentlemens/catwar-java/uploads/f5238797df46d173f9a29fd81c5e0d81/CatWAR.pdf)
 
 TODO: Немного описания
