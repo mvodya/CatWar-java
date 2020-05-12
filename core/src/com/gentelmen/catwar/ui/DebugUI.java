@@ -8,7 +8,7 @@ import com.gentelmen.catwar.GameConfig;
 
 public class DebugUI extends UI {
     BitmapFont standartFont, smallFont;
-    CharSequence fps, inf_fps, coordinates_camera, coordinates_player, inf_health, vsync, inf_monitor, max_fps, num_obj, inf_map,
+    CharSequence fps, inf_fps, coordinates_camera, coordinates_player, inf_health, inf_monitor, num_obj, inf_map,
     version, last_commit, inf_enemy, speed, help;
     Texture img_cat;
     private static final int left_position_x = 5;
@@ -37,9 +37,7 @@ public class DebugUI extends UI {
                 + Math.round(gameScreen.player.getPosition().y * 100)/100f + " "
                 + Math.round(gameScreen.player.getPosition().z * 100)/100f;
         inf_health = "health: " + gameScreen.player.getHealth() + "/" + gameScreen.player.getMaxHealth();
-        vsync = "vsync ";
         inf_monitor = "Screen: " + Gdx.graphics.getWidth()+ "x" + Gdx.graphics.getHeight();
-        max_fps = "max fps " ;
         num_obj = "Num objects: " + gameScreen.gameObjects.size;
         inf_map = "Num instances:  " + gameMap.getSizeInstances() + " Size: " + GameConfig.mapSize + "x" + GameConfig.mapSize;
         version = "Version: " + GameConfig.gameVersion;
@@ -52,7 +50,6 @@ public class DebugUI extends UI {
         }
         else {
             last_speed = Math.round((Math.sqrt(Math.pow(gameScreen.player.getPosition().x - last_pos_x, 2) + Math.pow(gameScreen.player.getPosition().z - last_pos_z, 2)) / delta) * 100) / 100f;;
-            //speed = "Speed " + last_speed;
             tick = 2;
         }
         speed = "Speed " + last_speed;
@@ -65,9 +62,7 @@ public class DebugUI extends UI {
         standartFont.draw(batch, coordinates_camera, Gdx.graphics.getWidth() - 250, Gdx.graphics.getHeight()-20);
         standartFont.draw(batch, coordinates_player, Gdx.graphics.getWidth() - 250, Gdx.graphics.getHeight()-40);
         standartFont.draw(batch, inf_health, left_position_x, Gdx.graphics.getHeight()/16);
-        //standartFont.draw(batch, vsync, 10, Gdx.graphics.getHeight()-40);
         standartFont.draw(batch, inf_monitor, left_position_x, Gdx.graphics.getHeight()-60);
-        //standartFont.draw(batch, max_fps, Gdx.graphics.getWidth() - 280, Gdx.graphics.getHeight()/10);
         standartFont.draw(batch, num_obj, left_position_x, Gdx.graphics.getHeight()-80);
         standartFont.draw(batch, inf_map, left_position_x, Gdx.graphics.getHeight()-100);
         standartFont.draw(batch, version, Gdx.graphics.getWidth() - 250, Gdx.graphics.getHeight()/15);
@@ -76,22 +71,5 @@ public class DebugUI extends UI {
         standartFont.draw(batch, inf_enemy, left_position_x, Gdx.graphics.getHeight()-120);
         standartFont.draw(batch, speed, left_position_x, Gdx.graphics.getHeight()-140);
         standartFont.draw(batch, help, left_position_x, Gdx.graphics.getHeight()-160);
-    }
-
-    public float imageSize(float width, float height){
-        float mincoef = width > height ? width : height;
-        return mincoef;
-    }
-
-    public void debugPrint(String message){
-        CharSequence printMess;
-        printMess = "message " + message;
-        standartFont.draw(batch, printMess, 320, 400);
-    }
-
-    public void debugPrint(String message, float pos_x, float pos_y){
-        CharSequence printMess;
-        printMess = message;
-        standartFont.draw(batch, printMess, pos_x, pos_y);
     }
 }
