@@ -17,15 +17,8 @@ public class HealthBonus extends Bonus {
     }
 
     @Override
-    public void collision(GameObject other) {
-        if (other instanceof Player) {
-            ((Entity) other).heal(2f);
-            kill();
-        } else if (other instanceof Entity) {
-            ((Player) other).heal(1f);
-            kill();
-        }
-        super.collision(other);
+    public void apply() {
+        gameScreen.player.heal(2f);
     }
 
     @Override
