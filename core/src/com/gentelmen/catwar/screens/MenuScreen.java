@@ -73,9 +73,13 @@ public class MenuScreen extends ScreenAdapter {
             camera.unproject(temp);
             float touchX = temp.x;
             float touchY = temp.y;
-            if((touchX >= startSprite.getX()) && touchX <= (startSprite.getX() + startSprite.getWidth()) 
+            if((touchX >= startSprite.getX()) && touchX <= (startSprite.getX() + startSprite.getWidth())
             && (touchY >= startSprite.getY()) && touchY <= (startSprite.getY() + startSprite.getHeight()) ){
                 game.setScreen(new GameScreen(game));
+            }
+            if((touchX >= exitSprite.getX()) && touchX <= (exitSprite.getX() + exitSprite.getWidth())
+            && (touchY >= exitSprite.getY()) && touchY <= (exitSprite.getY() + exitSprite.getHeight()) ){
+                Gdx.app.exit();
             }
         }
     }
