@@ -82,6 +82,7 @@ public class GameScreen extends ScreenAdapter {
         assetManager.load("models/triship.g3dj", Model.class);
         assetManager.load("models/roads.g3dj", Model.class);
         assetManager.load("models/buildings.g3dj", Model.class);
+        assetManager.load("models/bridge.g3dj", Model.class);
         // Блокировка и ожидания полной загрузки ассетов, указанных выше
         assetManager.finishLoading();
 
