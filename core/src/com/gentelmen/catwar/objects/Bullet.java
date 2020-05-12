@@ -18,6 +18,7 @@ public class Bullet extends GameObject {
 
     boolean enemyFire;
     Color color;
+    Vector3 direction;
 
     public Bullet(GameScreen gameScreen, Vector3 position, Quaternion rotation, Color color, boolean isEnemy) {
         super(gameScreen);
@@ -26,15 +27,14 @@ public class Bullet extends GameObject {
         instance.materials.get(0).set(ColorAttribute.createDiffuse(color));
         this.color = color;
         enemyFire = isEnemy;
+        direction = new Vector3(0, 0, GameConfig.bulletSpeed);
+        direction.mul(getRotation());
     }
 
     float lifetime = 0f;
 
     @Override
     public boolean tick(float delta) {
-        Vector3 direction = new Vector3(0, 0, GameConfig.bulletSpeed);
-        direction.mul(getRotation());
-
         Vector3 position = getPosition();
         position.add(direction);
 
