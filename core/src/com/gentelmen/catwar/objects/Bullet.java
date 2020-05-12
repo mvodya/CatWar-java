@@ -77,6 +77,10 @@ public class Bullet extends GameObject {
                 kill();
             }
         }
+        if (other instanceof Bullet) {
+            spawnDerbits();
+            kill();
+        }
         super.collision(other);
     }
 
