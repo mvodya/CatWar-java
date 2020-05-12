@@ -36,8 +36,15 @@ public class Bullet extends GameObject {
     @Override
     public boolean tick(float delta) {
         Vector3 position = getPosition();
-        position.add(direction);
+        Quaternion rotation = getRotation();
 
+        if (position.x < 0 || position.z < 0 || position.x > 245 || position.z > 245)  {
+            float playerDistance = gameScreen.player.getPosition().sub(position).len();
+            if (playerDistance < 50f) spawnDerbits();
+            kill();
+        }
+
+        position.add(direction);
         instance.transform.setTranslation(position);
 
         lifetime += delta;
