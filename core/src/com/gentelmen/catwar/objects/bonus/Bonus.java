@@ -18,6 +18,18 @@ public class Bonus extends GameObject {
         return super.tick(delta);
     }
 
+    public void apply(){
+    }
+
+    @Override
+    public void collision(GameObject other) {
+        if (other instanceof Player) {
+            apply();
+            kill();
+        }
+        super.collision(other);
+    }
+
     @Override
     public float getColliderRadius() {
         return super.getColliderRadius();
