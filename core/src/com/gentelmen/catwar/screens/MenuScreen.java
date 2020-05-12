@@ -22,32 +22,49 @@ public class MenuScreen extends ScreenAdapter {
     private SpriteBatch batch;
     private OrthographicCamera camera;
 
-    private Texture startButtonTexture;
-    private Sprite startButtonSprite;
+    private Texture startTexture;
+    private Texture settingsTexture;
+    private Texture aboutTexture;
+    private Texture exitTexture;
+    private Sprite startSprite;
+    private Sprite settingsSprite;
+    private Sprite aboutSprite;
+    private Sprite exitSprite;
 
-    CharSequence textPlay;
-
+    private static float BUTTON_SIZE = 2000f;
 
     Vector3 temp = new Vector3();
-    private GameScreen gameScreen;
-
-    private static float BUTTON_RESIZE_FACTOR = 800f;
-    private static float START_VERT_POSITION_FACTOR = 2.7f;
 
     public MenuScreen(CatWarGame game) {
         this.game = game;
 
-        float height= Gdx.graphics.getHeight();
         float width = Gdx.graphics.getWidth();
+        float height= Gdx.graphics.getHeight();
 
-        camera = new OrthographicCamera(width,height);
+        camera = new OrthographicCamera(width, height);
         camera.setToOrtho(false);
         batch = new SpriteBatch();
 
-        startButtonTexture = new Texture(Gdx.files.internal("images/start.png"));
-        startButtonSprite = new Sprite(startButtonTexture);
-        startButtonSprite.setSize(startButtonSprite.getWidth() *(width/BUTTON_RESIZE_FACTOR), startButtonSprite.getHeight()*(width/BUTTON_RESIZE_FACTOR));
-        startButtonSprite.setPosition((width/2f -startButtonSprite.getWidth()/2) , width/START_VERT_POSITION_FACTOR);
+        // Инициализация текстур
+        startTexture = new Texture(Gdx.files.internal("images/start.png"));
+        settingsTexture = new Texture(Gdx.files.internal("images/settings.png"));
+        aboutTexture= new Texture(Gdx.files.internal("images/about.png"));
+        exitTexture = new Texture(Gdx.files.internal("images/exit.png"));
+        // Инициализация спрайтов
+        startSprite = new Sprite(startTexture);
+        settingsSprite = new Sprite(settingsTexture);
+        aboutSprite = new Sprite(aboutTexture);
+        exitSprite = new Sprite(exitTexture);
+        // Размеры кнопок
+        startSprite.setSize(startSprite.getWidth() * (width / BUTTON_SIZE), startSprite.getHeight() * (width / BUTTON_SIZE));
+        settingsSprite.setSize(settingsSprite.getWidth() * (width / BUTTON_SIZE), settingsSprite.getHeight() * (width / BUTTON_SIZE));
+        aboutSprite.setSize(aboutSprite.getWidth() * (width / BUTTON_SIZE), aboutSprite.getHeight() * (width / BUTTON_SIZE));
+        exitSprite.setSize(exitSprite.getWidth() * (width / BUTTON_SIZE), exitSprite.getHeight() * (width / BUTTON_SIZE));
+        // Расположение кнопок
+        startSprite.setPosition((width / 2f - startSprite.getWidth() / 2f) , width / 4.1f);
+        settingsSprite.setPosition((width / 2f - settingsSprite.getWidth() / 2f) , width / 5.5f);
+        aboutSprite.setPosition((width / 2f - aboutSprite.getWidth() / 2f) , width / 8.5f);
+        exitSprite.setPosition((width / 2f - exitSprite.getWidth() / 2f) , width / 18.5f);
     }
 
     public void touch() {
@@ -56,7 +73,8 @@ public class MenuScreen extends ScreenAdapter {
             camera.unproject(temp);
             float touchX = temp.x;
             float touchY = temp.y;
-            if((touchX>=startButtonSprite.getX()) && touchX<= (startButtonSprite.getX()+startButtonSprite.getWidth()) && (touchY>=startButtonSprite.getY()) && touchY<=(startButtonSprite.getY()+startButtonSprite.getHeight()) ){
+            if((touchX >= startSprite.getX()) && touchX <= (startSprite.getX() + startSprite.getWidth()) 
+            && (touchY >= startSprite.getY()) && touchY <= (startSprite.getY() + startSprite.getHeight()) ){
                 game.setScreen(new GameScreen(game));
             }
         }
@@ -73,7 +91,10 @@ public class MenuScreen extends ScreenAdapter {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
-        startButtonSprite.draw(batch);
+        startSprite.draw(batch);
+        settingsSprite.draw(batch);
+        aboutSprite.draw(batch);
+        exitSprite.draw(batch);
         touch();
         batch.end();
     }
@@ -100,7 +121,10 @@ public class MenuScreen extends ScreenAdapter {
 
     @Override
     public void dispose() {
-        startButtonTexture.dispose();
+        startTexture.dispose();
+        settingsTexture.dispose();
+        aboutTexture.dispose();
+        exitTexture.dispose();
         batch.dispose();
     }
 }
