@@ -73,10 +73,22 @@ public class MenuScreen extends ScreenAdapter {
             camera.unproject(temp);
             float touchX = temp.x;
             float touchY = temp.y;
+            // Действие кнопки Start
             if((touchX >= startSprite.getX()) && touchX <= (startSprite.getX() + startSprite.getWidth())
             && (touchY >= startSprite.getY()) && touchY <= (startSprite.getY() + startSprite.getHeight()) ) {
                 game.setScreen(new GameScreen(game));
             }
+            // Действие кнопки Settings
+            if((touchX >= settingsSprite.getX()) && touchX <= (settingsSprite.getX() + settingsSprite.getWidth())
+            && (touchY >= settingsSprite.getY()) && touchY <= (settingsSprite.getY() + settingsSprite.getHeight()) ) {
+                game.setScreen(new SettingsScreen(game));
+            }
+            // Действие кнопки About
+            if((touchX >= aboutSprite.getX()) && touchX <= (aboutSprite.getX() + aboutSprite.getWidth())
+            && (touchY >= aboutSprite.getY()) && touchY <= (aboutSprite.getY() + aboutSprite.getHeight()) ) {
+                game.setScreen(new AboutScreen(game));
+            }
+            // Действие кнопки Exit
             if((touchX >= exitSprite.getX()) && touchX <= (exitSprite.getX() + exitSprite.getWidth())
             && (touchY >= exitSprite.getY()) && touchY <= (exitSprite.getY() + exitSprite.getHeight()) ) {
                 Gdx.app.exit();
