@@ -88,4 +88,16 @@ public class Triship extends Entity {
     public float getColliderRadius() {
         return 2f;
     }
+
+    @Override
+    public void collision(GameObject other) {
+        super.collision(other);
+        if (other instanceof Triship) {
+            Vector3 addition = getPosition();
+            Vector3 otherPosition = other.getPosition();
+
+            addition.sub(otherPosition).nor();
+            velocity.add(addition);
+        }
+    }
 }
