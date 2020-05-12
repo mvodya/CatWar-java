@@ -18,11 +18,14 @@ public class GameMap {
     private LandscapeComposer landscape;
     // Композитор строений (записанных в общей с ландшафтом карте)
     private BuildingsComposer buildings;
+    // Композитор специальных строений (мостов, уникальных зданий)
+    private SpecialBuildingsComposer specialBuildings;
 
     public GameMap(AssetManager assetManager) {
         // Подготовка композиторов
         landscape = new LandscapeComposer(assetManager);
         buildings = new BuildingsComposer(assetManager);
+        specialBuildings = new SpecialBuildingsComposer(assetManager);
     }
 
     public void generate() {
@@ -33,6 +36,7 @@ public class GameMap {
                 // Генерация вызывается для каждого чанка в отдельности
                 instances.addAll(landscape.generate(x, z));
                 instances.addAll(buildings.generate(x, z));
+                instances.addAll(specialBuildings.generate(x, z));
             }
         }
     }
