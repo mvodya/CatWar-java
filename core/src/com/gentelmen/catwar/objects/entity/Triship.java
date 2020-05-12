@@ -51,6 +51,11 @@ public class Triship extends Entity {
         velocity.scl(friction);
         velocity.clamp(0, speed);
 
+        if (position.x < 0) velocity.add(new Vector3(2, 0, 0));
+        if (position.z < 0) velocity.add(new Vector3(0, 0, 2));
+        if (position.x > 245) velocity.add(new Vector3(-2, 0, 0));
+        if (position.z > 245) velocity.add(new Vector3(0, 0, -2));
+
         position.add(velocity.cpy().scl(delta));
         instance.transform.setToTranslation(position);
 
