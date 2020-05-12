@@ -4,7 +4,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.controllers.Controllers;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.PerspectiveCamera;
 import com.badlogic.gdx.graphics.g3d.Environment;
@@ -20,7 +19,6 @@ import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.map.GameMap;
 import com.gentelmen.catwar.map.SpawnCoordinator;
 import com.gentelmen.catwar.objects.GameObject;
-import com.gentelmen.catwar.objects.bonus.HealthBonus;
 import com.gentelmen.catwar.objects.entity.Player;
 import com.gentelmen.catwar.objects.fx.FX;
 import com.gentelmen.catwar.ui.DebugUI;
@@ -91,8 +89,6 @@ public class GameScreen extends ScreenAdapter {
         // Создаем игрока
         player = new Player(this, new Vector3(10, GameConfig.gameHeight, 10));
         gameObjects.add(player);
-        HealthBonus h = new HealthBonus(this, new Vector3(20, GameConfig.gameHeight, 12), Color.BLUE);
-        gameObjects.add(h);
 
         // При старте камера следит за игроком
         cameraPivot = player.getPosition();

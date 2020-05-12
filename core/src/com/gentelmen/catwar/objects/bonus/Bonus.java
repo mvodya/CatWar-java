@@ -2,7 +2,6 @@ package com.gentelmen.catwar.objects.bonus;
 
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.objects.GameObject;
-import com.gentelmen.catwar.objects.entity.Entity;
 import com.gentelmen.catwar.objects.entity.Player;
 import com.gentelmen.catwar.screens.GameScreen;
 
