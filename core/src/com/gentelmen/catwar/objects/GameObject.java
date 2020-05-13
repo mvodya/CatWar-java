@@ -28,6 +28,8 @@ public class GameObject {
 
     public final void kill() { alive = false; }
 
+    public final void harakiri() { kill(); }
+
     public void dispose() {
         model.dispose();
     }

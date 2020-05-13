@@ -16,6 +16,6 @@ public class BulletFX extends FX {
             }
         }
 
-        kill();
+        harakiri();
     }
 }
