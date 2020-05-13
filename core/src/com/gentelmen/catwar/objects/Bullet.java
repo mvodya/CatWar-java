@@ -12,6 +12,7 @@ import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.entity.Entity;
 import com.gentelmen.catwar.objects.entity.Player;
 import com.gentelmen.catwar.objects.fx.BulletDerbitFX;
+import com.gentelmen.catwar.objects.fx.BulletFX;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class Bullet extends GameObject {
@@ -92,13 +93,7 @@ public class Bullet extends GameObject {
     }
 
     void spawnDerbits() {
-        Vector3 position = getPosition();
-        Quaternion rotation = getRotation();
-        for (float i = -1; i < 1; i+=0.5) {
-            for (float j = -1; j < 1; j+=0.5) {
-                BulletDerbitFX derbit = new BulletDerbitFX(gameScreen, position, rotation, color.cpy(), i, j);
-                gameScreen.gameObjects.add(derbit);
-            }
-        }
+        BulletFX bulletFX = new BulletFX(gameScreen, getPosition(), getRotation(), color.cpy());
+        gameScreen.gameObjects.add(bulletFX);
     }
 }
