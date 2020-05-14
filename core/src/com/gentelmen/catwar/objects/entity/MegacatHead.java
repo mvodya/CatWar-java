@@ -1,5 +1,6 @@
 package com.gentelmen.catwar.objects.entity;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
@@ -8,6 +9,7 @@ import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.Bullet;
 import com.gentelmen.catwar.objects.GameObject;
+import com.gentelmen.catwar.objects.fx.BoomFX;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class MegacatHead extends Entity {
@@ -91,5 +93,18 @@ public class MegacatHead extends Entity {
     }
 
     @Override
-    public float getColliderRadius() { return 1f; }
+    public float getColliderRadius() { return 4.8f; }
+
+    @Override
+    protected void death() {
+        spawnDerbits();
+        gameScreen.player.addScore(200 * (int)(gameScreen.gameTime / 30));
+        body.harakiri();
+        harakiri();
+    }
+
+    void spawnDerbits() {
+        BoomFX boomFX = new BoomFX(gameScreen, getPosition().add(new Vector3(0, 5f, 0)), getRotation(), Color.CORAL);
+        gameScreen.gameObjects.add(boomFX);
+    }
 }

@@ -10,6 +10,8 @@ import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.entity.Entity;
+import com.gentelmen.catwar.objects.entity.Megacat;
+import com.gentelmen.catwar.objects.entity.MegacatHead;
 import com.gentelmen.catwar.objects.entity.Player;
 import com.gentelmen.catwar.objects.fx.BulletDerbitFX;
 import com.gentelmen.catwar.objects.fx.BulletFX;
@@ -81,6 +83,10 @@ public class Bullet extends GameObject {
                 kill();
             } else if (other instanceof Player && enemyFire) {
                 ((Player) other).damage(1f);
+                spawnDerbits();
+                kill();
+            } else if (other instanceof MegacatHead && !enemyFire) {
+                ((Entity) other).damage(1f);
                 spawnDerbits();
                 kill();
             }
