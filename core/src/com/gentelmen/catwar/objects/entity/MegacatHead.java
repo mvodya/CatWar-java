@@ -16,7 +16,7 @@ public class MegacatHead extends Entity {
 
     Megacat body;
 
-    float timer = -1f;
+    float timer = 3f;
 
     private float fireCooldown = GameConfig.bulletFireCooldown;
     private float fireCooldownState = 0f;
@@ -33,6 +33,10 @@ public class MegacatHead extends Entity {
         this.body = body;
         lastPlayerPos = gameScreen.player.getPosition();
         controlDirection = new Vector3(0, 0, 0);
+
+        lastPlayerPos = gameScreen.player.getPosition();
+        lastDirectionToPlayer = lastPlayerPos.cpy();
+        lastDirectionToPlayer.sub(getPosition());
     }
 
     @Override
