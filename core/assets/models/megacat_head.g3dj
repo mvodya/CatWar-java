@@ -623,6 +623,8 @@
 			"children": [
 				{
 					"id": "megacat_head", 
+					"rotation": [ 0.000000,  1.000000,  0.000000,  0.000000], 
+					"translation": [ 0.000000,  0.000000, -0.119040], 
 					"parts": [
 						{
 							"meshpartid": "shape1_part2", 

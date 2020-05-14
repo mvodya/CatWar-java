@@ -19,10 +19,15 @@ public class Megacat extends Entity {
     int x_pos = 3;
     int z_pos = 6;
 
-    public Megacat(GameScreen gameScreen, Vector3 spawnPosition) {
+    public Megacat(GameScreen gameScreen, Vector3 spawnPosition, int x_pos, int z_pos) {
         super(gameScreen, spawnPosition, 1f);
 
+        this.x_pos = x_pos;
+        this.z_pos = z_pos;
+
         position = getPosition();
+        position.x = x_pos * 5;
+        position.z = z_pos * 5;
         controlDirection = new Vector3(0, 0, 1);
     }
 
@@ -77,6 +82,11 @@ public class Megacat extends Entity {
             public void onLoop(AnimationController.AnimationDesc animation) {
             }
         });
+    }
+
+    @Override
+    public void dispose() {
+        //super.dispose();
     }
 
     @Override

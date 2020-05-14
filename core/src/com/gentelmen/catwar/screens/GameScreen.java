@@ -93,7 +93,7 @@ public class GameScreen extends ScreenAdapter {
         player = new Player(this, new Vector3(10, GameConfig.gameHeight, 10));
         gameObjects.add(player);
 
-        Megacat megacat = new Megacat(this, new Vector3(15, 2.5f, 15));
+        Megacat megacat = new Megacat(this, new Vector3(15, 2.5f, 15), 3, 3);
         gameObjects.add(megacat);
 
         // При старте камера следит за игроком
