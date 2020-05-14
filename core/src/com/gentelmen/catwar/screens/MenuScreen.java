@@ -1,5 +1,6 @@
 package com.gentelmen.catwar.screens;
 
+import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.ScreenAdapter;
@@ -56,10 +57,17 @@ public class MenuScreen extends ScreenAdapter {
         aboutSprite = new Sprite(aboutTexture);
         exitSprite = new Sprite(exitTexture);
         // Размеры кнопок
-        startSprite.setSize(startSprite.getWidth() * (width / BUTTON_SIZE), startSprite.getHeight() * (width / BUTTON_SIZE));
-        settingsSprite.setSize(settingsSprite.getWidth() * (width / BUTTON_SIZE), settingsSprite.getHeight() * (width / BUTTON_SIZE));
-        aboutSprite.setSize(aboutSprite.getWidth() * (width / BUTTON_SIZE), aboutSprite.getHeight() * (width / BUTTON_SIZE));
-        exitSprite.setSize(exitSprite.getWidth() * (width / BUTTON_SIZE), exitSprite.getHeight() * (width / BUTTON_SIZE));
+        if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
+            startSprite.setSize(startSprite.getWidth() * (width / BUTTON_SIZE), startSprite.getHeight() * (width / BUTTON_SIZE));
+            settingsSprite.setSize(settingsSprite.getWidth() * (width / BUTTON_SIZE), settingsSprite.getHeight() * (width / BUTTON_SIZE));
+            aboutSprite.setSize(aboutSprite.getWidth() * (width / BUTTON_SIZE), aboutSprite.getHeight() * (width / BUTTON_SIZE));
+            exitSprite.setSize(exitSprite.getWidth() * (width / BUTTON_SIZE), exitSprite.getHeight() * (width / BUTTON_SIZE));
+        } else {
+            startSprite.setSize(startSprite.getWidth() * (width / BUTTON_SIZE) - 50, startSprite.getHeight() * (width / BUTTON_SIZE));
+            settingsSprite.setSize(settingsSprite.getWidth() * (width / BUTTON_SIZE) - 50, settingsSprite.getHeight() * (width / BUTTON_SIZE));
+            aboutSprite.setSize(aboutSprite.getWidth() * (width / BUTTON_SIZE) - 50, aboutSprite.getHeight() * (width / BUTTON_SIZE));
+            exitSprite.setSize(exitSprite.getWidth() * (width / BUTTON_SIZE) - 50, exitSprite.getHeight() * (width / BUTTON_SIZE));
+        }
         // Расположение кнопок
         startSprite.setPosition((width / 2f - startSprite.getWidth() / 2f) , width / 4.1f);
         settingsSprite.setPosition((width / 2f - settingsSprite.getWidth() / 2f) , width / 5.5f);
@@ -110,7 +118,9 @@ public class MenuScreen extends ScreenAdapter {
         startSprite.draw(batch);
         settingsSprite.draw(batch);
         aboutSprite.draw(batch);
-        exitSprite.draw(batch);
+        if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
+            exitSprite.draw(batch);
+        }
         touch();
         batch.end();
     }
