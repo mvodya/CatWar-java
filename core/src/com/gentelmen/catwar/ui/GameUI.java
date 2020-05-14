@@ -2,56 +2,82 @@ package com.gentelmen.catwar.ui;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 
+/**
+ * Создание и отрисовка интерфейса игры (GameUI)
+ */
+
 public class GameUI extends UI {
+    // Текстура для отображения хп
     Texture img_health;
+    // Текстура для тотбражения половинок хп
     TextureRegion regionlife;
+    // Шрифт
     BitmapFont fontpoint;
+    // Выводимая инфа
     CharSequence inf_points, inf_time;
-    Sprite sprite;
 
     public GameUI() {
+        // Настройка изображения хп
         img_health = new Texture("images/health.png");
-        regionlife = new TextureRegion(img_health, 25, 50); // половинка жизни
+        // Настройка изображения половинки хп
+        regionlife = new TextureRegion(img_health, 25, 50);
+        // Настройка шрифта
         fontpoint = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
         fontpoint.getData().setScale(1);
-        sprite = new Sprite(img_health);
     }
 
     @Override
     public void draw(float delta) {
-        boolean halflife = false;                                       // true - если есть только полужизнь
-        int lifeX = 0;                                                  // координаты полужизни по х
-        int lifes = (int) gameScreen.player.getHealth() / 2;            // колво целых жизней
-        int timegame = MathUtils.round(gameScreen.gameTime); // время
-        if ((int) gameScreen.player.getHealth() % 2 != 0) {             // чек наличия полужизни
+        // Проверка наличия половинки хп
+        boolean halflife = false;
+        // Координаты полужизни по х
+        int lifeX = 0;
+        // Получение числа полных хп
+        int lifes = (int) gameScreen.player.getHealth() / 2;
+        // Получение и округление времени
+        int timegame = MathUtils.round(gameScreen.gameTime);
+        // Проверка наличия половинки хп
+        if ((int) gameScreen.player.getHealth() % 2 != 0) {
             halflife = true;
         }
+        // Цикл отрисовки целых хп
         for (int i = 0; i < lifes; i++) {
-            batch.draw(img_health, 50 * i, 0);                    // отрисовка всех целых хп
-            lifeX += 50;                                                // для норм вывода положения полужизни
+            batch.draw(img_health, 50 * i, 0);
+            // Получение координат для вывода половинки хп
+            lifeX += 50;
         }
+        // Отрисовка половинки хп при ее наличии
         if (halflife) {
-            batch.draw(regionlife, lifeX, -10);                      // отрисовка полужизни при ее наличии
+            batch.draw(regionlife, lifeX, -10);
         }
+        // Формирование строки вывода набранных очков
         inf_points = "Score: " + gameScreen.player.getScore();
-        if(timegame < 60) {
+        // Формирование строки вывода времени
+        if (timegame < 60) {
+            // Вывод только секунд
             inf_time = "Game time: " + timegame + "s";
-        } else{
+        } else {
+            // Вывод и секунд, и минут, при их наличии
             inf_time = "Game time: " + timegame/60 + "m " + timegame%60 + "s";
         }
+        // Отрисовка набранных очков
         fontpoint.draw(batch, inf_points, 5, 50);
+        // Отрисовка инфы о времени
         fontpoint.draw(batch, inf_time, 5, 70);
     }
 
     @Override
     public void resize(int width, int height) {
-        float koefX = (float) width/640;                                // расчитывем коэффициент
-        float koefY = (float) height/480;                               // для нормального изменения размера жизней и другого
-        float mincoef = koefX > koefY ? koefY : koefX;                  // берем меньший коэффицинет
+        // Рассчитываем коэффициент для масштабирование по вертикали
+        float koefX = (float) width/640;
+        // Рассчитываем коэффициент для масштабирование по горизонтали
+        float koefY = (float) height/480;
+        // Находим меньший из этих коэффициентов
+        float mincoef = koefX > koefY ? koefY : koefX;
+        // Отрисовываем окно в соответствии с изменениями размера окна
         batch.getProjectionMatrix().setToOrtho2D(0, 0, width/mincoef, height/mincoef);
     }
 }
