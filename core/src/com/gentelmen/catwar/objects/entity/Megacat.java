@@ -35,7 +35,7 @@ public class Megacat extends Entity {
         controller.update(delta);
 
         Vector3 deltaPosition = target().sub(position);
-        position.add(deltaPosition.cpy().nor().scl(delta*5));
+        position.add(deltaPosition.cpy().nor().scl(delta));
 
         instance.transform.setToTranslation(position);
         instance.transform.rotate(Vector3.Z, controlDirection.cpy().nor().rotate(Vector3.Y, 180));
