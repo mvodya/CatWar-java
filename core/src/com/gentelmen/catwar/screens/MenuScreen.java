@@ -87,7 +87,7 @@ public class MenuScreen extends ScreenAdapter {
             // Действие кнопки Start
             if((touchX >= startSprite.getX()) && touchX <= (startSprite.getX() + startSprite.getWidth())
             && (touchY >= startSprite.getY()) && touchY <= (startSprite.getY() + startSprite.getHeight()) ) {
-                game.setScreen(new GameScreen(game));
+                game.setScreen(CatWarGame.gameScreen);
             }
             // Действие кнопки Settings
             if((touchX >= settingsSprite.getX()) && touchX <= (settingsSprite.getX() + settingsSprite.getWidth())
