@@ -13,7 +13,7 @@ public class MegacatHead extends Entity {
     float time = 0f;
 
     public MegacatHead(GameScreen gameScreen, Vector3 spawnPosition, Megacat body) {
-        super(gameScreen, spawnPosition, 1f);
+        super(gameScreen, spawnPosition, 10f);
         this.body = body;
     }
 
@@ -34,4 +34,7 @@ public class MegacatHead extends Entity {
         instance = new ModelInstance(model);
         instance.transform.rotate(Vector3.Y, 180);
     }
+
+    @Override
+    public float getColliderRadius() { return 1f; }
 }

@@ -4,6 +4,7 @@ import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.g3d.ModelCache;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.utils.Array;
+import com.gentelmen.catwar.GameConfig;
 
 /**
  * Занимается запуском композиторов (генерации и загрузки) и хранением кеша карты.
@@ -60,5 +61,13 @@ public class GameMap {
 
     public int getSizeInstances() {
         return instances.size;
+    }
+
+    // Предоставляет информацию о наличии дороги по указаным координатам
+    public boolean checkRoad(int x, int z) {
+        // В случае, если координаты вылезают за границы карты
+        if (x > GameConfig.mapSize || z > GameConfig.mapSize || x < 0 || z < 0) return false;
+        // Проверяем наличие дороги
+        return landscape.map[x][z] == 5;
     }
 }

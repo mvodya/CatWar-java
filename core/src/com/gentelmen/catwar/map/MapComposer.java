@@ -17,7 +17,7 @@ public class MapComposer {
     protected Random random;
     protected AssetManager assetManager;
 
-    protected int[][] map;
+    public int[][] map;
 
     public MapComposer(String file, AssetManager assetManager) {
         dataFilePath = file;
@@ -28,7 +28,7 @@ public class MapComposer {
     }
 
     protected void load() {
-        map= new int[GameConfig.mapSize][GameConfig.mapSize];
+        map = new int[GameConfig.mapSize][GameConfig.mapSize];
 
         FileHandle file = Gdx.files.internal(dataFilePath);
         String data = file.readString();
