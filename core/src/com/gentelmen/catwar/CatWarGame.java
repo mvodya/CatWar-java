@@ -18,7 +18,7 @@ public class CatWarGame extends Game {
 	public void create () {
 		if (Gdx.app.getType() == Application.ApplicationType.Desktop)
 			Gdx.graphics.setWindowedMode(GameConfig.screenWidth, GameConfig.screenHeight);
-		setScreen(new GameScreen(this)); // TODO: not yet invented :P
+		setScreen(new MenuScreen(this)); // TODO: not yet invented :P
 	}
 	
 	@Override
