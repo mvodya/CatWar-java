@@ -77,7 +77,7 @@ public class MenuScreen extends ScreenAdapter {
             aboutSprite.setPosition((width / 2f - aboutSprite.getWidth() / 2f) , width / 18.5f);
         }
     }
-
+    
     public void touch() {
         if(Gdx.input.justTouched()) {
             temp.set(Gdx.input.getX(), Gdx.input.getY(), 0);
@@ -92,12 +92,12 @@ public class MenuScreen extends ScreenAdapter {
             // Действие кнопки Settings
             if((touchX >= settingsSprite.getX()) && touchX <= (settingsSprite.getX() + settingsSprite.getWidth())
             && (touchY >= settingsSprite.getY()) && touchY <= (settingsSprite.getY() + settingsSprite.getHeight()) ) {
-                game.setScreen(new SettingsScreen(game));
+                game.setScreen(CatWarGame.settingsScreen);
             }
             // Действие кнопки About
             if((touchX >= aboutSprite.getX()) && touchX <= (aboutSprite.getX() + aboutSprite.getWidth())
             && (touchY >= aboutSprite.getY()) && touchY <= (aboutSprite.getY() + aboutSprite.getHeight()) ) {
-                game.setScreen(new AboutScreen(game));
+                game.setScreen(CatWarGame.aboutScreen);
             }
             // Действие кнопки Exit
             if((touchX >= exitSprite.getX()) && touchX <= (exitSprite.getX() + exitSprite.getWidth())

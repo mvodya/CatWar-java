@@ -4,23 +4,28 @@ import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
-import com.gentelmen.catwar.screens.BootScreen;
-import com.gentelmen.catwar.screens.MenuScreen;
-import com.gentelmen.catwar.screens.GameScreen;
+import com.gentelmen.catwar.screens.*;
 
 /**
  * Самый главный класс, занимается переключением окон и прочими важными вещяим (надеюсь)
  */
 public class CatWarGame extends Game {
 	
+	public static AboutScreen aboutScreen;
 	public static GameScreen gameScreen;
+	public static MenuScreen menuScreen;
+	public static SettingsScreen settingsScreen;
 
 	@Override
 	public void create () {
+		aboutScreen = new AboutScreen(this);
 		gameScreen = new GameScreen(this);
+		menuScreen = new MenuScreen(this);
+		settingsScreen = new SettingsScreen(this);
+
 		if (Gdx.app.getType() == Application.ApplicationType.Desktop)
 			Gdx.graphics.setWindowedMode(GameConfig.screenWidth, GameConfig.screenHeight);
-		setScreen(new MenuScreen(this)); // TODO: not yet invented :P
+		setScreen(menuScreen); // TODO: not yet invented :P
 	}
 	
 	@Override
