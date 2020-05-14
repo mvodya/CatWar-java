@@ -1,5 +1,6 @@
 package com.gentelmen.catwar.screens;
 
+import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.ScreenAdapter;
@@ -110,7 +111,9 @@ public class MenuScreen extends ScreenAdapter {
         startSprite.draw(batch);
         settingsSprite.draw(batch);
         aboutSprite.draw(batch);
-        exitSprite.draw(batch);
+        if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
+            exitSprite.draw(batch);
+        }
         touch();
         batch.end();
     }
