@@ -13,11 +13,12 @@ from PySide2.QtWidgets import (
   QGroupBox,
   QSizePolicy,
   QStyle,
-  QHBoxLayout
+  QHBoxLayout,
+  QLabel
 )
 from PySide2.QtGui import (
   QGuiApplication,
-  QIcon,
+  QIcon
 )
 from PySide2.QtCore import Qt
 
@@ -99,6 +100,8 @@ class MainWindow(QWidget):
     # Скролл
     self.scrollArea = QScrollArea()
     self.scrollAreaWidgetContents = QWidget()
+    # Лейбл
+    self.coord = QLabel("Coord: x: 0, y: 0")
 
     # Действия кнопок
     self.dialog_call_button.clicked.connect(self.dialog_call)
@@ -108,7 +111,6 @@ class MainWindow(QWidget):
     self.building_button.clicked.connect(self.put_the_building)
     self.water_button.clicked.connect(self.put_the_water)
     self.road_button.clicked.connect(self.put_the_road)
-
     # Политика размеров
     sizePolicy = QSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
     self.dialog_call_button.setSizePolicy(sizePolicy)
@@ -120,7 +122,6 @@ class MainWindow(QWidget):
     self.scrollAreaWidgetContents.setSizePolicy(sizePolicy)
     self.gridLayout = QGridLayout(self.scrollAreaWidgetContents)
     self.gridLayout.setSpacing(0)
-
     # Создание массива кнопок 
     self.buttons = []
     for i in range(width):
@@ -138,7 +139,6 @@ class MainWindow(QWidget):
         elif int(mapa[i][j]) == 5:
           self.buttons[i][j].setStyleSheet(road_style)
         self.buttons[i][j].clicked.connect(partial(self.set_label, i, j))
-
     # Добавление кнопок на форму
     for i in range(width):
       for j in range(length):
@@ -162,6 +162,7 @@ class MainWindow(QWidget):
     # Правый макет
     self.right_layout.addWidget(self.dialog_call_button)
     self.right_layout.addWidget(self.save_button)
+    self.right_layout.addWidget(self.coord)
     self.right_layout.addStretch()
 
   # Вызов диалогового окна
@@ -203,6 +204,7 @@ class MainWindow(QWidget):
 
   # Покраска кнопки в скролле
   def set_label(self, i, j):
+    self.coord.setText(f"Coord: x: {j}, y: {i}")
     if self.switch == 0:
       self.buttons[i][j].setStyleSheet(hole_style)
     elif self.switch == 1:
