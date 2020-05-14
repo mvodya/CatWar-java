@@ -1,8 +1,10 @@
 package com.gentelmen.catwar.objects.entity;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
+import com.gentelmen.catwar.objects.fx.BoomFX;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class EnemyTriship extends Triship {
@@ -70,7 +72,13 @@ public class EnemyTriship extends Triship {
 
     @Override
     protected void death() {
+        spawnDerbits();
         gameScreen.player.addScore(50 * (int)(gameScreen.gameTime / 30));
         kill();
+    }
+
+    void spawnDerbits() {
+        BoomFX boomFX = new BoomFX(gameScreen, getPosition(), getRotation(), Color.CORAL);
+        gameScreen.gameObjects.add(boomFX);
     }
 }
