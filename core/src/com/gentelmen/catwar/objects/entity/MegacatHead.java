@@ -107,6 +107,11 @@ public class MegacatHead extends Entity {
         harakiri();
     }
 
+    @Override
+    public void dispose() {
+        //super.dispose();
+    }
+
     void spawnDerbits() {
         BoomFX boomFX = new BoomFX(gameScreen, getPosition().add(new Vector3(0, 5f, 0)), getRotation(), Color.CORAL);
         gameScreen.gameObjects.add(boomFX);

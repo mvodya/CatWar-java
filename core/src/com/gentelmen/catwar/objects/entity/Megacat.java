@@ -85,5 +85,10 @@ public class Megacat extends Entity {
     }
 
     @Override
+    public void dispose() {
+        //super.dispose();
+    }
+
+    @Override
     public float getColliderRadius() { return 0f; }
 }
