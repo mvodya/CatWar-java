@@ -22,8 +22,6 @@ pages:
   only:
     - master
   cache:
-    key: "$CI_COMMIT_REF_NAME"
-    policy: pull
     paths:
       - .gradle
 
