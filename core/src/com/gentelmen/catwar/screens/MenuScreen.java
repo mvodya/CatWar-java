@@ -32,8 +32,6 @@ public class MenuScreen extends ScreenAdapter {
     private Sprite aboutSprite;
     private Sprite exitSprite;
 
-    private static float BUTTON_SIZE = 2000f;
-
     Vector3 temp = new Vector3();
 
     public MenuScreen(CatWarGame game) {
@@ -56,25 +54,30 @@ public class MenuScreen extends ScreenAdapter {
         settingsSprite = new Sprite(settingsTexture);
         aboutSprite = new Sprite(aboutTexture);
         exitSprite = new Sprite(exitTexture);
-        // Размеры кнопок
-        if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
-            startSprite.setSize(startSprite.getWidth() * (width / BUTTON_SIZE), startSprite.getHeight() * (width / BUTTON_SIZE));
-            settingsSprite.setSize(settingsSprite.getWidth() * (width / BUTTON_SIZE), settingsSprite.getHeight() * (width / BUTTON_SIZE));
-            aboutSprite.setSize(aboutSprite.getWidth() * (width / BUTTON_SIZE), aboutSprite.getHeight() * (width / BUTTON_SIZE));
-            exitSprite.setSize(exitSprite.getWidth() * (width / BUTTON_SIZE), exitSprite.getHeight() * (width / BUTTON_SIZE));
-        } else {
-            startSprite.setSize(startSprite.getWidth() * (width / BUTTON_SIZE) - 50, startSprite.getHeight() * (width / BUTTON_SIZE));
-            settingsSprite.setSize(settingsSprite.getWidth() * (width / BUTTON_SIZE) - 50, settingsSprite.getHeight() * (width / BUTTON_SIZE));
-            aboutSprite.setSize(aboutSprite.getWidth() * (width / BUTTON_SIZE) - 50, aboutSprite.getHeight() * (width / BUTTON_SIZE));
-            exitSprite.setSize(exitSprite.getWidth() * (width / BUTTON_SIZE) - 50, exitSprite.getHeight() * (width / BUTTON_SIZE));
-        }
-        // Расположение кнопок
-        startSprite.setPosition((width / 2f - startSprite.getWidth() / 2f) , width / 4.1f);
-        settingsSprite.setPosition((width / 2f - settingsSprite.getWidth() / 2f) , width / 5.5f);
-        aboutSprite.setPosition((width / 2f - aboutSprite.getWidth() / 2f) , width / 8.5f);
-        exitSprite.setPosition((width / 2f - exitSprite.getWidth() / 2f) , width / 18.5f);
-    }
 
+        if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
+            // Размеры кнопок (desktop)
+            startSprite.setSize(startSprite.getWidth() * (width / 2000f), startSprite.getHeight() * (width / 2000f));
+            settingsSprite.setSize(settingsSprite.getWidth() * (width / 2000f), settingsSprite.getHeight() * (width / 2000f));
+            aboutSprite.setSize(aboutSprite.getWidth() * (width / 2000f), aboutSprite.getHeight() * (width / 2000f));
+            exitSprite.setSize(exitSprite.getWidth() * (width / 2000f), exitSprite.getHeight() * (width / 2000f));
+            // Расположение кнопок (desktop)
+            startSprite.setPosition((width / 2f - startSprite.getWidth() / 2f) , width / 4.1f);
+            settingsSprite.setPosition((width / 2f - settingsSprite.getWidth() / 2f) , width / 5.5f);
+            aboutSprite.setPosition((width / 2f - aboutSprite.getWidth() / 2f) , width / 8.5f);
+            exitSprite.setPosition((width / 2f - exitSprite.getWidth() / 2f) , width / 18.5f);
+        } else {
+            // Размеры кнопок (web)
+            startSprite.setSize(startSprite.getWidth() * (width / 3000f) - 35f, startSprite.getHeight() * (width / 3000f));
+            settingsSprite.setSize(settingsSprite.getWidth() * (width / 3000f) - 35f, settingsSprite.getHeight() * (width / 3000f));
+            aboutSprite.setSize(aboutSprite.getWidth() * (width / 3000f) - 35f, aboutSprite.getHeight() * (width / 3000f));
+            // Расположение кнопок (web)
+            startSprite.setPosition((width / 2f - startSprite.getWidth() / 2f) , width / 6.8f);
+            settingsSprite.setPosition((width / 2f - settingsSprite.getWidth() / 2f) , width / 10f);
+            aboutSprite.setPosition((width / 2f - aboutSprite.getWidth() / 2f) , width / 18.5f);
+        }
+    }
+    
     public void touch() {
         if(Gdx.input.justTouched()) {
             temp.set(Gdx.input.getX(), Gdx.input.getY(), 0);
@@ -84,17 +87,17 @@ public class MenuScreen extends ScreenAdapter {
             // Действие кнопки Start
             if((touchX >= startSprite.getX()) && touchX <= (startSprite.getX() + startSprite.getWidth())
             && (touchY >= startSprite.getY()) && touchY <= (startSprite.getY() + startSprite.getHeight()) ) {
-                game.setScreen(new GameScreen(game));
+                game.setScreen(CatWarGame.gameScreen);
             }
             // Действие кнопки Settings
             if((touchX >= settingsSprite.getX()) && touchX <= (settingsSprite.getX() + settingsSprite.getWidth())
             && (touchY >= settingsSprite.getY()) && touchY <= (settingsSprite.getY() + settingsSprite.getHeight()) ) {
-                game.setScreen(new SettingsScreen(game));
+                game.setScreen(CatWarGame.settingsScreen);
             }
             // Действие кнопки About
             if((touchX >= aboutSprite.getX()) && touchX <= (aboutSprite.getX() + aboutSprite.getWidth())
             && (touchY >= aboutSprite.getY()) && touchY <= (aboutSprite.getY() + aboutSprite.getHeight()) ) {
-                game.setScreen(new AboutScreen(game));
+                game.setScreen(CatWarGame.aboutScreen);
             }
             // Действие кнопки Exit
             if((touchX >= exitSprite.getX()) && touchX <= (exitSprite.getX() + exitSprite.getWidth())
