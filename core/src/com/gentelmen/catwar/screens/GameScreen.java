@@ -19,6 +19,7 @@ import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.map.GameMap;
 import com.gentelmen.catwar.map.SpawnCoordinator;
 import com.gentelmen.catwar.objects.GameObject;
+import com.gentelmen.catwar.objects.entity.Megacat;
 import com.gentelmen.catwar.objects.entity.Player;
 import com.gentelmen.catwar.objects.fx.FX;
 import com.gentelmen.catwar.ui.DebugUI;
@@ -80,6 +81,8 @@ public class GameScreen extends ScreenAdapter {
 
         // Загрузка ассетов
         assetManager.load("models/triship.g3dj", Model.class);
+        assetManager.load("models/megacat.g3dj", Model.class);
+        assetManager.load("models/megacat_head.g3dj", Model.class);
         assetManager.load("models/roads.g3dj", Model.class);
         assetManager.load("models/buildings.g3dj", Model.class);
         assetManager.load("models/bridge.g3dj", Model.class);
@@ -89,6 +92,9 @@ public class GameScreen extends ScreenAdapter {
         // Создаем игрока
         player = new Player(this, new Vector3(10, GameConfig.gameHeight, 10));
         gameObjects.add(player);
+
+        Megacat megacat = new Megacat(this, new Vector3(15, 2.5f, 15));
+        gameObjects.add(megacat);
 
         // При старте камера следит за игроком
         cameraPivot = player.getPosition();
