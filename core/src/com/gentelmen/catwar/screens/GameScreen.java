@@ -256,5 +256,13 @@ public class GameScreen extends ScreenAdapter {
         modelBatch.dispose();
         assetManager.dispose();
         player.dispose();
+
+        // Выгрузка всех объектов
+        GameObject object;
+        Iterator<GameObject> objectIterator = gameObjects.iterator();
+        while (objectIterator.hasNext()) {
+            object = objectIterator.next();
+            object.dispose();
+        }
     }
 }
