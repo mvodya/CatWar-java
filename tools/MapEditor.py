@@ -46,6 +46,7 @@ class MainWindow(QWidget):
 
   def __init__(self):
     super().__init__()
+    self.setMouseTracking(True)
     self.switch = 1
     if trigger is False:
       self.read_file()
@@ -100,8 +101,6 @@ class MainWindow(QWidget):
     # Скролл
     self.scrollArea = QScrollArea()
     self.scrollAreaWidgetContents = QWidget()
-    # Лейбл
-    self.coord = QLabel("Coord: x: 0, y: 0")
 
     # Действия кнопок
     self.dialog_call_button.clicked.connect(self.dialog_call)
@@ -138,6 +137,7 @@ class MainWindow(QWidget):
           self.buttons[i][j].setStyleSheet(water_style)
         elif int(mapa[i][j]) == 5:
           self.buttons[i][j].setStyleSheet(road_style)
+        self.buttons[i][j].setToolTip(f"x: {j}, y: {i}")
         self.buttons[i][j].clicked.connect(partial(self.set_label, i, j))
     # Добавление кнопок на форму
     for i in range(width):
@@ -162,7 +162,6 @@ class MainWindow(QWidget):
     # Правый макет
     self.right_layout.addWidget(self.dialog_call_button)
     self.right_layout.addWidget(self.save_button)
-    self.right_layout.addWidget(self.coord)
     self.right_layout.addStretch()
 
   # Вызов диалогового окна
@@ -204,7 +203,6 @@ class MainWindow(QWidget):
 
   # Покраска кнопки в скролле
   def set_label(self, i, j):
-    self.coord.setText(f"Coord: x: {j}, y: {i}")
     if self.switch == 0:
       self.buttons[i][j].setStyleSheet(hole_style)
     elif self.switch == 1:
