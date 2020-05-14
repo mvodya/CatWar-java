@@ -27,11 +27,11 @@ public class SpawnCoordinator {
                 spawnPosition.add(playerPosition).add(randomVector);
                 spawnPosition.add(gameScreen.camera.direction.x*15f,0f,gameScreen.camera.direction.z*15f);
                 spawnPosition.y = GameConfig.gameHeight + 10f;
-                Vector3 dirToEnemy = new Vector3(spawnPosition.x-playerPosition.x,0f,spawnPosition.z-playerPosition.z);
+                Vector3 dirToEnemy = new Vector3(spawnPosition.x-playerPosition.x,0f,spawnPosition.z-playerPosition.z).nor();
                if (MathUtils.randomBoolean()){
-                   if (dirToEnemy.dot(gameScreen.camera.direction) > 1) {
+                   if (dirToEnemy.dot(gameScreen.camera.direction) > 0) {
                        createEnemy();
-                       System.out.println(spawnPosition + " " + dirToEnemy.dot(gameScreen.camera.direction));
+                       //System.out.println(dirToEnemy.dot(gameScreen.camera.direction));
                        // System.out.println((dirToPlayer.dot(gameScreen.camera.direction.x,gameScreen.camera.direction.z))/dirToPlayer.len2()*);
                     }
                } //else {
