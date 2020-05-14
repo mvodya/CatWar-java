@@ -56,23 +56,28 @@ public class MenuScreen extends ScreenAdapter {
         settingsSprite = new Sprite(settingsTexture);
         aboutSprite = new Sprite(aboutTexture);
         exitSprite = new Sprite(exitTexture);
-        // Размеры кнопок
+
         if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
+            // Размеры кнопок (desktop)
             startSprite.setSize(startSprite.getWidth() * (width / BUTTON_SIZE), startSprite.getHeight() * (width / BUTTON_SIZE));
             settingsSprite.setSize(settingsSprite.getWidth() * (width / BUTTON_SIZE), settingsSprite.getHeight() * (width / BUTTON_SIZE));
             aboutSprite.setSize(aboutSprite.getWidth() * (width / BUTTON_SIZE), aboutSprite.getHeight() * (width / BUTTON_SIZE));
             exitSprite.setSize(exitSprite.getWidth() * (width / BUTTON_SIZE), exitSprite.getHeight() * (width / BUTTON_SIZE));
+            // Расположение кнопок (desktop)
+            startSprite.setPosition((width / 2f - startSprite.getWidth() / 2f) , width / 4.1f);
+            settingsSprite.setPosition((width / 2f - settingsSprite.getWidth() / 2f) , width / 5.5f);
+            aboutSprite.setPosition((width / 2f - aboutSprite.getWidth() / 2f) , width / 8.5f);
+            exitSprite.setPosition((width / 2f - exitSprite.getWidth() / 2f) , width / 18.5f);
         } else {
-            startSprite.setSize(startSprite.getWidth() * (width / BUTTON_SIZE) - 50, startSprite.getHeight() * (width / BUTTON_SIZE));
-            settingsSprite.setSize(settingsSprite.getWidth() * (width / BUTTON_SIZE) - 50, settingsSprite.getHeight() * (width / BUTTON_SIZE));
-            aboutSprite.setSize(aboutSprite.getWidth() * (width / BUTTON_SIZE) - 50, aboutSprite.getHeight() * (width / BUTTON_SIZE));
-            exitSprite.setSize(exitSprite.getWidth() * (width / BUTTON_SIZE) - 50, exitSprite.getHeight() * (width / BUTTON_SIZE));
+            // Размеры кнопок (web)
+            startSprite.setSize(startSprite.getWidth() * (width / BUTTON_SIZE) - 35f, startSprite.getHeight() * (width / BUTTON_SIZE));
+            settingsSprite.setSize(settingsSprite.getWidth() * (width / BUTTON_SIZE) - 35f, settingsSprite.getHeight() * (width / BUTTON_SIZE));
+            aboutSprite.setSize(aboutSprite.getWidth() * (width / BUTTON_SIZE) - 35f, aboutSprite.getHeight() * (width / BUTTON_SIZE));
+            // Расположение кнопок (web)
+            startSprite.setPosition((width / 2f - startSprite.getWidth() / 2f) , width / 5.5f);
+            settingsSprite.setPosition((width / 2f - settingsSprite.getWidth() / 2f) , width / 8.5f);
+            aboutSprite.setPosition((width / 2f - aboutSprite.getWidth() / 2f) , width / 18.5f);
         }
-        // Расположение кнопок
-        startSprite.setPosition((width / 2f - startSprite.getWidth() / 2f) , width / 4.1f);
-        settingsSprite.setPosition((width / 2f - settingsSprite.getWidth() / 2f) , width / 5.5f);
-        aboutSprite.setPosition((width / 2f - aboutSprite.getWidth() / 2f) , width / 8.5f);
-        exitSprite.setPosition((width / 2f - exitSprite.getWidth() / 2f) , width / 18.5f);
     }
 
     public void touch() {
