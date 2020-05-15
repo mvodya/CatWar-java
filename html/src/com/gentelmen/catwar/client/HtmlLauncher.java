@@ -3,8 +3,10 @@ package com.gentelmen.catwar.client;
 import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.backends.gwt.GwtApplication;
 import com.badlogic.gdx.backends.gwt.GwtApplicationConfiguration;
+import com.badlogic.gdx.backends.gwt.preloader.Preloader;
 import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.GameConfig;
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.user.client.Window;
 
 public class HtmlLauncher extends GwtApplication {
@@ -50,5 +52,10 @@ public class HtmlLauncher extends GwtApplication {
         @Override
         public ApplicationListener createApplicationListener () {
                 return new CatWarGame();
+        }
+
+        @Override
+        public Preloader.PreloaderCallback getPreloaderCallback() {
+                return createPreloaderPanel(GWT.getHostPageBaseURL() + "catwar_loading.png");
         }
 }
