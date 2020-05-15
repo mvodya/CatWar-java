@@ -11,6 +11,7 @@ import com.badlogic.gdx.controllers.PovDirection;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.GameConfig;
+import com.gentelmen.catwar.SoundManager;
 import com.gentelmen.catwar.screens.GameScreen;
 
 /*
@@ -346,4 +347,9 @@ public class Player extends Triship implements InputProcessor, ControllerListene
 
     // Возвращает является ли игрок богом
     public boolean isGod() { return godMode; }
+
+    @Override
+    public void fireSound() {
+        gameScreen.soundManager.Play(SoundManager.Sounds.SFX_FIRE, 0.025f, 0.5f, 0.8f);
+    }
 }
