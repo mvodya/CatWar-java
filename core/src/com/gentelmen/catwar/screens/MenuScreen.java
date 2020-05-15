@@ -55,7 +55,7 @@ public class MenuScreen extends ScreenAdapter {
         commit = GameConfig.gameGitInfo;
 
         // Инициализация текстур
-        backGroundTexture = new Texture(Gdx.files.internal("images/test.png"));
+        backGroundTexture = new Texture(Gdx.files.internal("images/background.png"));
         backGroundTexture.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
         startTexture = new Texture(Gdx.files.internal("images/start.png"));
         settingsTexture = new Texture(Gdx.files.internal("images/settings.png"));
@@ -133,8 +133,8 @@ public class MenuScreen extends ScreenAdapter {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
-        batch.draw(backGroundTexture, 0, 0, 0, srcy, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        srcy += 3;
+        batch.draw(backGroundTexture, 0, 0, 0, srcy, backGroundTexture.getWidth(), backGroundTexture.getHeight());
+        srcy += 2;
         standartFont.draw(batch, version, Gdx.graphics.getWidth() - 50, 20, 0, 1, false);
         standartFont.draw(batch, commit, Gdx.graphics.getWidth() - 50, 40, 0, 1, false);
         startSprite.draw(batch);
