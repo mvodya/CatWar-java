@@ -31,6 +31,15 @@ public class Player extends Triship implements InputProcessor, ControllerListene
     // Режим бога
     private boolean godMode = false;
 
+    // Время ожидания набора читов
+    float cheatSeqTimer = 0f;
+    // Последовательности активации читов (бессмысленный набор букв)
+    String seqGodMode = "bbcecdjcrhtc";
+    String seqBigBoom = "fkkf[fr,fh";
+    // Счетчики набранных символов для активации читов
+    int seqGodModeCounter = 0;
+    int seqBigBoomCounter = 0;
+
     // Конструктор игрока
     public Player(GameScreen gameScreen, Vector3 spawnPosition) {
         super(gameScreen, spawnPosition, GameConfig.playerHealth, GameConfig.playerSpeed, GameConfig.playerColor, false);
@@ -45,6 +54,9 @@ public class Player extends Triship implements InputProcessor, ControllerListene
         // Нас не интересует высота
         cameraDirection.y = 0;
         cameraDirection.nor();
+
+        // Обновление таймера набора читов
+        if (cheatSeqTimer > 0) cheatSeqTimer -= delta;
 
         // Движение игрока
         if (canMove) {
@@ -193,8 +205,37 @@ public class Player extends Triship implements InputProcessor, ControllerListene
         return true;
     }
 
+    // Событие нажатие кнопки с символом (не управляющего символа!)
     @Override
     public boolean keyTyped(char character) {
+        // Система активации читов
+        if (cheatSeqTimer <= 0) {
+            // Сброс счетчиков активации по истечении таймера
+            seqGodModeCounter = 0;
+            seqBigBoomCounter = 0;
+        }
+        // Режим бога
+        if (character == seqGodMode.charAt(seqGodModeCounter)) {
+            seqGodModeCounter++;
+            if (seqGodModeCounter == seqGodMode.length()) {
+                seqGodModeCounter = 0;
+                // Режим бога
+                godMode = !godMode;
+                System.out.println("GOD MODE: " + godMode);
+            }
+            cheatSeqTimer = 4f;
+        }
+        // Взрыв всех врагов
+        if (character == seqBigBoom.charAt(seqBigBoomCounter)) {
+            seqBigBoomCounter++;
+            if (seqBigBoomCounter == seqBigBoom.length()) {
+                seqBigBoomCounter = 0;
+                // TODO: Взрыв всех врагов
+                System.out.println("SALAM ALEIKUM!");
+            }
+            cheatSeqTimer = 4f;
+        }
+
         return false;
     }
 
