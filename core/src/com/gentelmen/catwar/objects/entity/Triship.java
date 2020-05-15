@@ -69,7 +69,7 @@ public class Triship extends Entity {
 
     protected void fire() {
         if (fireCooldownState > 0) return;
-
+        gameScreen.soundManager.sound_fire.play(0.1f, 0.5f, 2f);
         GameObject bullet = new Bullet(gameScreen, getPosition(), getRotation(), color, enemyFire);
         gameScreen.gameObjects.add(bullet);
 
