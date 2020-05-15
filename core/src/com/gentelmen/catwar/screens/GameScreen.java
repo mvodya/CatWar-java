@@ -17,6 +17,7 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
 import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.GameConfig;
+import com.gentelmen.catwar.SoundManager;
 import com.gentelmen.catwar.map.GameMap;
 import com.gentelmen.catwar.map.SpawnCoordinator;
 import com.gentelmen.catwar.objects.GameObject;
@@ -74,6 +75,8 @@ public class GameScreen extends ScreenAdapter {
 
     // Менеджер 3D ассетов
     public AssetManager assetManager = new AssetManager();
+
+    public SoundManager soundManager = new SoundManager();
 
     // Конструктор игрового окна
     public GameScreen(CatWarGame game) {
