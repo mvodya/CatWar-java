@@ -76,7 +76,6 @@ public class MenuScreen extends ScreenAdapter {
         exitSprite = new Sprite(exitTexture);
         // Параметры логотипа
         logoSprite .setSize(logoSprite.getWidth() * (width / 6500f), logoSprite.getHeight() * (width / 6500f));
-        logoSprite.setPosition((width / 2f - logoSprite.getWidth() / 2f) , width / 3f);
 
         if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
             // Размеры кнопок (desktop)
@@ -85,6 +84,7 @@ public class MenuScreen extends ScreenAdapter {
             aboutSprite.setSize(aboutSprite.getWidth() * (width / 2000f), aboutSprite.getHeight() * (width / 2000f));
             exitSprite.setSize(exitSprite.getWidth() * (width / 2000f), exitSprite.getHeight() * (width / 2000f));
             // Расположение кнопок (desktop)
+            logoSprite.setPosition((width / 2f - logoSprite.getWidth() / 2f) , width / 3f);
             startSprite.setPosition((width / 2f - startSprite.getWidth() / 2f) , width / 4.1f);
             settingsSprite.setPosition((width / 2f - settingsSprite.getWidth() / 2f) , width / 5.5f);
             aboutSprite.setPosition((width / 2f - aboutSprite.getWidth() / 2f) , width / 8.5f);
@@ -95,6 +95,7 @@ public class MenuScreen extends ScreenAdapter {
             settingsSprite.setSize(settingsSprite.getWidth() * (width / 3000f) - 35f, settingsSprite.getHeight() * (width / 3000f));
             aboutSprite.setSize(aboutSprite.getWidth() * (width / 3000f) - 35f, aboutSprite.getHeight() * (width / 3000f));
             // Расположение кнопок (web)
+            logoSprite.setPosition((width / 2f - logoSprite.getWidth() / 2f) , width / 4f);
             startSprite.setPosition((width / 2f - startSprite.getWidth() / 2f) , width / 6.8f);
             settingsSprite.setPosition((width / 2f - settingsSprite.getWidth() / 2f) , width / 10f);
             aboutSprite.setPosition((width / 2f - aboutSprite.getWidth() / 2f) , width / 18.5f);
