@@ -20,7 +20,7 @@ public class MenuScreen extends ScreenAdapter {
     private CatWarGame game;
     private SpriteBatch batch;
     private OrthographicCamera camera;
-    private TextureRegion backgroundTextureRegion;
+    TextureRegion backgroundTextureRegion;
 
     private BitmapFont standartFont;
     private CharSequence version;
@@ -57,8 +57,8 @@ public class MenuScreen extends ScreenAdapter {
 
         // Инициализация текстур
         backGroundTexture = new Texture(Gdx.files.internal("images/background.png"));
-
-        backgroundTextureRegion = new TextureRegion(backGroundTexture, (int)width, (int)height);
+        backGroundTexture.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
+        backgroundTextureRegion = new TextureRegion(backGroundTexture, 0, 0, (int)width, backGroundTexture.getHeight());
         startTexture = new Texture(Gdx.files.internal("images/start.png"));
         settingsTexture = new Texture(Gdx.files.internal("images/settings.png"));
         aboutTexture= new Texture(Gdx.files.internal("images/about.png"));
@@ -136,7 +136,6 @@ public class MenuScreen extends ScreenAdapter {
         batch.begin();
         batch.draw(backGroundTexture, 0, 0, 0, srcy, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         srcy += 20;
-        backGroundTexture.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
         standartFont.draw(batch, version, Gdx.graphics.getWidth() - 50, 20, 0, 1, false);
         standartFont.draw(batch, commit, Gdx.graphics.getWidth() - 50, 40, 0, 1, false);
         startSprite.draw(batch);
