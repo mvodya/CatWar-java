@@ -41,7 +41,7 @@ public class MenuScreen extends ScreenAdapter {
     public MenuScreen(CatWarGame game) {
         this.game = game;
         // Музыка в главном меню
-        CatWarGame.gameScreen.soundManager.sound_menu0.play(0.2f, 1f, 0.4f);
+        CatWarGame.gameScreen.soundManager.PlayMainMenu();
         // Получение ширины и высоты окна
         float width = Gdx.graphics.getWidth();
         float height= Gdx.graphics.getHeight();
@@ -104,6 +104,7 @@ public class MenuScreen extends ScreenAdapter {
             if((touchX >= startSprite.getX()) && touchX <= (startSprite.getX() + startSprite.getWidth())
             && (touchY >= startSprite.getY()) && touchY <= (startSprite.getY() + startSprite.getHeight()) ) {
                 game.setScreen(CatWarGame.gameScreen);
+                CatWarGame.gameScreen.soundManager.StopMenuMusics();
             }
             // Действие кнопки Settings
             if((touchX >= settingsSprite.getX()) && touchX <= (settingsSprite.getX() + settingsSprite.getWidth())

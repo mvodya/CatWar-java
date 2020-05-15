@@ -3,7 +3,6 @@ package com.gentelmen.catwar;
 import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Screen;
 import com.gentelmen.catwar.screens.*;
 
 /**
