@@ -7,10 +7,7 @@ import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
-import com.badlogic.gdx.graphics.g2d.Sprite;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.*;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.GameConfig;
@@ -23,7 +20,8 @@ public class MenuScreen extends ScreenAdapter {
     private CatWarGame game;
     private SpriteBatch batch;
     private OrthographicCamera camera;
-    
+    TextureRegion backgroundTextureRegion;
+
     private BitmapFont standartFont;
     private CharSequence version;
     private CharSequence commit;
@@ -39,13 +37,12 @@ public class MenuScreen extends ScreenAdapter {
     private Sprite exitSprite;
 
     Vector3 temp = new Vector3();
-    int srcy;
 
     public MenuScreen(CatWarGame game) {
         this.game = game;
 
         float width = Gdx.graphics.getWidth();
-        float height = Gdx.graphics.getHeight();
+        float height= Gdx.graphics.getHeight();
 
         camera = new OrthographicCamera(width, height);
         camera.setToOrtho(false);
@@ -71,6 +68,7 @@ public class MenuScreen extends ScreenAdapter {
         exitSprite = new Sprite(exitTexture);
 
         backGroundSprite.setSize(width, height);
+        backGroundSprite.setAlpha(0.2f);
         if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
             // Размеры кнопок (desktop)
             startSprite.setSize(startSprite.getWidth() * (width / 2000f), startSprite.getHeight() * (width / 2000f));
@@ -134,9 +132,7 @@ public class MenuScreen extends ScreenAdapter {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
-        batch.draw(backGroundTexture, 0, 0, 0, srcy, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        srcy += 20;
-        backGroundTexture.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
+        backGroundSprite.draw(batch);
         standartFont.draw(batch, version, Gdx.graphics.getWidth() - 50, 20, 0, 1, false);
         standartFont.draw(batch, commit, Gdx.graphics.getWidth() - 50, 40, 0, 1, false);
         startSprite.draw(batch);
