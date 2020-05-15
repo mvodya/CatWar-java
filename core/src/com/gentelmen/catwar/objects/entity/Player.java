@@ -9,6 +9,7 @@ import com.badlogic.gdx.controllers.ControllerListener;
 import com.badlogic.gdx.controllers.Controllers;
 import com.badlogic.gdx.controllers.PovDirection;
 import com.badlogic.gdx.math.Vector3;
+import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.screens.GameScreen;
 
@@ -36,9 +37,11 @@ public class Player extends Triship implements InputProcessor, ControllerListene
     // Последовательности активации читов (бессмысленный набор букв)
     String seqGodMode = "bbcecdjcrhtc";
     String seqBigBoom = "fkkf[fr,fh";
+    String seqAnthem = "ktyby;bd";
     // Счетчики набранных символов для активации читов
     int seqGodModeCounter = 0;
     int seqBigBoomCounter = 0;
+    int seqAnthemCounter = 0;
 
     // Конструктор игрока
     public Player(GameScreen gameScreen, Vector3 spawnPosition) {
@@ -232,6 +235,16 @@ public class Player extends Triship implements InputProcessor, ControllerListene
                 seqBigBoomCounter = 0;
                 // TODO: Взрыв всех врагов
                 System.out.println("SALAM ALEIKUM!");
+            }
+            cheatSeqTimer = 4f;
+        }
+        // Слава пролетариату!
+        if (character == seqAnthem.charAt(seqAnthemCounter)) {
+            seqAnthemCounter++;
+            if (seqAnthemCounter == seqAnthem.length()) {
+                seqAnthemCounter = 0;
+                CatWarGame.gameScreen.soundManager.PlayAnthem();
+                System.out.println("Lenin is alive!");
             }
             cheatSeqTimer = 4f;
         }

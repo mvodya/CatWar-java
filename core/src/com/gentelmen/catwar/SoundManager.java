@@ -13,6 +13,7 @@ public class SoundManager {
     public Music sound_menu0;
     public Music sound_menu1;
     public Music sound_menu2;
+    public Music anthem;
     Music.OnCompletionListener mainmenu_list = new Music.OnCompletionListener() {
         @Override
         public void onCompletion(Music music) {
@@ -38,6 +39,7 @@ public class SoundManager {
         sound_menu0 = Gdx.audio.newMusic(Gdx.files.internal("sounds/mainmenu0.mp3"));
         sound_menu1 = Gdx.audio.newMusic(Gdx.files.internal("sounds/mainmenu1.mp3"));
         sound_menu2 = Gdx.audio.newMusic(Gdx.files.internal("sounds/mainmenu2.mp3"));
+        anthem = Gdx.audio.newMusic(Gdx.files.internal("sounds/anthem.mp3"));
     }
 
     public enum Sounds{
@@ -72,5 +74,9 @@ public class SoundManager {
         sound_menu0.dispose();
         sound_menu1.dispose();
         sound_menu2.dispose();
+    }
+
+    public void PlayAnthem() {
+        anthem.play();
     }
 }
