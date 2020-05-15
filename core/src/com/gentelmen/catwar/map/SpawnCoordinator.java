@@ -5,12 +5,14 @@ import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.objects.entity.EnemyTriship;
+import com.gentelmen.catwar.objects.entity.Megacat;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class SpawnCoordinator {
     GameScreen gameScreen;
     Vector3 spawnPosition;
     public int trishipCount = 0;
+    public int megacatCount = 0;
     public SpawnCoordinator(GameScreen gameScreen) {
         this.gameScreen = gameScreen;
     }
@@ -25,7 +27,7 @@ public class SpawnCoordinator {
                 spawnPosition.add(playerPosition).add(gameScreen.camera.direction.x*randPlaceX,0f,gameScreen.camera.direction.z*randPlaceZ);
                 spawnPosition.y = GameConfig.gameHeight + 10f;
                if (MathUtils.randomBoolean()){
-                       createEnemy();
+                       createTrishipEnemy();
                }
                 //else {
                     /*if(playerPosition.dst(15f,10f, 15f) < 100){
@@ -74,15 +76,25 @@ public class SpawnCoordinator {
 
             }
        }
+        if (megacatCount < 3 && (int)(gameScreen.gameTime % 20) == 0) {
+            createMegacat();
+        }
    }
 
-    private void createEnemy(){
+    private void createTrishipEnemy(){
         EnemyTriship enemyTriship = new EnemyTriship(gameScreen, spawnPosition);
         gameScreen.gameObjects.add(enemyTriship);
         trishipCount++;
     }
 
+    private void createMegacat(){
+        Megacat megacat = new Megacat(gameScreen, new Vector3(0f,2.5f,0f),3,3);
+        gameScreen.gameObjects.add(megacat);
+        megacatCount++;
+    }
+
     public void killCounter(GameObject object) {
         if (object instanceof EnemyTriship) trishipCount--;
+        if (object instanceof Megacat) megacatCount--;
     }
 }
