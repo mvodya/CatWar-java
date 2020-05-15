@@ -8,26 +8,28 @@ import com.badlogic.gdx.controllers.Controller;
 import com.badlogic.gdx.controllers.ControllerListener;
 import com.badlogic.gdx.controllers.Controllers;
 import com.badlogic.gdx.controllers.PovDirection;
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
-import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.screens.GameScreen;
 
+/*
+ * Игровой персонаж. Принимает управление на себя, как клавиатура/мышь, так и геймпады.
+ */
 public class Player extends Triship implements InputProcessor, ControllerListener {
+    // Игровые очки
     private int score;
 
-    private int selectedController = 1;
+    // Зажатие клавиш
+    private boolean moveUp = false;
+    private boolean moveLeft = false;
+    private boolean moveDown = false;
+    private boolean moveRight = false;
+    private boolean firePressed = false;
 
-    boolean moveUp = false;
-    boolean moveLeft = false;
-    boolean moveDown = false;
-    boolean moveRight = false;
-    boolean firePressed = false;
+    // Может ли двигаться игрок
+    private boolean canMove;
 
-    boolean canMove;
-
+    // Конструктор игрока
     public Player(GameScreen gameScreen, Vector3 spawnPosition) {
         super(gameScreen, spawnPosition, GameConfig.playerHealth, GameConfig.playerSpeed, GameConfig.playerColor, false);
         score = 0;
@@ -36,32 +38,45 @@ public class Player extends Triship implements InputProcessor, ControllerListene
 
     @Override
     public boolean tick(float delta) {
+        // Получаем направление камеры
         Vector3 cameraDirection = gameScreen.camera.direction.cpy();
+        // Нас не интересует высота
         cameraDirection.y = 0;
         cameraDirection.nor();
 
+        // Движение игрока
         if (canMove) {
+            // Вверх
             if (moveUp) {
                 controlDirection.add(cameraDirection);
             }
+            // Вниз
             if (moveDown) {
                 controlDirection.sub(cameraDirection);
             }
+            // Вправо
             if (moveRight) {
                 if (moveDown) controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), -90));
                 else controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), -90));
             }
+            // Влево
             if (moveLeft) {
                 if (moveDown) controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), 90));
                 else controlDirection.add(cameraDirection.rotate(new Vector3(0, 1, 0), 90));
             }
 
+            // Стрельба
             if (firePressed) fire();
 
-            boolean gamepadCorrection = false;
+            // Работа с геймпадами
+            // для устранения косяков, странностей и прочей нечистой нечести перебираем и получаем ввод от всех
+            // подключенных геймпадов
             for (Controller gamepad : Controllers.getControllers()) {
                 float gamepadZR = 0f, gamepadXR = 0f;
                 float gamepadZL = 0f, gamepadXL = 0f;
+                // Есть один загадочный прикол (реально загадочный) - для десктопа и веба оси геймпадов инвертированы
+                // Без малейшего представления о том, нахрена это было так сделано, так что приходится сюда пихать
+                // разную обработку для каждой платформы
                 if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
                     gamepadZR += gamepad.getAxis(0);
                     gamepadXR += gamepad.getAxis(1);
@@ -87,6 +102,7 @@ public class Player extends Triship implements InputProcessor, ControllerListene
                     controlDirection.add(cameraDirection.cpy().rotate(new Vector3(0, 1, 0), -90).scl(gamepadXL));
                 }
 
+                // Кнопки стельбы
                 if (gamepad.getButton(0) || gamepad.getButton(2) || gamepad.getButton(4) || gamepad.getButton(5)) fire();
             }
         }
@@ -94,26 +110,19 @@ public class Player extends Triship implements InputProcessor, ControllerListene
         return super.tick(delta);
     }
 
+    // Выгрузка
     @Override
     public void dispose() {
-        super.dispose();
+        //super.dispose();
     }
 
-    @Override
-    public void setup() {
-        super.setup();
-    }
-
+    // Коллизия объекта (в виде радиуса)
     @Override
     public float getColliderRadius() {
         return 1f;
     }
 
-    @Override
-    public void collision(GameObject other) {
-        super.collision(other);
-    }
-
+    // Обработка нажитий клавиш
     @Override
     public boolean keyDown(int keycode) {
         switch (keycode) {
@@ -157,6 +166,7 @@ public class Player extends Triship implements InputProcessor, ControllerListene
         return true;
     }
 
+    // Обработка отжатий клавиш
     @Override
     public boolean keyUp(int keycode) {
         switch (keycode) {
@@ -258,10 +268,13 @@ public class Player extends Triship implements InputProcessor, ControllerListene
         return false;
     }
 
+    // Возвращение текущего количества очков
     public int getScore() { return score; }
 
+    // Добавление очков
     public void addScore(int value) { score += value; }
 
+    // Возвращает принадлежность друзьям
     @Override
     public boolean isEnemy() { return false; }
 }
