@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
+import com.gentelmen.catwar.SoundManager;
 import com.gentelmen.catwar.objects.fx.BoomFX;
 import com.gentelmen.catwar.screens.GameScreen;
 
@@ -80,5 +81,10 @@ public class EnemyTriship extends Triship {
     void spawnDerbits() {
         BoomFX boomFX = new BoomFX(gameScreen, getPosition(), getRotation(), Color.CORAL);
         gameScreen.gameObjects.add(boomFX);
+    }
+
+    @Override
+    public void fireSound() {
+        gameScreen.soundManager.Play(SoundManager.Sounds.SFX_FIRE, getPosition());
     }
 }

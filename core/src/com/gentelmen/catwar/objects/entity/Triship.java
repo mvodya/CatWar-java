@@ -71,6 +71,7 @@ public class Triship extends Entity {
         if (fireCooldownState > 0) return;
         GameObject bullet = new Bullet(gameScreen, getPosition(), getRotation(), color, enemyFire);
         gameScreen.gameObjects.add(bullet);
+        fireSound();
 
         fireCooldownState = fireCooldown;
     }
@@ -104,4 +105,6 @@ public class Triship extends Entity {
             velocity.add(addition);
         }
     }
+
+    public void fireSound(){}
 }
