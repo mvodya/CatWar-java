@@ -2,7 +2,6 @@ package com.gentelmen.catwar.screens;
 
 import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -20,55 +19,58 @@ public class MenuScreen extends ScreenAdapter {
     private CatWarGame game;
     private SpriteBatch batch;
     private OrthographicCamera camera;
-    TextureRegion backgroundTextureRegion;
-
     private BitmapFont standartFont;
     private CharSequence version;
     private CharSequence commit;
+    // Текстуры
     private Texture backGroundTexture;
     private Texture startTexture;
     private Texture settingsTexture;
     private Texture aboutTexture;
     private Texture exitTexture;
-    private Sprite backGroundSprite;
+    // Спрайты
     private Sprite startSprite;
     private Sprite settingsSprite;
     private Sprite aboutSprite;
     private Sprite exitSprite;
-
+    // Вектор для хранения координат щелчка мыши
     Vector3 temp = new Vector3();
+    // Переменная для сдвига изображения по Y
+    int srcy;
 
     public MenuScreen(CatWarGame game) {
         this.game = game;
-
+        // Музыка в главном меню
+        CatWarGame.gameScreen.soundManager.sound_menu0.play(0.2f, 1f, 0.4f);
+        // Получение ширины и высоты окна
         float width = Gdx.graphics.getWidth();
         float height= Gdx.graphics.getHeight();
-
+        // Инициализация и установка камеры
         camera = new OrthographicCamera(width, height);
         camera.setToOrtho(false);
-        batch = new SpriteBatch();
 
+        batch = new SpriteBatch();
+        // Установка шрифта
         standartFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
         standartFont.getData().setScale(1);
-        
+        // Получение версии приложения
         version = GameConfig.gameVersion;
+        // Получение последнего коммита
         commit = GameConfig.gameGitInfo;
-
         // Инициализация текстур
         backGroundTexture = new Texture(Gdx.files.internal("images/background.png"));
         startTexture = new Texture(Gdx.files.internal("images/start.png"));
         settingsTexture = new Texture(Gdx.files.internal("images/settings.png"));
         aboutTexture= new Texture(Gdx.files.internal("images/about.png"));
         exitTexture = new Texture(Gdx.files.internal("images/exit.png"));
+        // Повторение текстуры фона 
+        backGroundTexture.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
         // Инициализация спрайтов
-        backGroundSprite = new Sprite(backGroundTexture);
         startSprite = new Sprite(startTexture);
         settingsSprite = new Sprite(settingsTexture);
         aboutSprite = new Sprite(aboutTexture);
         exitSprite = new Sprite(exitTexture);
 
-        backGroundSprite.setSize(width, height);
-        backGroundSprite.setAlpha(0.2f);
         if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
             // Размеры кнопок (desktop)
             startSprite.setSize(startSprite.getWidth() * (width / 2000f), startSprite.getHeight() * (width / 2000f));
@@ -131,16 +133,22 @@ public class MenuScreen extends ScreenAdapter {
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
         batch.setProjectionMatrix(camera.combined);
+        // Отрисовка всех элементов главного меню
         batch.begin();
-        backGroundSprite.draw(batch);
+        // Фон
+        batch.draw(backGroundTexture, 0, 0, 0, srcy, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        srcy += 2;
+        // Текст
         standartFont.draw(batch, version, Gdx.graphics.getWidth() - 50, 20, 0, 1, false);
         standartFont.draw(batch, commit, Gdx.graphics.getWidth() - 50, 40, 0, 1, false);
+        // Спрайты
         startSprite.draw(batch);
         settingsSprite.draw(batch);
         aboutSprite.draw(batch);
         if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
             exitSprite.draw(batch);
         }
+        // Ожидание клика по кнопке
         touch();
         batch.end();
     }
@@ -167,10 +175,6 @@ public class MenuScreen extends ScreenAdapter {
 
     @Override
     public void dispose() {
-        startTexture.dispose();
-        settingsTexture.dispose();
-        aboutTexture.dispose();
-        exitTexture.dispose();
-        batch.dispose();
+        // НЕ НУЖЕН
     }
 }
