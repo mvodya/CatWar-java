@@ -21,7 +21,7 @@ public class BoomFX extends FX{
                         rotation.setFromAxis(new Vector3(1,0,0), -90),
                         color.cpy(),
                         MathUtils.random(i-0.2f, i + 0.2f), MathUtils.random(j - 0.2f, j + 0.2f));
-                gameScreen.gameObjects.add(derbit);
+                gameScreen.gameFXs.add(derbit);
             }
         }
         harakiri();

@@ -12,7 +12,7 @@ public class BulletFX extends FX {
         for (float i = -1; i < 1; i+=0.5) {
             for (float j = -1; j < 1; j+=0.5) {
                 BulletDerbitFX derbit = new BulletDerbitFX(gameScreen, spawnPosition, rotation, color.cpy(), i, j);
-                gameScreen.gameObjects.add(derbit);
+                gameScreen.gameFXs.add(derbit);
             }
         }
 

@@ -100,6 +100,6 @@ public class Bullet extends GameObject {
 
     void spawnDerbits() {
         BulletFX bulletFX = new BulletFX(gameScreen, getPosition(), getRotation(), color.cpy());
-        gameScreen.gameObjects.add(bulletFX);
+        gameScreen.gameFXs.add(bulletFX);
     }
 }
