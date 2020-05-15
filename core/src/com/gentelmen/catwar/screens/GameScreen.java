@@ -53,6 +53,8 @@ public class GameScreen extends ScreenAdapter {
     public GameMap gameMap;
     // Время c момента старта игры
     public float gameTime = 0f;
+    // Игровая пауза
+    public boolean gamePause = false;
 
     // Игровой интерфейс
     public GameUI gameUI;
@@ -149,7 +151,7 @@ public class GameScreen extends ScreenAdapter {
     @Override
     public void render(float delta) {
         // Обновляем игровую логику
-        tick(delta);
+        if (!gamePause) tick(delta);
 
         // Чистим кадр
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -264,12 +266,12 @@ public class GameScreen extends ScreenAdapter {
 
     @Override
     public void pause() {
-
+        gamePause = true;
     }
 
     @Override
     public void resume() {
-
+        gamePause = false;
     }
 
     @Override

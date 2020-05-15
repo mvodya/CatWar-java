@@ -180,6 +180,9 @@ public class Player extends Triship implements InputProcessor, ControllerListene
                 heal(6f);
                 canMove = true;
                 break;
+            case Input.Keys.ESCAPE:
+                gameScreen.gamePause = !gameScreen.gamePause;
+                break;
         }
 
         return true;
