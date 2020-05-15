@@ -64,8 +64,6 @@ public class GameScreen extends ScreenAdapter {
     public Array<GameObject> gameObjects = new Array<GameObject>();
     // Массив эффектов
     public Array<FX> gameFXs = new Array<FX>();
-    // Кеш для эффектов
-    public ModelCache fxCache;
     // Экземпляр игрока
     public Player player;
 
@@ -83,8 +81,6 @@ public class GameScreen extends ScreenAdapter {
 
         // Создаем отрисовщик 3D моделей
         modelBatch = new ModelBatch();
-        // Создаем кеш для эффектов
-        fxCache = new ModelCache();
 
         // Загрузка ассетов
         assetManager.load("models/triship.g3dj", Model.class);
@@ -170,8 +166,9 @@ public class GameScreen extends ScreenAdapter {
             modelBatch.render(object.getInstance(), environment);
         }
         // Отрисовка эффектов
-        fxRender(delta);
-        modelBatch.render(fxCache, environment);
+        for (FX fx : gameFXs) {
+            modelBatch.render(fx.getInstance(), environment);
+        }
         modelBatch.end();
         // Конец 3D отрисовки
 
@@ -179,28 +176,6 @@ public class GameScreen extends ScreenAdapter {
         gameUI.render(delta);
         // Отрисовка отладчика (если включен)
         if(debugMode) debugUI.render(delta);
-    }
-
-    // Создание кеша отрисовки эффектов
-    void fxRender(float delta) {
-        fxCache.begin();
-
-        FX fx;
-        Iterator<FX> fxIterator = gameFXs.iterator();
-        // Перебор всех FX объектов
-        while (fxIterator.hasNext()) {
-            fx = fxIterator.next();
-            if (!fx.tick(delta)) {
-                // Выгружаем объект
-                fx.dispose();
-                // Удаляем итератор
-                fxIterator.remove();
-            }
-            // Кеширование всех FX
-            fxCache.add(fx.getInstance());
-        }
-
-        fxCache.end();
     }
 
     // Обновление позиции камеры
@@ -257,6 +232,20 @@ public class GameScreen extends ScreenAdapter {
             spawnCoordinatorTimer = 1f;
             // Вызов обновления координатора спавна
             spawnCoordinator.update();
+        }
+
+        // Обновление эффектов
+        FX fx;
+        Iterator<FX> fxIterator = gameFXs.iterator();
+        // Перебор всех FX объектов
+        while (fxIterator.hasNext()) {
+            fx = fxIterator.next();
+            if (!fx.tick(delta)) {
+                // Выгружаем объект
+                fx.dispose();
+                // Удаляем итератор
+                fxIterator.remove();
+            }
         }
     }
 
