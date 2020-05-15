@@ -37,13 +37,12 @@ public class MenuScreen extends ScreenAdapter {
     private Sprite exitSprite;
 
     Vector3 temp = new Vector3();
-    int srcy;
 
     public MenuScreen(CatWarGame game) {
         this.game = game;
 
         float width = Gdx.graphics.getWidth();
-        float height = Gdx.graphics.getHeight();
+        float height= Gdx.graphics.getHeight();
 
         camera = new OrthographicCamera(width, height);
         camera.setToOrtho(false);
@@ -57,8 +56,6 @@ public class MenuScreen extends ScreenAdapter {
 
         // Инициализация текстур
         backGroundTexture = new Texture(Gdx.files.internal("images/background.png"));
-        backGroundTexture.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
-        backgroundTextureRegion = new TextureRegion(backGroundTexture, 0, 0, (int)width, backGroundTexture.getHeight());
         startTexture = new Texture(Gdx.files.internal("images/start.png"));
         settingsTexture = new Texture(Gdx.files.internal("images/settings.png"));
         aboutTexture= new Texture(Gdx.files.internal("images/about.png"));
@@ -71,6 +68,7 @@ public class MenuScreen extends ScreenAdapter {
         exitSprite = new Sprite(exitTexture);
 
         backGroundSprite.setSize(width, height);
+        backGroundSprite.setAlpha(0.2f);
         if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
             // Размеры кнопок (desktop)
             startSprite.setSize(startSprite.getWidth() * (width / 2000f), startSprite.getHeight() * (width / 2000f));
@@ -134,8 +132,7 @@ public class MenuScreen extends ScreenAdapter {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
-        batch.draw(backGroundTexture, 0, 0, 0, srcy, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        srcy += 20;
+        backGroundSprite.draw(batch);
         standartFont.draw(batch, version, Gdx.graphics.getWidth() - 50, 20, 0, 1, false);
         standartFont.draw(batch, commit, Gdx.graphics.getWidth() - 50, 40, 0, 1, false);
         startSprite.draw(batch);
