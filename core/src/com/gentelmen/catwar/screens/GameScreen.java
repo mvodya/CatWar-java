@@ -37,7 +37,7 @@ import java.util.Iterator;
  */
 public class GameScreen extends ScreenAdapter {
     // Экземпляр приложения
-    CatWarGame game;
+    public CatWarGame game;
 
     // Игровая камера, следящая за игроком
     public PerspectiveCamera camera;
