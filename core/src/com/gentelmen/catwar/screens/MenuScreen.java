@@ -59,7 +59,7 @@ public class MenuScreen extends ScreenAdapter {
 
         // Инициализация текстур
         backGroundTexture = new Texture(Gdx.files.internal("images/background.png"));
-        backGroundTexture.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
+        //backGroundTexture.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
         startTexture = new Texture(Gdx.files.internal("images/start.png"));
         settingsTexture = new Texture(Gdx.files.internal("images/settings.png"));
         aboutTexture= new Texture(Gdx.files.internal("images/about.png"));
