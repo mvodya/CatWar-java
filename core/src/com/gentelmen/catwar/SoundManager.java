@@ -82,30 +82,27 @@ public class SoundManager {
         sounds.getSound().play(0.2f, 0.8f, 0.2f);
     }
 
-    public void Play(Sounds sounds, float volume, float pitch, float pan){
-        sounds.getSound().play(volume, pitch, pan);
-    }
+//    public void Play(Sounds sounds, float volume, float pitch, float pan){
+//        sounds.getSound().play(volume, pitch, pan);
+//    }
 
-    public void Play(Sounds sounds, Vector3 position){
-        float distance = (float)Math.sqrt(Math.pow(CatWarGame.gameScreen.player.getPosition().x - position.x, 2) +
-                Math.pow(CatWarGame.gameScreen.player.getPosition().y - position.y, 2) +
-                Math.pow(CatWarGame.gameScreen.player.getPosition().z - position.z, 2));
-        // Какая-нибудь формула расчета volume, pitch и pan из distance
-        volume-= distance/2;
-        sounds.getSound().play(volume, 0.8f, 0.2f);
-    }
-
-    public long Play(Sound sound, Vector3 position){
+    public long Play(Sounds sounds, float volume, float pitch, float pan){
         long id;
-        pitch = 1f;
-        pan = 1f;
-        volume = 1f;
+        id = sounds.getSound().play(volume, pitch, pan);
+        return id;
+    }
+
+    public long Play(Sounds sounds, Vector3 position){
+        long id;
+        pitch = 1.8f;
+        pan = 0.8f;
+        volume = 0.015f;
         float distance = (float)Math.sqrt(Math.pow(CatWarGame.gameScreen.player.getPosition().x - position.x, 2) +
                 Math.pow(CatWarGame.gameScreen.player.getPosition().y - position.y, 2) +
                 Math.pow(CatWarGame.gameScreen.player.getPosition().z - position.z, 2));
         // Какая-нибудь формула расчета volume, pitch и pan из distance
-        volume-= distance/2;
-        //id = sound.play(volume, pitch, pan);
+        volume -= distance/10000;
+        id = sounds.getSound().play(volume, pitch, pan);
         return 1;
     }
 
