@@ -21,6 +21,7 @@ public class CatWarGame extends Game {
 		aboutScreen = new AboutScreen(this);
 		gameScreen = new GameScreen(this);
 		menuScreen = new MenuScreen(this);
+		gameScreen.soundManager.sound_menu0.play(0.1f, 1f, 3f);
 		settingsScreen = new SettingsScreen(this);
 
 		if (Gdx.app.getType() == Application.ApplicationType.Desktop)
