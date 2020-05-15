@@ -61,7 +61,7 @@ public class MenuScreen extends ScreenAdapter {
         commit = GameConfig.gameGitInfo;
         // Инициализация текстур
         backGroundTexture = new Texture(Gdx.files.internal("images/background.png"));
-        logoTexture = new Texture(Gdx.files.internal("assets/catwar_black_fill_stroke.png"));
+        logoTexture = new Texture(Gdx.files.internal("images/logo.png"));
         startTexture = new Texture(Gdx.files.internal("images/start.png"));
         settingsTexture = new Texture(Gdx.files.internal("images/settings.png"));
         aboutTexture= new Texture(Gdx.files.internal("images/about.png"));
@@ -140,7 +140,6 @@ public class MenuScreen extends ScreenAdapter {
     public void render(float delta) {
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
-        //batch.setProjectionMatrix(camera.combined); // что это и зачем?
         // Отрисовка всех элементов главного меню
         batch.begin();
         // Фон
