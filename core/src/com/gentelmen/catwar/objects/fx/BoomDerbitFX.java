@@ -40,7 +40,7 @@ public class BoomDerbitFX extends FX{
     public void setup() {
         float rand = + MathUtils.random(-0.1f, 0.2f );
         ModelBuilder modelBuilder = new ModelBuilder();
-        model = modelBuilder.createBox(1.5f + rand, 1.5f + rand, 1.5f + rand,
+        model = modelBuilder.createBox(0.6f + rand, 0.6f + rand, 0.6f + rand,
                 new Material(ColorAttribute.createDiffuse(new Color(55.89f, 2.85f, 0.52f, 1))),
                 VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
         instance = new ModelInstance(model);
