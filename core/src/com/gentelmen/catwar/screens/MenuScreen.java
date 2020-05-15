@@ -24,11 +24,13 @@ public class MenuScreen extends ScreenAdapter {
     private CharSequence commit;
     // Текстуры
     private Texture backGroundTexture;
+    private Texture logoTexture;
     private Texture startTexture;
     private Texture settingsTexture;
     private Texture aboutTexture;
     private Texture exitTexture;
     // Спрайты
+    private Sprite logoSprite;
     private Sprite startSprite;
     private Sprite settingsSprite;
     private Sprite aboutSprite;
@@ -59,6 +61,7 @@ public class MenuScreen extends ScreenAdapter {
         commit = GameConfig.gameGitInfo;
         // Инициализация текстур
         backGroundTexture = new Texture(Gdx.files.internal("images/background.png"));
+        logoTexture = new Texture(Gdx.files.internal("assets/catwar_black_fill_stroke.png"));
         startTexture = new Texture(Gdx.files.internal("images/start.png"));
         settingsTexture = new Texture(Gdx.files.internal("images/settings.png"));
         aboutTexture= new Texture(Gdx.files.internal("images/about.png"));
@@ -66,10 +69,14 @@ public class MenuScreen extends ScreenAdapter {
         // Повторение текстуры фона 
         backGroundTexture.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
         // Инициализация спрайтов
+        logoSprite = new Sprite(logoTexture);
         startSprite = new Sprite(startTexture);
         settingsSprite = new Sprite(settingsTexture);
         aboutSprite = new Sprite(aboutTexture);
         exitSprite = new Sprite(exitTexture);
+        // Параметры логотипа
+        logoSprite .setSize(logoSprite.getWidth() * (width / 6500f), logoSprite.getHeight() * (width / 6500f));
+        logoSprite.setPosition((width / 2f - logoSprite.getWidth() / 2f) , width / 3f);
 
         if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
             // Размеры кнопок (desktop)
@@ -139,6 +146,8 @@ public class MenuScreen extends ScreenAdapter {
         // Фон
         batch.draw(backGroundTexture, 0, 0, 0, srcy, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         srcy += 2;
+        // Логотип
+        logoSprite.draw(batch);
         // Текст
         standartFont.draw(batch, version, Gdx.graphics.getWidth() - 50, 20, 0, 1, false);
         standartFont.draw(batch, commit, Gdx.graphics.getWidth() - 50, 40, 0, 1, false);
