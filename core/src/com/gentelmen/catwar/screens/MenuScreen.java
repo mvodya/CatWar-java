@@ -140,7 +140,7 @@ public class MenuScreen extends ScreenAdapter {
     public void render(float delta) {
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
-        batch.setProjectionMatrix(camera.combined);
+        //batch.setProjectionMatrix(camera.combined); // что это и зачем?
         // Отрисовка всех элементов главного меню
         batch.begin();
         // Фон
