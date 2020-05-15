@@ -7,10 +7,7 @@ import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
-import com.badlogic.gdx.graphics.g2d.Sprite;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.*;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.GameConfig;
@@ -23,7 +20,8 @@ public class MenuScreen extends ScreenAdapter {
     private CatWarGame game;
     private SpriteBatch batch;
     private OrthographicCamera camera;
-    
+    private TextureRegion backgroundTextureRegion;
+
     private BitmapFont standartFont;
     private CharSequence version;
     private CharSequence commit;
@@ -59,6 +57,8 @@ public class MenuScreen extends ScreenAdapter {
 
         // Инициализация текстур
         backGroundTexture = new Texture(Gdx.files.internal("images/background.png"));
+
+        backgroundTextureRegion = new TextureRegion(backGroundTexture, (int)width, (int)height);
         startTexture = new Texture(Gdx.files.internal("images/start.png"));
         settingsTexture = new Texture(Gdx.files.internal("images/settings.png"));
         aboutTexture= new Texture(Gdx.files.internal("images/about.png"));
