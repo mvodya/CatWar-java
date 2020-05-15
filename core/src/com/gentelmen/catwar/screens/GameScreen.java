@@ -98,27 +98,6 @@ public class GameScreen extends ScreenAdapter {
         // Блокировка и ожидания полной загрузки ассетов, указанных выше
         assetManager.finishLoading();
 
-        // Создаем игрока
-        player = new Player(this, new Vector3(10, GameConfig.gameHeight, 10));
-        gameObjects.add(player);
-
-        // При старте камера следит за игроком
-        cameraPivot = player.getPosition();
-
-        // Создаем камеру
-        camera = new PerspectiveCamera(67, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        // Указываем позицию камеры
-        camera.position.set(cameraPivot.x + 8f, cameraPivot.y + 10f, cameraPivot.z + 8f);
-        camera.lookAt(cameraPivot);
-        camera.near = 1f;
-        camera.far = 300f;
-        camera.update();
-
-        // Указываем обработчик ввода (это будет игрок)
-        Gdx.input.setInputProcessor(player);
-        // Указываем обработчик воода геймпадов
-        Controllers.addListener(player);
-
         // Создаем окружение (свет)
         environment = new Environment();
         // Общий свет
@@ -144,7 +123,37 @@ public class GameScreen extends ScreenAdapter {
 
     @Override
     public void show() {
+        // Выгрузка всех объектов
+        GameObject object;
+        Iterator<GameObject> objectIterator = gameObjects.iterator();
+        while (objectIterator.hasNext()) {
+            object = objectIterator.next();
+            // Выгружаем объект
+            object.dispose();
+            // Удаляем итератор
+            objectIterator.remove();
+        }
 
+        // Создаем игрока
+        player = new Player(this, new Vector3(10, GameConfig.gameHeight, 10));
+        gameObjects.add(player);
+
+        // При старте камера следит за игроком
+        cameraPivot = player.getPosition();
+
+        // Создаем камеру
+        camera = new PerspectiveCamera(67, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        // Указываем позицию камеры
+        camera.position.set(cameraPivot.x + 8f, cameraPivot.y + 10f, cameraPivot.z + 8f);
+        camera.lookAt(cameraPivot);
+        camera.near = 1f;
+        camera.far = 300f;
+        camera.update();
+
+        // Указываем обработчик ввода (это будет игрок)
+        Gdx.input.setInputProcessor(player);
+        // Указываем обработчик воода геймпадов
+        Controllers.addListener(player);
     }
 
     // Вызывается при отрисовке кадра
@@ -291,7 +300,10 @@ public class GameScreen extends ScreenAdapter {
         Iterator<GameObject> objectIterator = gameObjects.iterator();
         while (objectIterator.hasNext()) {
             object = objectIterator.next();
+            // Выгружаем объект
             object.dispose();
+            // Удаляем итератор
+            objectIterator.remove();
         }
     }
 }
