@@ -23,10 +23,12 @@ public class MenuScreen extends ScreenAdapter {
     private SpriteBatch batch;
     private OrthographicCamera camera;
 
+    private Texture backGroundTexture;
     private Texture startTexture;
     private Texture settingsTexture;
     private Texture aboutTexture;
     private Texture exitTexture;
+    private Sprite backGroundSprite;
     private Sprite startSprite;
     private Sprite settingsSprite;
     private Sprite aboutSprite;
@@ -45,16 +47,20 @@ public class MenuScreen extends ScreenAdapter {
         batch = new SpriteBatch();
 
         // Инициализация текстур
+        backGroundTexture = new Texture(Gdx.files.internal("images/background.png"));
         startTexture = new Texture(Gdx.files.internal("images/start.png"));
         settingsTexture = new Texture(Gdx.files.internal("images/settings.png"));
         aboutTexture= new Texture(Gdx.files.internal("images/about.png"));
         exitTexture = new Texture(Gdx.files.internal("images/exit.png"));
         // Инициализация спрайтов
+        backGroundSprite = new Sprite(backGroundTexture);
         startSprite = new Sprite(startTexture);
         settingsSprite = new Sprite(settingsTexture);
         aboutSprite = new Sprite(aboutTexture);
         exitSprite = new Sprite(exitTexture);
 
+        backGroundSprite.setSize(width, height);
+        backGroundSprite.setAlpha(0.2f);
         if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
             // Размеры кнопок (desktop)
             startSprite.setSize(startSprite.getWidth() * (width / 2000f), startSprite.getHeight() * (width / 2000f));
@@ -118,6 +124,7 @@ public class MenuScreen extends ScreenAdapter {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
+        backGroundSprite.draw(batch);
         startSprite.draw(batch);
         settingsSprite.draw(batch);
         aboutSprite.draw(batch);
