@@ -26,6 +26,7 @@ public class MenuScreen extends ScreenAdapter {
     
     private BitmapFont standartFont;
     private CharSequence version;
+    private CharSequence commit;
     private Texture backGroundTexture;
     private Texture startTexture;
     private Texture settingsTexture;
@@ -53,6 +54,7 @@ public class MenuScreen extends ScreenAdapter {
         standartFont.getData().setScale(1);
         
         version = GameConfig.gameVersion;
+        commit = GameConfig.gameGitInfo;
 
         // Инициализация текстур
         backGroundTexture = new Texture(Gdx.files.internal("images/background.png"));
@@ -133,6 +135,7 @@ public class MenuScreen extends ScreenAdapter {
         batch.draw(backGroundTexture, 0, 0, 0, srcy, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         srcy += 3;
         standartFont.draw(batch, version, Gdx.graphics.getWidth() - 50, 20, 0, 1, false);
+        standartFont.draw(batch, commit, Gdx.graphics.getWidth() - 50, 40, 0, 1, false);
         startSprite.draw(batch);
         settingsSprite.draw(batch);
         aboutSprite.draw(batch);
