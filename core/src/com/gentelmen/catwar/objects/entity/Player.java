@@ -28,6 +28,8 @@ public class Player extends Triship implements InputProcessor, ControllerListene
 
     // Может ли двигаться игрок
     private boolean canMove;
+    // Режим бога
+    private boolean godMode = false;
 
     // Конструктор игрока
     public Player(GameScreen gameScreen, Vector3 spawnPosition) {
@@ -151,6 +153,7 @@ public class Player extends Triship implements InputProcessor, ControllerListene
             case Input.Keys.F7:
                 heal(1f);
                 break;
+            case Input.Keys.ENTER:
             case Input.Keys.F11:
                 if (!Gdx.graphics.isFullscreen())
                     Gdx.graphics.setFullscreenMode(Gdx.graphics.getDisplayMode());
@@ -268,6 +271,15 @@ public class Player extends Triship implements InputProcessor, ControllerListene
         return false;
     }
 
+    // При получении урона
+    @Override
+    public boolean damage(float value) {
+        // Урон не наносится в режиме бога
+        if (godMode) return false;
+        // Если не бог - караем игрока
+        return super.damage(value);
+    }
+
     // Возвращение текущего количества очков
     public int getScore() { return score; }
 
@@ -277,4 +289,7 @@ public class Player extends Triship implements InputProcessor, ControllerListene
     // Возвращает принадлежность друзьям
     @Override
     public boolean isEnemy() { return false; }
+
+    // Возвращает является ли игрок богом
+    public boolean isGod() { return godMode; }
 }
