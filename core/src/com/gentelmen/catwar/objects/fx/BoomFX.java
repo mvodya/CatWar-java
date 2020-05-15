@@ -10,8 +10,8 @@ public class BoomFX extends FX{
 
     public BoomFX(GameScreen gameScreen, Vector3 spawnPosition, Quaternion rotation, Color color) {
         super(gameScreen);
-        for (float i = -1.5f; i < 0.8f; i+=0.1) {
-            for (float j = -1.5f; j < 1f; j+=0.2) {
+        for (float i = -1f; i < 1f; i+=0.2) {
+            for (float j = -1f; j < 1f; j+=0.2) {
                 BoomDerbitFX derbit = new BoomDerbitFX(gameScreen,
                         // Положение каждого кубика
                         new Vector3 (spawnPosition.x + MathUtils.random(-0.2f, 0.2f),
