@@ -10,32 +10,13 @@ import com.badlogic.gdx.math.Vector3;
 public class SoundManager {
     Sound sound;
     public Sound sound_fire;
-    public Music sound_menu0;
+    public Sound sound_menu0;
     public Music sound_menu1;
     public Music sound_menu2;
-    Music.OnCompletionListener mainmenu_list = new Music.OnCompletionListener() {
-        @Override
-        public void onCompletion(Music music) {
-            sound_menu1.play();
-            sound_menu1.setOnCompletionListener(new Music.OnCompletionListener() {
-                @Override
-                public void onCompletion(Music music) {
-                    sound_menu2.play();
-                    sound_menu2.setOnCompletionListener(new Music.OnCompletionListener() {
-                        @Override
-                        public void onCompletion(Music music) {
-                            sound_menu0.play();
-                            sound_menu0.setOnCompletionListener(mainmenu_list);
-                        }
-                    });
-                }
-            });
-        }
-    };
 
     public SoundManager(){
         sound_fire = Gdx.audio.newSound(Gdx.files.internal("sounds/blaster.mp3"));
-        sound_menu0 = Gdx.audio.newMusic(Gdx.files.internal("sounds/mainmenu0.mp3"));
+        sound_menu0 = Gdx.audio.newSound(Gdx.files.internal("sounds/test.mp3"));
         sound_menu1 = Gdx.audio.newMusic(Gdx.files.internal("sounds/mainmenu1.mp3"));
         sound_menu2 = Gdx.audio.newMusic(Gdx.files.internal("sounds/mainmenu2.mp3"));
     }
@@ -62,7 +43,7 @@ public class SoundManager {
 
     public void PlayMainMenu(){
         sound_menu0.play();
-        sound_menu0.setOnCompletionListener(mainmenu_list);
+        //sound_menu0.setOnCompletionListener(mainmenu_list);
     }
 
     public void StopMenuMusics(){

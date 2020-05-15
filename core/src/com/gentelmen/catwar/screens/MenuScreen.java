@@ -40,7 +40,7 @@ public class MenuScreen extends ScreenAdapter {
 
     public MenuScreen(CatWarGame game) {
         this.game = game;
-
+        CatWarGame.gameScreen.soundManager.sound_menu0.play(0.2f, 1f, 0.4f);
         float width = Gdx.graphics.getWidth();
         float height= Gdx.graphics.getHeight();
 
