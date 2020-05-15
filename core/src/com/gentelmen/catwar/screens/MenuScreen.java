@@ -13,6 +13,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.CatWarGame;
+import com.gentelmen.catwar.GameConfig;
 
 /**
  * Отображение главного меню игры
@@ -22,7 +23,9 @@ public class MenuScreen extends ScreenAdapter {
     private CatWarGame game;
     private SpriteBatch batch;
     private OrthographicCamera camera;
-
+    
+    private BitmapFont standartFont;
+    private CharSequence version;
     private Texture backGroundTexture;
     private Texture startTexture;
     private Texture settingsTexture;
@@ -45,6 +48,11 @@ public class MenuScreen extends ScreenAdapter {
         camera = new OrthographicCamera(width, height);
         camera.setToOrtho(false);
         batch = new SpriteBatch();
+
+        standartFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
+        standartFont.getData().setScale(1);
+        
+        version = GameConfig.gameVersion;
 
         // Инициализация текстур
         backGroundTexture = new Texture(Gdx.files.internal("images/background.png"));
@@ -125,6 +133,7 @@ public class MenuScreen extends ScreenAdapter {
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
         backGroundSprite.draw(batch);
+        standartFont.draw(batch, version, Gdx.graphics.getWidth() - 50, 20, 0, 1, false);
         startSprite.draw(batch);
         settingsSprite.draw(batch);
         aboutSprite.draw(batch);
