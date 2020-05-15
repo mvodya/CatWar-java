@@ -20,7 +20,6 @@ public class CatWarGame extends Game {
 	public void create () {
 		aboutScreen = new AboutScreen(this);
 		gameScreen = new GameScreen(this);
-		gameScreen.soundManager.PlayMainMenu();
 		menuScreen = new MenuScreen(this);
 		settingsScreen = new SettingsScreen(this);
 
