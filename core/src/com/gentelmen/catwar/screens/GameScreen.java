@@ -207,6 +207,10 @@ public class GameScreen extends ScreenAdapter {
         camera.update();
     }
 
+    // Временные вектора для расчета коллизий
+    private Vector3 objectPos = new Vector3();
+    private Vector3 objectOtherPos = new Vector3();
+
     // Игровая логика
     void tick(float delta) {
         // Подсчет игрового времени
@@ -226,13 +230,14 @@ public class GameScreen extends ScreenAdapter {
                 continue;
             }
             // Проверка коллизии
-            Vector3 objectPos = object.getPosition();
+            object.getInstance().transform.getTranslation(objectPos);
             float objectRadius = object.getColliderRadius();
             for (int i = 0; i < gameObjects.size; i++) {
                 GameObject other = gameObjects.get(i);
                 // Не проверяем коллизию для самого себя
                 if (other == object) continue;
-                float checker = objectPos.dst(other.getPosition()) - objectRadius - other.getColliderRadius();
+                other.getInstance().transform.getTranslation(objectOtherPos);
+                float checker = objectPos.dst(objectOtherPos) - objectRadius - other.getColliderRadius();
                 // Сообщаем, если происходит пересечение радиусов
                 if (checker < 0) object.collision(other);
             }
