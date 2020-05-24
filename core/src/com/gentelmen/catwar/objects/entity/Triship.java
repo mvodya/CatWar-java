@@ -1,33 +1,41 @@
 package com.gentelmen.catwar.objects.entity;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.VertexAttributes;
-import com.badlogic.gdx.graphics.g3d.Material;
 import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
-import com.badlogic.gdx.graphics.g3d.model.Node;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
-import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.Bullet;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.screens.GameScreen;
 
+/*
+ * Треугольный корабль. Реализует иннерциальное движение, поворот, стрельбу. Используется для класса врага и
+ * класса игрока. Поставляется без печенек.
+ */
 public class Triship extends Entity {
+    // Вектор управления. Должен быть напрямую задан для указания направления движения
+    // Направление зависит от направления камеры
     protected Vector3 controlDirection;
+    // Скорость движения
     protected float speed;
 
+    // Реальный вектор движения (с иннерцией!)
     private Vector3 velocity;
+    // Ко-эф гашения инерции
     private float friction;
 
-    private float fireCooldown = GameConfig.bulletFireCooldown;
+    // Кулдаун стрельбы
     private float fireCooldownState = 0f;
 
+    // Цвет игрока
     private Color color;
-    boolean enemyFire;
+    // Принадлежность врагам/друзьям
+    private boolean enemyFire;
 
+    // Конструктор корабля
     public Triship(GameScreen gameScreen, Vector3 spawnPosition, float health, float speed, Color color, boolean enemyFire) {
         super(gameScreen, spawnPosition, health);
         controlDirection = new Vector3();
@@ -39,6 +47,7 @@ public class Triship extends Entity {
         instance.materials.get(0).set(ColorAttribute.createDiffuse(color));
     }
 
+    // Игровая логика
     @Override
     public boolean tick(float delta) {
         Vector3 position = getPosition();
@@ -73,30 +82,36 @@ public class Triship extends Entity {
         gameScreen.gameObjects.add(bullet);
         fireSound();
 
-        fireCooldownState = fireCooldown;
+        // Запускаем кулдаун
+        fireCooldownState = GameConfig.bulletFireCooldown;
     }
 
+    // Выгрузка
     @Override
     public void dispose() {
+        // Отключена, модель общая, выгружать не надо
         //super.dispose();
     }
 
+    // Создание инстанса
     @Override
     public void setup() {
         ModelBuilder modelBuilder = new ModelBuilder();
         model = gameScreen.assetManager.get("models/triship.g3dj", Model.class);
         instance = new ModelInstance(model);
-        //instance.transform.setToTranslation(10, 8, 10);
     }
 
+    // Коллизия объекта
     @Override
     public float getColliderRadius() {
         return 2f;
     }
 
+    // Событие коллизии
     @Override
     public void collision(GameObject other) {
         super.collision(other);
+        // Реализация эффекта магнита, при столкновении с кораблями или мегакэта
         if (other instanceof Triship || other instanceof MegacatHead) {
             Vector3 addition = getPosition();
             Vector3 otherPosition = other.getPosition();
@@ -106,5 +121,6 @@ public class Triship extends Entity {
         }
     }
 
+    // Звук выстрела
     public void fireSound(){}
 }
