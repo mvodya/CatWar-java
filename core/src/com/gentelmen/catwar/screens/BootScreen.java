@@ -133,7 +133,7 @@ public class BootScreen extends ScreenAdapter {
         }
 
         if (timer > 8f && !exitBoot) {
-            startSprite.setAlpha((MathUtils.sin((timer - 3.14159f) * 1.5f) + 1f) / 2f);
+            startSprite.setAlpha((MathUtils.sin(timer * 2 - 10.85f) + 1f) / 2f);
             if (Gdx.input.isKeyPressed(Input.Keys.ANY_KEY)) {
                 exitBoot = true;
                 exitTime = timer;
