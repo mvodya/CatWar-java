@@ -73,8 +73,8 @@ public class MenuScreen extends ScreenAdapter {
         aboutSprite = new Sprite(aboutTexture);
         exitSprite = new Sprite(exitTexture);
         // Параметры логотипа
-        logoSprite .setSize(logoSprite.getWidth() * (width / 6500f), logoSprite.getHeight() * (width / 6500f));
-
+        logoSprite.setSize(logoSprite.getWidth() * (width / 6500f), logoSprite.getHeight() * (width / 6500f));
+        
         if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
             // Размеры кнопок (desktop)
             startSprite.setSize(startSprite.getWidth() * (width / 2000f), startSprite.getHeight() * (width / 2000f));
@@ -164,7 +164,7 @@ public class MenuScreen extends ScreenAdapter {
 
     @Override
     public void resize(int width, int height) {
-        batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
+
     }
 
     @Override
