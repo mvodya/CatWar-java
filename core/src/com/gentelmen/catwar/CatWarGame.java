@@ -26,7 +26,11 @@ public class CatWarGame extends Game {
 
 		if (Gdx.app.getType() == Application.ApplicationType.Desktop)
 			Gdx.graphics.setWindowedMode(GameConfig.screenWidth, GameConfig.screenHeight);
-		setScreen(bootScreen); // TODO: not yet invented :P
+
+		if (GameConfig.showBootlogo)
+			setScreen(bootScreen);
+		else
+			setScreen(menuScreen);
 	}
 	
 	@Override

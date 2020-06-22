@@ -15,6 +15,8 @@ public class GameConfig {
     public static final int mapSize = 50;
     // Предел реагирования джойстиков для геймпадов
     public static final float gamepadDeadzone = 0.2f;
+    // Показ логотипа джентельмемов
+    public static final boolean showBootlogo = true;
 
     /***   Настройки вида                 ***/
     // Цвет игрока
