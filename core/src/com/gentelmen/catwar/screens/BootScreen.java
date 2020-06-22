@@ -109,7 +109,7 @@ public class BootScreen extends ScreenAdapter {
 
     @Override
     public void show() {
-
+        CatWarGame.gameScreen.soundManager.sound_boot.play(0.1f, 1,1);
     }
 
     @Override
