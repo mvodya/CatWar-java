@@ -1,5 +1,6 @@
 package com.gentelmen.catwar.screens;
 
+import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.ScreenAdapter;
@@ -55,6 +56,8 @@ public class BootScreen extends ScreenAdapter {
     private boolean exitBoot = false;
     private float exitTime;
 
+    float metawait = 0f;
+
     public BootScreen(CatWarGame game) {
         this.game = game;
 
@@ -99,6 +102,9 @@ public class BootScreen extends ScreenAdapter {
         camera.near = 1f;
         camera.far = 300f;
         camera.update();
+
+        // Задержка для веба
+        if (Gdx.app.getType() == Application.ApplicationType.WebGL) metawait = 3f;
     }
 
     @Override
@@ -108,6 +114,10 @@ public class BootScreen extends ScreenAdapter {
 
     @Override
     public void render(float delta) {
+        if (metawait > 0f) {
+            metawait -= delta;
+            return;
+        }
         timer += delta;
 
         if (timer < 1.5f) camera.position.set(timer*3, 3f, timer*3);
