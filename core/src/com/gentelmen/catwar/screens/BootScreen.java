@@ -1,6 +1,7 @@
 package com.gentelmen.catwar.screens;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.PerspectiveCamera;
@@ -27,6 +28,7 @@ public class BootScreen extends ScreenAdapter {
 
     // Камера
     public PerspectiveCamera camera;
+    private Vector3 startCameraPosition = new Vector3(0f, 3f, 0f);
 
     // Освещение / окружение
     public Environment environment;
@@ -45,7 +47,13 @@ public class BootScreen extends ScreenAdapter {
     private float timer = 0f;
 
     private Texture digTexture;
+    private Texture startTexture;
+
     private Sprite digSprite;
+    private Sprite startSprite;
+
+    private boolean exitBoot = false;
+    private float exitTime;
 
     public BootScreen(CatWarGame game) {
         this.game = game;
@@ -64,6 +72,11 @@ public class BootScreen extends ScreenAdapter {
         digSprite = new Sprite(digTexture);
         digSprite.setAlpha(0f);
 
+        // Подгрузка еще чего-то
+        startTexture = new Texture(Gdx.files.internal("images/any_key_start.png"));
+        startSprite = new Sprite(startTexture);
+        startSprite.setAlpha(0f);
+
         // Инициализация джентельменской шляпы
         hat = new ModelInstance(game.gameScreen.assetManager.get("models/gentlemen-hat.g3dj", Model.class));
 
@@ -81,7 +94,7 @@ public class BootScreen extends ScreenAdapter {
         // Создаем камеру
         camera = new PerspectiveCamera(67, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         // Указываем позицию камеры
-        camera.position.set(3f, 3f, 3f);
+        camera.position.set(new Vector3(3f, 3f, 3f));
         camera.lookAt(0f, 0f, 0f);
         camera.near = 1f;
         camera.far = 300f;
@@ -97,16 +110,32 @@ public class BootScreen extends ScreenAdapter {
     public void render(float delta) {
         timer += delta;
 
-        if (timer < 1.5f)
-        camera.position.set(timer*3, 3f, timer*3);
+        if (timer < 1.5f) camera.position.set(timer*3, 3f, timer*3);
         camera.lookAt(0f, -1f, 0f);
         camera.update();
-
-        //digSprite.setAlpha(timer < 1.7f ? 0f : MathUtils.clamp(timer - 1.7f, 0f, 1f));
 
         if (timer > 1.7f && timer < 3f) digSprite.setAlpha(MathUtils.clamp(timer - 1.7f, 0f, 1f));
         if (timer > 6f && timer < 8f) {
             digSprite.setAlpha(MathUtils.clamp(1f - (timer - 6.0f), 0f, 1f));
+        }
+
+        if (timer > 8f && !exitBoot) {
+            startSprite.setAlpha((MathUtils.sin(timer - 3.14159f) + 1f) / 2f);
+            if (Gdx.input.isKeyPressed(Input.Keys.ANY_KEY)) {
+                exitBoot = true;
+                exitTime = timer;
+                startSprite.setAlpha(0f);
+
+            }
+        }
+
+        if (exitBoot) {
+            if (camera.position.dst(startCameraPosition) > 0.1f) {
+                Vector3 deltaPos = camera.position.cpy().sub(startCameraPosition).nor().scl(delta * 8f);
+                camera.position.sub(deltaPos);
+            } else {
+                game.setScreen(CatWarGame.menuScreen);
+            }
         }
 
 
@@ -127,6 +156,7 @@ public class BootScreen extends ScreenAdapter {
         // Начало отрисовки логотипа
         batch.begin();
         digSprite.draw(batch);
+        startSprite.draw(batch);
         batch.end();
         // Конец отрисовки
     }
@@ -141,6 +171,9 @@ public class BootScreen extends ScreenAdapter {
 
         digSprite.setScale(scale);
         digSprite.setPosition((width / 2f) - (digSprite.getWidth() / 2),  (height / 2f) - (digSprite.getHeight() / 2) - (height / 3f));
+
+        startSprite.setScale(scale);
+        startSprite.setPosition((width / 2f) - (startSprite.getWidth() / 2),  (height / 2f) - (startSprite.getHeight() / 2) - (height / 3f));
 
         batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
     }
@@ -165,4 +198,6 @@ public class BootScreen extends ScreenAdapter {
         hatShader.dispose();
         hat.model.dispose();
     }
+
+
 }
