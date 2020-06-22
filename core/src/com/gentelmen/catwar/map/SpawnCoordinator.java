@@ -2,7 +2,6 @@ package com.gentelmen.catwar.map;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
-import com.badlogic.gdx.utils.Array;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.objects.entity.EnemyTriship;
@@ -52,7 +51,7 @@ public class SpawnCoordinator {
 
             }
        }
-        if (megacatCount < 3 && (int)(gameScreen.gameTime % 20) == 0) {
+        if (megacatCount < (int)gameScreen.gameTime/15 && (int)(gameScreen.gameTime % 20) == 0) {
             spawnPosition.y = 0f;
             spawnPosition.x = (float) MathUtils.random(3,45);
             spawnPosition.z = (float) MathUtils.random(3,45);
