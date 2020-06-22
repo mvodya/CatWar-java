@@ -9,8 +9,7 @@ import com.gentelmen.catwar.screens.*;
  * Самый главный класс, занимается переключением окон и прочими важными вещяим (надеюсь)
  */
 public class CatWarGame extends Game {
-
-	public static BootScreen bootScreen;
+	
 	public static AboutScreen aboutScreen;
 	public static GameScreen gameScreen;
 	public static MenuScreen menuScreen;
@@ -22,11 +21,10 @@ public class CatWarGame extends Game {
 		gameScreen = new GameScreen(this);
 		menuScreen = new MenuScreen(this);
 		settingsScreen = new SettingsScreen(this);
-		bootScreen = new BootScreen(this);
 
 		if (Gdx.app.getType() == Application.ApplicationType.Desktop)
 			Gdx.graphics.setWindowedMode(GameConfig.screenWidth, GameConfig.screenHeight);
-		setScreen(bootScreen); // TODO: not yet invented :P
+		setScreen(menuScreen); // TODO: not yet invented :P
 	}
 	
 	@Override

@@ -89,7 +89,6 @@ public class GameScreen extends ScreenAdapter {
         modelBatch = new ModelBatch();
 
         // Загрузка ассетов
-        assetManager.load("models/gentlemen-hat.g3dj", Model.class);
         assetManager.load("models/triship.g3dj", Model.class);
         assetManager.load("models/megacat.g3dj", Model.class);
         assetManager.load("models/megacat_head.g3dj", Model.class);
