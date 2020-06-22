@@ -42,8 +42,6 @@ public class MenuScreen extends ScreenAdapter {
 
     public MenuScreen(CatWarGame game) {
         this.game = game;
-        // Музыка в главном меню
-        CatWarGame.gameScreen.soundManager.PlayMainMenu();
         // Получение ширины и высоты окна
         float width = Gdx.graphics.getWidth();
         float height= Gdx.graphics.getHeight();
@@ -134,7 +132,8 @@ public class MenuScreen extends ScreenAdapter {
 
     @Override
     public void show() {
-
+        // Музыка в главном меню
+        CatWarGame.gameScreen.soundManager.PlayMainMenu();
     }
 
     @Override

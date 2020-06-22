@@ -1,10 +1,8 @@
 package com.gentelmen.catwar;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.assets.loaders.SoundLoader;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 
 public class SoundManager {
@@ -14,6 +12,8 @@ public class SoundManager {
     public Music sound_menu2;
     public Music anthem;
     public float volume, pitch, pan;
+    boolean[] music_play = new boolean[3];
+    int id_stop = -1;
     Music.OnCompletionListener mainmenu_list = new Music.OnCompletionListener() {
         @Override
         public void onCompletion(Music music) {
@@ -107,17 +107,38 @@ public class SoundManager {
     }
 
     public void PlayMainMenu(){
+        if (id_stop != -1){
+            Musics.values()[id_stop].music.play();
+            return;
+        }
+        int random_play = (int)(Math.random() * (Musics.values().length));
         sound_menu0.setVolume(0.1f);
         sound_menu1.setVolume(0.1f);
         sound_menu2.setVolume(0.1f);
-        sound_menu0.play();
-        sound_menu0.setOnCompletionListener(mainmenu_list);
+        Musics.values()[random_play].music.play();
+        Musics.values()[random_play].music.setOnCompletionListener(mainmenu_list);
     }
 
-    public void StopMenuMusics(){
+    public void DeleteMenuMusics(){
         sound_menu0.dispose();
         sound_menu1.dispose();
         sound_menu2.dispose();
+    }
+
+    public void WhatsPlaying(){
+        music_play[0] = sound_menu0.isPlaying();
+        music_play[1] = sound_menu1.isPlaying();
+        music_play[2] = sound_menu2.isPlaying();
+    }
+
+    public void StopMenuMusics(){
+        WhatsPlaying();
+        for (int i = 0; i <= 2; i++){
+            if (music_play[i]) {
+                Musics.values()[i].music.pause();
+                id_stop = i;
+            }
+        }
     }
 
     public void PlayAnthem() {
