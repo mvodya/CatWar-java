@@ -2,6 +2,7 @@ package com.gentelmen.catwar.map;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.Array;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.objects.entity.EnemyTriship;
@@ -11,13 +12,29 @@ import com.gentelmen.catwar.screens.GameScreen;
 public class SpawnCoordinator {
     GameScreen gameScreen;
     Vector3 spawnPosition;
+    Vector3 spawnPositionMegacat[];
+    Vector3 spawnPositionTriship[];
     public int trishipCount = 0;
     public int megacatCount = 0;
+
     public SpawnCoordinator(GameScreen gameScreen) {
         this.gameScreen = gameScreen;
     }
 
     public void update() {
+        spawnPositionMegacat = new Vector3[5];
+        spawnPositionTriship = new Vector3[5];
+
+        spawnPositionMegacat[0] = new Vector3(3f,0f,3f);
+        spawnPositionMegacat[1]= new Vector3(12f,0f,22f);
+        spawnPositionMegacat[2]= new Vector3(10f,0f,41f);
+        spawnPositionMegacat[3]= new Vector3(38f,0f,10f);
+        spawnPositionMegacat[4]= new Vector3(39f,0f,39f);
+        spawnPositionTriship[0]= new Vector3(130f,10f, 110f);
+        spawnPositionTriship[1]= new Vector3(65f,10f, 150f);
+        spawnPositionTriship[2]= new Vector3(20f,10f, 150f);
+        spawnPositionTriship[3]= new Vector3(30f,10f, 95f);
+        spawnPositionTriship[4]= new Vector3(130f,10f, 110f);
         if (trishipCount < 4 + (int)(gameScreen.gameTime / 25) && trishipCount < 25) {
             if (trishipCount < 3 || MathUtils.randomBoolean()) {
                 float randPlaceX = MathUtils.random(20f,50f);
@@ -27,57 +44,25 @@ public class SpawnCoordinator {
                 spawnPosition.add(playerPosition).add(gameScreen.camera.direction.x*randPlaceX,0f,gameScreen.camera.direction.z*randPlaceZ);
                 spawnPosition.y = GameConfig.gameHeight + 10f;
                if (MathUtils.randomBoolean()){
-                       createTrishipEnemy();
+                   createTrishipEnemy();
+               } else {
+                   spawnPosition = spawnPositionTriship[MathUtils.random(0,4)];
+                   createTrishipEnemy();
                }
-                //else {
-                    /*if(playerPosition.dst(15f,10f, 15f) < 100){
-                        spawnPosition.x = 15f;
-                        spawnPosition.z = 15f;
-                        createEnemy();
-                        System.out.println(spawnPosition);
-                    }
-                    if(playerPosition.dst(60f,10f, 50f) < 100){
-                        spawnPosition.x = 60f;
-                        spawnPosition.z = 50f;
-                        createEnemy();
-                        System.out.println(spawnPosition);
-                    }
-                    if (playerPosition.dst(130f,10f, 55f) < 100){
-                        spawnPosition.x = 130f;
-                        spawnPosition.z = 55f;
-                        createEnemy();
-                        System.out.println(spawnPosition);
-                    }
-                    if (playerPosition.dst(130f,10f, 110f) < 100){
-                        spawnPosition.x = 130f;
-                        spawnPosition.z = 110f;
-                        createEnemy();
-                        System.out.println(spawnPosition);
-                    }
-                    if (playerPosition.dst(65f,10f, 150f) < 100){
-                        spawnPosition.x = 65f;
-                        spawnPosition.z = 150f;
-                        createEnemy();
-                        System.out.println(spawnPosition);
-                    }
-                    if (playerPosition.dst(20f,10f, 150f) < 100){
-                        spawnPosition.x = 20f;
-                        spawnPosition.z = 150f;
-                        createEnemy();
-                        System.out.println(spawnPosition);
-                    }
-                    if (playerPosition.dst(30f,10f, 95f) < 100){
-                        spawnPosition.x = 30f;
-                        spawnPosition.z = 95f;
-                        createEnemy();
-                        System.out.println(spawnPosition);
-                    }
-                }*/
 
             }
        }
         if (megacatCount < 3 && (int)(gameScreen.gameTime % 20) == 0) {
-            createMegacat();
+            spawnPosition.y = 0f;
+            spawnPosition.x = (float) MathUtils.random(3,45);
+            spawnPosition.z = (float) MathUtils.random(3,45);
+            if(gameScreen.gameMap.checkRoad((int)spawnPosition.x,(int)spawnPosition.z)){
+                createMegacat();
+            }
+            else {
+                spawnPosition = spawnPositionMegacat[MathUtils.random(0,4)];
+                createMegacat();
+            }
         }
    }
 
@@ -88,7 +73,7 @@ public class SpawnCoordinator {
     }
 
     private void createMegacat(){
-        Megacat megacat = new Megacat(gameScreen, new Vector3(0f,2.5f,0f),3,3);
+        Megacat megacat = new Megacat(gameScreen, new Vector3(0f,2.5f,0f),(int)spawnPosition.x,(int)spawnPosition.z);
         gameScreen.gameObjects.add(megacat);
         megacatCount++;
     }
