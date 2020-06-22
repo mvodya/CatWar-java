@@ -7,6 +7,8 @@ import com.badlogic.gdx.math.Vector3;
 
 public class SoundManager {
     public Sound sound_fire;
+    public Sound sound_enemy_fire;
+    public Sound sound_cat_fire;
     public Sound sound_boot;
     public Music sound_menu0;
     public Music sound_menu1;
@@ -37,6 +39,8 @@ public class SoundManager {
 
     public SoundManager(){
         sound_fire = Gdx.audio.newSound(Gdx.files.internal("sounds/blaster.mp3"));
+        sound_enemy_fire = Gdx.audio.newSound(Gdx.files.internal("sounds/enemy_blaster.mp3"));
+        sound_cat_fire = Gdx.audio.newSound(Gdx.files.internal("sounds/cat_blaster.mp3"));
         sound_boot = Gdx.audio.newSound(Gdx.files.internal("sounds/ps1_logo.mp3"));
         sound_menu0 = Gdx.audio.newMusic(Gdx.files.internal("sounds/mainmenu0.mp3"));
         sound_menu1 = Gdx.audio.newMusic(Gdx.files.internal("sounds/mainmenu1.mp3"));
@@ -45,7 +49,10 @@ public class SoundManager {
     }
 
     public enum Sounds {
-        SFX_FIRE(CatWarGame.gameScreen.soundManager.sound_fire), BOOT(CatWarGame.gameScreen.soundManager.sound_boot);
+        SFX_FIRE(CatWarGame.gameScreen.soundManager.sound_fire),
+        BOOT(CatWarGame.gameScreen.soundManager.sound_boot),
+        SFX_ENEMY_FIRE(CatWarGame.gameScreen.soundManager.sound_enemy_fire),
+        SFX_CAT_FIRE(CatWarGame.gameScreen.soundManager.sound_cat_fire);
         Sounds(Sound sound) {
             this.sound = sound;
         }
