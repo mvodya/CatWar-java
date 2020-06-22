@@ -19,7 +19,17 @@ public class SpawnCoordinator {
 
     public SpawnCoordinator(GameScreen gameScreen) {
         this.gameScreen = gameScreen;
-        lvl = 5;
+        switch (GameConfig.difficulty){
+            case 0:
+                lvl = 3;
+                break;
+            case 2:
+                lvl = 7;
+                break;
+            default:
+                lvl = 5;
+                break;
+        }
     }
 
     public void update() {
