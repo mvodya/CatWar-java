@@ -41,4 +41,6 @@ public class GameConfig {
     public static final float bulletFireCooldown = 0.3f;
     // Коэфициент замедления кораблей (трение в пространстве)
     public static final float shipFriction = 0.99f;
+    // Уровень сложности игры | 0 easy | 1 normal | 2 hard
+    public static int difficulty = 1;
 }

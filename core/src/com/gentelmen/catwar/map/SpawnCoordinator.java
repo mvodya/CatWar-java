@@ -15,31 +15,43 @@ public class SpawnCoordinator {
     Vector3 spawnPositionTriship[];
     public int trishipCount = 0;
     public int megacatCount = 0;
+    public int lvl = 0;
 
     public SpawnCoordinator(GameScreen gameScreen) {
         this.gameScreen = gameScreen;
+        switch (GameConfig.difficulty){
+            case 0:
+                lvl = 3;
+                break;
+            case 2:
+                lvl = 7;
+                break;
+            default:
+                lvl = 5;
+                break;
+        }
     }
 
     public void update() {
         spawnPositionMegacat = new Vector3[5];
         spawnPositionTriship = new Vector3[5];
-
         spawnPositionMegacat[0] = new Vector3(3f,0f,3f);
-        spawnPositionMegacat[1]= new Vector3(12f,0f,22f);
+        spawnPositionMegacat[1]= new Vector3(12f,0f,14f);
         spawnPositionMegacat[2]= new Vector3(10f,0f,41f);
         spawnPositionMegacat[3]= new Vector3(38f,0f,10f);
-        spawnPositionMegacat[4]= new Vector3(39f,0f,39f);
+        spawnPositionMegacat[4]= new Vector3(40f,0f,38f);
         spawnPositionTriship[0]= new Vector3(130f,10f, 110f);
         spawnPositionTriship[1]= new Vector3(65f,10f, 150f);
         spawnPositionTriship[2]= new Vector3(20f,10f, 150f);
         spawnPositionTriship[3]= new Vector3(30f,10f, 95f);
         spawnPositionTriship[4]= new Vector3(130f,10f, 110f);
-        if (trishipCount < 4 + (int)(gameScreen.gameTime / 25) && trishipCount < 25) {
-            if (trishipCount < 3 || MathUtils.randomBoolean()) {
+        Vector3 playerPosition = gameScreen.player.getPosition();
+
+        if (trishipCount < lvl + (int)(gameScreen.gameTime / (125/lvl) ) && trishipCount < lvl*5) {
+            if (trishipCount < lvl - 2 || MathUtils.randomBoolean()) {
                 float randPlaceX = MathUtils.random(20f,50f);
                 float randPlaceZ = MathUtils.random(20f,50f);
                 spawnPosition = new Vector3();
-                Vector3 playerPosition = gameScreen.player.getPosition();
                 spawnPosition.add(playerPosition).add(gameScreen.camera.direction.x*randPlaceX,0f,gameScreen.camera.direction.z*randPlaceZ);
                 spawnPosition.y = GameConfig.gameHeight + 10f;
                if (MathUtils.randomBoolean()){
@@ -48,10 +60,9 @@ public class SpawnCoordinator {
                    spawnPosition = spawnPositionTriship[MathUtils.random(0,4)];
                    createTrishipEnemy();
                }
-
             }
        }
-        if (megacatCount < (int)gameScreen.gameTime/15 && (int)(gameScreen.gameTime % 20) == 0) {
+        if (megacatCount < (int)gameScreen.gameTime/(75/lvl) && (int)(gameScreen.gameTime % (75/lvl)) == 0 && megacatCount < lvl*3) {
             spawnPosition.y = 0f;
             spawnPosition.x = (float) MathUtils.random(3,45);
             spawnPosition.z = (float) MathUtils.random(3,45);
