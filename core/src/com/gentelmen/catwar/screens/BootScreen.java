@@ -144,6 +144,7 @@ public class BootScreen extends ScreenAdapter {
                 Vector3 deltaPos = camera.position.cpy().sub(startCameraPosition).nor().scl(delta * 8f);
                 camera.position.sub(deltaPos);
             } else {
+                CatWarGame.gameScreen.soundManager.sound_boot.dispose();
                 game.setScreen(CatWarGame.menuScreen);
             }
         }
