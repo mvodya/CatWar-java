@@ -62,6 +62,7 @@ public class BootScreen extends ScreenAdapter {
         // Подгурзка логотипа
         digTexture = new Texture(Gdx.files.internal("images/gentlememens_dig.png"));
         digSprite = new Sprite(digTexture);
+        digSprite.setAlpha(0f);
 
         // Инициализация джентельменской шляпы
         hat = new ModelInstance(game.gameScreen.assetManager.get("models/gentlemen-hat.g3dj", Model.class));
@@ -101,7 +102,13 @@ public class BootScreen extends ScreenAdapter {
         camera.lookAt(0f, -1f, 0f);
         camera.update();
 
-        digSprite.setAlpha(timer < 1.7f ? 0f : MathUtils.clamp(timer - 1.7f, 0f, 1f));
+        //digSprite.setAlpha(timer < 1.7f ? 0f : MathUtils.clamp(timer - 1.7f, 0f, 1f));
+
+        if (timer > 1.7f && timer < 3f) digSprite.setAlpha(MathUtils.clamp(timer - 1.7f, 0f, 1f));
+        if (timer > 6f && timer < 8f) {
+            digSprite.setAlpha(MathUtils.clamp(1f - (timer - 6.0f), 0f, 1f));
+        }
+
 
         // Чистим кадр
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
