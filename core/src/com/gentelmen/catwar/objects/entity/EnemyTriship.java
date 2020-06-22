@@ -85,6 +85,6 @@ public class EnemyTriship extends Triship {
 
     @Override
     public void fireSound() {
-        gameScreen.soundManager.Play(SoundManager.Sounds.SFX_FIRE, getPosition());
+        gameScreen.soundManager.Play(SoundManager.Sounds.SFX_ENEMY_FIRE, getPosition());
     }
 }

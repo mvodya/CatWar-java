@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
+import com.gentelmen.catwar.SoundManager;
 import com.gentelmen.catwar.objects.Bullet;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.objects.fx.BoomFX;
@@ -92,6 +93,7 @@ public class MegacatHead extends Entity {
 
         GameObject bulletA = new Bullet(gameScreen, shotPos, getRotation(), GameConfig.enemyColor, true);
         gameScreen.gameObjects.add(bulletA);
+        fireSound();
 
         fireCooldownState = fireCooldown;
     }
@@ -115,5 +117,10 @@ public class MegacatHead extends Entity {
     void spawnDerbits() {
         BoomFX boomFX = new BoomFX(gameScreen, getPosition().add(new Vector3(0, 5f, 0)), getRotation(), Color.CORAL);
         gameScreen.gameObjects.add(boomFX);
+    }
+
+    // Звук выстрела
+    public void fireSound(){
+        gameScreen.soundManager.Play(SoundManager.Sounds.SFX_CAT_FIRE, getPosition());
     }
 }
