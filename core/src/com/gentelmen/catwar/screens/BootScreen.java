@@ -17,6 +17,7 @@ import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
 import com.badlogic.gdx.graphics.g3d.utils.DefaultTextureBinder;
 import com.badlogic.gdx.graphics.g3d.utils.RenderContext;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.CatWarGame;
 
@@ -112,6 +113,8 @@ public class BootScreen extends ScreenAdapter {
         CatWarGame.gameScreen.soundManager.sound_boot.play(0.1f, 1,1);
     }
 
+    float angle = 0f;
+
     @Override
     public void render(float delta) {
         if (metawait > 0f) {
@@ -130,7 +133,7 @@ public class BootScreen extends ScreenAdapter {
         }
 
         if (timer > 8f && !exitBoot) {
-            startSprite.setAlpha((MathUtils.sin(timer - 3.14159f) + 1f) / 2f);
+            startSprite.setAlpha((MathUtils.sin((timer - 3.14159f) * 1.5f) + 1f) / 2f);
             if (Gdx.input.isKeyPressed(Input.Keys.ANY_KEY)) {
                 exitBoot = true;
                 exitTime = timer;
@@ -149,6 +152,8 @@ public class BootScreen extends ScreenAdapter {
             }
         }
 
+        angle += delta * 10;
+        renderable.worldTransform.setToRotation(Vector3.Y, angle * 1.5f);
 
         // Чистим кадр
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
