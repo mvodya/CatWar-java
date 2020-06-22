@@ -107,6 +107,9 @@ public class SoundManager {
     }
 
     public void PlayMainMenu(){
+        for (int i = 0; i < Musics.values().length; i++){
+            if (Musics.values()[i].music.isPlaying()) return;
+        }
         if (id_stop != -1){
             Musics.values()[id_stop].music.play();
             return;
@@ -133,7 +136,7 @@ public class SoundManager {
 
     public void StopMenuMusics(){
         WhatsPlaying();
-        for (int i = 0; i <= 2; i++){
+        for (int i = 0; i < Musics.values().length; i++){
             if (music_play[i]) {
                 Musics.values()[i].music.pause();
                 id_stop = i;
