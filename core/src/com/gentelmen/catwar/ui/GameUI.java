@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
+import com.gentelmen.catwar.GameConfig;
 
 /**
  * Создание и отрисовка интерфейса игры (GameUI)
@@ -17,7 +18,7 @@ public class GameUI extends UI {
     // Шрифт
     BitmapFont fontpoint;
     // Выводимая инфа
-    CharSequence inf_points, inf_time;
+    CharSequence inf_points, inf_time, inf_dif;
 
     public GameUI() {
         // Настройка изображения хп
@@ -63,10 +64,24 @@ public class GameUI extends UI {
             // Вывод и секунд, и минут, при их наличии
             inf_time = "Game time: " + timegame/60 + "m " + timegame%60 + "s";
         }
+        // Формирование строки вывода уровня сложности
+        switch (GameConfig.difficulty){
+            case 0:
+                inf_dif = "easy";
+                break;
+            case 1:
+                inf_dif = "normal";
+                break;
+            case 2:
+                inf_dif = "hard";
+                break;
+        }
         // Отрисовка набранных очков
         fontpoint.draw(batch, inf_points, 5, 50);
         // Отрисовка инфы о времени
         fontpoint.draw(batch, inf_time, 5, 70);
+        // Отрисовка инфы о уровне сложности
+        fontpoint.draw(batch,inf_dif,5,90);
     }
 
     @Override
