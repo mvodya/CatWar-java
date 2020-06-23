@@ -12,9 +12,13 @@ public class OnlineManager {
 
     // Регистрация и получение сессии
     public static void registerSession() {
+        // Начало регистрации сессии
+        loadComplete = false;
+
         // Если Online режим выключен
         if (!GameConfig.onlineMode) {
             onlineStatus = false;
+            loadComplete = true;
             return;
         }
 
@@ -69,5 +73,5 @@ public class OnlineManager {
     }
 
     // Проверка состояния готовности регистрации сессии
-
+    public static boolean isLoadComplete() { return loadComplete; }
 }
