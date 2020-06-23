@@ -155,6 +155,12 @@ public class BootScreen extends ScreenAdapter {
         angle += delta * 10;
         renderable.worldTransform.setToRotation(Vector3.Y, angle * 1.5f);
 
+        // Быстрый пропуск
+        if (Gdx.input.isKeyPressed(Input.Keys.ESCAPE)) {
+            CatWarGame.gameScreen.soundManager.sound_boot.dispose();
+            game.setScreen(CatWarGame.menuScreen);
+        }
+
         // Чистим кадр
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
