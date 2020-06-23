@@ -47,7 +47,7 @@ public class OnlineManager {
 
             @Override
             public void failed(Throwable t) {
-                Gdx.app.log("ONLINE", "Session register failed.");
+                Gdx.app.log("ONLINE", "Session register failed. " + t.getMessage());
                 loadComplete = true;
             }
 
