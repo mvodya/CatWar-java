@@ -20,6 +20,6 @@ public class HealthBonus extends Bonus {
 
     @Override
     public float getColliderRadius() {
-        return super.getColliderRadius();
+        return 1f;
     }
 }

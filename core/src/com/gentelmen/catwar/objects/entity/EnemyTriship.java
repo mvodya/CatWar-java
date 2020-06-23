@@ -5,6 +5,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.SoundManager;
+import com.gentelmen.catwar.objects.bonus.HealthBonus;
 import com.gentelmen.catwar.objects.fx.BoomFX;
 import com.gentelmen.catwar.screens.GameScreen;
 
@@ -75,6 +76,10 @@ public class EnemyTriship extends Triship {
     protected void death() {
         spawnDerbits();
         gameScreen.player.addScore(50 * (int)(gameScreen.gameTime / 30));
+        if(MathUtils.randomBoolean()){
+        HealthBonus healthBonus = new HealthBonus(gameScreen,getPosition());
+        gameScreen.gameObjects.add(healthBonus);
+        }
         kill();
     }
 
