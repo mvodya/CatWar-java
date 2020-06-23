@@ -1,6 +1,7 @@
 package com.gentelmen.catwar.screens;
 
 import com.badlogic.gdx.*;
+import com.badlogic.gdx.controllers.Controllers;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -10,7 +11,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.CatWarGame;
 
-public class EndScreen extends ScreenAdapter{
+public class EndScreen extends ScreenAdapter implements InputProcessor{
 
     private CatWarGame game;
     private SpriteBatch batch;
@@ -39,31 +40,16 @@ public class EndScreen extends ScreenAdapter{
         //Шрифт надписи
         standartFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
         standartFont.getData().setScale(1f);
-    }
 
-    // Обработка нажатий
-    public void touch() {
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)){
-            System.out.println(nameString);
-            game.setScreen(CatWarGame.menuScreen);
-        }
-        for (int i = 1; i <= 255; i++){
-            if (Gdx.input.isKeyJustPressed(i)) {
-                if (nameString == null){
-                    nameString = "";
-                }
-                else nameString += Input.Keys.toString(i);
-                name = "Name : " + nameString;
-                //System.out.println(test);
-            }
-        }
-        // Вывод имени
-        standartFont.draw(batch, name, Gdx.graphics.getWidth()/16, Gdx.graphics.getHeight() - 60);
+        help_name = "Input name";
+        name = "Name : ";
+        nameString = "";
     }
 
     @Override
     public void show() {
-        help_name = "Input name";
+        // Указываем обработчик ввода
+        Gdx.input.setInputProcessor(this);
     }
 
     @Override
@@ -74,7 +60,7 @@ public class EndScreen extends ScreenAdapter{
         batch.begin();
         // Вывод подписи
         standartFont.draw(batch, help_name, Gdx.graphics.getWidth()/4, Gdx.graphics.getHeight() - 20);
-        touch();
+        standartFont.draw(batch, name, Gdx.graphics.getWidth()/16, Gdx.graphics.getHeight() - 60);
         batch.end();
     }
 
@@ -102,5 +88,68 @@ public class EndScreen extends ScreenAdapter{
     public void dispose() {
         backTexture.dispose();
         batch.dispose();
+    }
+
+    @Override
+    public boolean keyDown(int keycode) {
+        if (keycode == Input.Keys.ENTER){
+            Gdx.app.log("ONLINE", "Inputted name: [" + nameString + "]");
+            game.setScreen(CatWarGame.menuScreen);
+            return true;
+        }
+
+        if (keycode == Input.Keys.BACKSPACE && nameString.length() > 0){
+            nameString = nameString.substring(0, nameString.length() - 1);
+            name = "Name : " + nameString;
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean keyUp(int keycode) {
+        return false;
+    }
+
+    @Override
+    public boolean keyTyped(char character) {
+        if (isAllowChar(character)) {
+            nameString += character;
+            name = "Name : " + nameString;
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean isAllowChar(char c) {
+        return (c >= 'a' && c <= 'z') ||
+                (c >= 'A' && c <= 'Z') ||
+                (c >= '0' && c <= '9') ||
+                (c == '_' || c == '-');
+    }
+
+    @Override
+    public boolean touchDown(int screenX, int screenY, int pointer, int button) {
+        return false;
+    }
+
+    @Override
+    public boolean touchUp(int screenX, int screenY, int pointer, int button) {
+        return false;
+    }
+
+    @Override
+    public boolean touchDragged(int screenX, int screenY, int pointer) {
+        return false;
+    }
+
+    @Override
+    public boolean mouseMoved(int screenX, int screenY) {
+        return false;
+    }
+
+    @Override
+    public boolean scrolled(int amount) {
+        return false;
     }
 }
