@@ -53,7 +53,7 @@ public abstract class GameObject {
     // Создание инстанса
     public void setup() {
         ModelBuilder modelBuilder = new ModelBuilder();
-        model = modelBuilder.createBox(0f, 0f, 0f,
+        model = modelBuilder.createBox(1f, 1f, 1f,
                 new Material(ColorAttribute.createDiffuse(new Color(0.89f, 0.85f, 0.52f, 1))),
                 VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
         instance = new ModelInstance(model);
