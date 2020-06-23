@@ -23,6 +23,7 @@ public class MenuScreen extends ScreenAdapter {
     private BitmapFont standartFont;
     private CharSequence version;
     private CharSequence commit;
+    private CharSequence session;
     // Текстуры
     private Texture backGroundTexture;
     private Texture logoTexture;
@@ -58,6 +59,8 @@ public class MenuScreen extends ScreenAdapter {
         version = GameConfig.gameVersion;
         // Получение последнего коммита
         commit = GameConfig.gameGitInfo;
+        // Получение текущей сессии
+        session = OnlineManager.getSessionKey();
         // Инициализация текстур
         backGroundTexture = new Texture(Gdx.files.internal("images/background.png"));
         logoTexture = new Texture(Gdx.files.internal("images/logo.png"));
@@ -151,6 +154,9 @@ public class MenuScreen extends ScreenAdapter {
         // Текст
         standartFont.draw(batch, version, Gdx.graphics.getWidth() - 50, 20, 0, 1, false);
         standartFont.draw(batch, commit, Gdx.graphics.getWidth() - 50, 40, 0, 1, false);
+        if (OnlineManager.getOnlineStatus()) {
+            standartFont.draw(batch, session, Gdx.graphics.getWidth() - 50, 60, 0, 1, false);
+        }
         // Спрайты
         startSprite.draw(batch);
         settingsSprite.draw(batch);
