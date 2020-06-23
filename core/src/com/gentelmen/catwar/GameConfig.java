@@ -17,6 +17,8 @@ public class GameConfig {
     public static final float gamepadDeadzone = 0.2f;
     // Показ логотипа джентельмемов
     public static final boolean showBootlogo = true;
+    // Отображение города
+    public static final boolean showCityMap = true;
 
     /***   Настройки вида                 ***/
     // Цвет игрока

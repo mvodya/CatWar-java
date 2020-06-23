@@ -178,7 +178,7 @@ public class GameScreen extends ScreenAdapter {
         // Начало 3D отрисовки
         modelBatch.begin(camera);
         // Отрисовка карты
-        modelBatch.render(gameMap.getCache(), environment);
+        if (GameConfig.showCityMap) modelBatch.render(gameMap.getCache(), environment);
         // Отрисовка игровых объектов
         for(GameObject object : gameObjects) {
             modelBatch.render(object.getInstance(), environment);
