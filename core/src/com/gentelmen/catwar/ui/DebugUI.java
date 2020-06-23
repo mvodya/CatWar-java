@@ -59,7 +59,7 @@ public class DebugUI extends UI {
         // Формирование строки о информации экрана(screen)
         inf_screen = "Screen: " + Gdx.graphics.getWidth()+ "x" + Gdx.graphics.getHeight();
         // Формирование строки для вывода количества объектов на экране
-        num_obj = "Num objects: " + gameScreen.gameObjects.size;
+        num_obj = "Num objects: " + gameScreen.gameObjects.size + gameScreen.gameFXs.size;
         // Формирование строки для вывода Instances и размера карты
         inf_map = "Num instances:  " + gameMap.getSizeInstances() + " Size: " + GameConfig.mapSize + "x" + GameConfig.mapSize;
         // Формирование строки о версии игры
@@ -67,7 +67,7 @@ public class DebugUI extends UI {
         // Формирование строки о последнем commit(коммите)
         last_commit = "Last commit: " + GameConfig.gameGitInfo;
         // Формирование строки о количестве врагов(triship)
-        inf_enemy = "Num enemies: " + gameScreen.spawnCoordinator.trishipCount;
+        inf_enemy = "Num enemies: " + gameScreen.spawnCoordinator.trishipCount + " + " + gameScreen.spawnCoordinator.megacatCount;
         // Расчет скорости корабля
         if(tick % 2 == 0) {
             // Каждый второй кадр
