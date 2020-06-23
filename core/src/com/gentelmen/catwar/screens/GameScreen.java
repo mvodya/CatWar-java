@@ -155,6 +155,11 @@ public class GameScreen extends ScreenAdapter {
         Gdx.input.setInputProcessor(player);
         // Указываем обработчик воода геймпадов
         Controllers.addListener(player);
+
+        // Обнуляем игровое время
+        gameTime = 0f;
+        // Сбрасываем систему спавна
+        spawnCoordinator.restart();
     }
 
     // Вызывается при отрисовке кадра
