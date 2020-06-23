@@ -19,6 +19,11 @@ public class CatWarGame extends Game {
 
 	@Override
 	public void create () {
+		// Включение логов
+		Gdx.app.setLogLevel(Application.LOG_INFO);
+		// Регистрация онлайн сессии
+		OnlineManager.registerSession();
+
 		aboutScreen = new AboutScreen(this);
 		gameScreen = new GameScreen(this);
 		menuScreen = new MenuScreen(this);
