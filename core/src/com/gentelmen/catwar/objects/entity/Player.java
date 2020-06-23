@@ -186,6 +186,15 @@ public class Player extends Triship implements InputProcessor, ControllerListene
             case Input.Keys.BACKSPACE:
                 gameScreen.game.setScreen(CatWarGame.menuScreen);
                 break;
+            case Input.Keys.NUM_1:
+                GameConfig.difficulty = 0;
+                break;
+            case Input.Keys.NUM_2:
+                GameConfig.difficulty = 1;
+                break;
+            case Input.Keys.NUM_3:
+                GameConfig.difficulty = 2;
+                break;
         }
 
         return true;
