@@ -18,6 +18,9 @@ public class CatWarGame extends Game {
 
 	@Override
 	public void create () {
+		// Регистрация онлайн сессии
+		OnlineManager.registerSession();
+
 		aboutScreen = new AboutScreen(this);
 		gameScreen = new GameScreen(this);
 		menuScreen = new MenuScreen(this);

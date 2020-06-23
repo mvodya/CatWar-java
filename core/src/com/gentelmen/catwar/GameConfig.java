@@ -8,6 +8,10 @@ public class GameConfig {
     public static final String gameGitInfo = "{CI_INFO}";
 
     /***   Основные настройки игры        ***/
+    // Режим online
+    public static final boolean onlineMode = true;
+    // Сайт с online сервисом
+    public static final String onlineServiceURL = "http://catwar.t.frogling.com";
     // Размер окна при старте
     public static final int screenWidth = 990;
     public static final int screenHeight = 640;
