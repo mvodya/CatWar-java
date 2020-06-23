@@ -92,4 +92,10 @@ public class SpawnCoordinator {
         if (object instanceof EnemyTriship) trishipCount--;
         if (object instanceof Megacat) megacatCount--;
     }
+
+    // Обнуление при перезапуске уровня
+    public void restart() {
+        trishipCount = 0;
+        megacatCount = 0;
+    }
 }
