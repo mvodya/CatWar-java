@@ -22,7 +22,7 @@ public class OnlineManager {
         int platform = Gdx.app.getType() == Application.ApplicationType.Desktop ? 1 : 0;
         // Генерируем запрос
         String query = "query=sessionreg&version="+ GameConfig.gameVersion +"&commit="+ GameConfig.gameGitInfo +"&platform=" + platform + "";
-        Net.HttpRequest httpRequest = requestBuilder.newRequest().method(Net.HttpMethods.GET).url(GameConfig.onlineServiceURL).content(query).build();
+        Net.HttpRequest httpRequest = requestBuilder.newRequest().method(Net.HttpMethods.GET).url(GameConfig.onlineServiceURL).content(query).timeout(4000).build();
         // Обработчик запроса
         Net.HttpResponseListener listener = new Net.HttpResponseListener() {
             @Override
