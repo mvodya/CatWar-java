@@ -138,6 +138,8 @@ public class MenuScreen extends ScreenAdapter {
     public void show() {
         // Музыка в главном меню
         CatWarGame.gameScreen.soundManager.PlayMainMenu();
+        // Получение текущей сессии
+        session = OnlineManager.getSessionKey();
     }
 
     @Override

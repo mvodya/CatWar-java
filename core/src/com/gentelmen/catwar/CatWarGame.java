@@ -22,8 +22,6 @@ public class CatWarGame extends Game {
 		Gdx.app.setLogLevel(Application.LOG_INFO);
 		// Регистрация онлайн сессии
 		OnlineManager.registerSession();
-		// Ждем, пока сессия будет готова
-		while (OnlineManager.isLoadComplete()) {}
 
 		aboutScreen = new AboutScreen(this);
 		gameScreen = new GameScreen(this);

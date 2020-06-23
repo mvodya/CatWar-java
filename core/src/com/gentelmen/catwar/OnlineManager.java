@@ -8,17 +8,12 @@ import com.badlogic.gdx.net.HttpRequestBuilder;
 public class OnlineManager {
     private static String sessionKey;
     private static boolean onlineStatus = false;
-    private static boolean loadComplete = false;
 
     // Регистрация и получение сессии
     public static void registerSession() {
-        // Начало регистрации сессии
-        loadComplete = false;
-
         // Если Online режим выключен
         if (!GameConfig.onlineMode) {
             onlineStatus = false;
-            loadComplete = true;
             return;
         }
 
@@ -28,8 +23,8 @@ public class OnlineManager {
         // Генерируем запрос
         String query = "query=sessionreg&version="+ GameConfig.gameVersion +"&commit="+ GameConfig.gameGitInfo +"&platform=" + platform + "";
         Net.HttpRequest httpRequest = requestBuilder.newRequest().method(Net.HttpMethods.GET).url(GameConfig.onlineServiceURL).content(query).build();
-        // Делаем запрос
-        Gdx.net.sendHttpRequest(httpRequest, new Net.HttpResponseListener() {
+        // Обработчик запроса
+        Net.HttpResponseListener listener = new Net.HttpResponseListener() {
             @Override
             public void handleHttpResponse(Net.HttpResponse httpResponse) {
                 sessionKey = httpResponse.getResultAsString();
@@ -42,21 +37,21 @@ public class OnlineManager {
                     // Увы, не успешно
                     Gdx.app.log("ONLINE", "Session register failed by service.");
                 }
-                loadComplete = true;
             }
 
             @Override
             public void failed(Throwable t) {
                 Gdx.app.log("ONLINE", "Session register failed. " + t.getMessage());
-                loadComplete = true;
             }
 
             @Override
             public void cancelled() {
                 Gdx.app.log("ONLINE", "Session register cancelled.");
-                loadComplete = true;
             }
-        });
+        };
+
+        // Делаем запрос
+        Gdx.net.sendHttpRequest(httpRequest, listener);
     }
 
     // Получение ключа сессии
@@ -71,7 +66,4 @@ public class OnlineManager {
     public static boolean getOnlineStatus() {
         return onlineStatus;
     }
-
-    // Проверка состояния готовности регистрации сессии
-    public static boolean isLoadComplete() { return loadComplete; }
 }
