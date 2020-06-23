@@ -120,7 +120,7 @@ public class Player extends Triship implements InputProcessor, ControllerListene
                     controlDirection.add(cameraDirection.cpy().rotate(new Vector3(0, 1, 0), -90).scl(gamepadXL));
                 }
 
-                // Кнопки стельбы
+                // Кнопки стрельбы
                 if (gamepad.getButton(0) || gamepad.getButton(2) || gamepad.getButton(4) || gamepad.getButton(5)) fire();
             }
         }
