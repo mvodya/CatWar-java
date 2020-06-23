@@ -8,6 +8,7 @@ import com.badlogic.gdx.net.HttpRequestBuilder;
 public class OnlineManager {
     private static String sessionKey;
     private static boolean onlineStatus = false;
+    private static boolean loadComplete = false;
 
     // Регистрация и получение сессии
     public static void registerSession() {
@@ -35,18 +36,21 @@ public class OnlineManager {
                     onlineStatus = true;
                 } else {
                     // Увы, не успешно
-                    Gdx.app.log("ONLINE", "Session register failed");
+                    Gdx.app.log("ONLINE", "Session register failed by service.");
                 }
+                loadComplete = true;
             }
 
             @Override
             public void failed(Throwable t) {
-                Gdx.app.log("ONLINE", "Session register failed");
+                Gdx.app.log("ONLINE", "Session register failed.");
+                loadComplete = true;
             }
 
             @Override
             public void cancelled() {
-                Gdx.app.log("ONLINE", "Session register failed");
+                Gdx.app.log("ONLINE", "Session register cancelled.");
+                loadComplete = true;
             }
         });
     }
@@ -63,4 +67,7 @@ public class OnlineManager {
     public static boolean getOnlineStatus() {
         return onlineStatus;
     }
+
+    // Проверка состояния готовности регистрации сессии
+
 }
