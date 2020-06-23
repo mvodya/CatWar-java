@@ -15,6 +15,7 @@ public class CatWarGame extends Game {
 	public static GameScreen gameScreen;
 	public static MenuScreen menuScreen;
 	public static SettingsScreen settingsScreen;
+	public static EndScreen endScreen;
 
 	@Override
 	public void create () {
@@ -23,6 +24,7 @@ public class CatWarGame extends Game {
 		menuScreen = new MenuScreen(this);
 		settingsScreen = new SettingsScreen(this);
 		bootScreen = new BootScreen(this);
+		endScreen = new EndScreen(this);
 
 		if (Gdx.app.getType() == Application.ApplicationType.Desktop)
 			Gdx.graphics.setWindowedMode(GameConfig.screenWidth, GameConfig.screenHeight);
