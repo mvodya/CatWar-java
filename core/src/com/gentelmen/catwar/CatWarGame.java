@@ -18,6 +18,8 @@ public class CatWarGame extends Game {
 
 	@Override
 	public void create () {
+		// Включение логов
+		Gdx.app.setLogLevel(Application.LOG_INFO);
 		// Регистрация онлайн сессии
 		OnlineManager.registerSession();
 

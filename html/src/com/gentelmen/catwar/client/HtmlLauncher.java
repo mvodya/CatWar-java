@@ -1,7 +1,6 @@
 package com.gentelmen.catwar.client;
 
 import com.badlogic.gdx.ApplicationListener;
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.backends.gwt.GwtApplication;
 import com.badlogic.gdx.backends.gwt.GwtApplicationConfiguration;
 import com.badlogic.gdx.backends.gwt.preloader.Preloader;
@@ -15,7 +14,6 @@ public class HtmlLauncher extends GwtApplication {
         // USE THIS CODE FOR A FIXED SIZE APPLICATION
         @Override
         public GwtApplicationConfiguration getConfig () {
-                Gdx.app.setLogLevel(LOG_INFO);
                 System.out.println(GameConfig.gameVersion + " / " + GameConfig.gameGitInfo);
                 return new GwtApplicationConfiguration(Window.getClientWidth(), Window.getClientHeight());
         }
