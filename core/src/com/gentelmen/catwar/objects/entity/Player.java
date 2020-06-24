@@ -300,6 +300,7 @@ public class Player extends Triship implements InputProcessor, ControllerListene
     @Override
     protected void death() {
         canMove = false;
+        gameScreen.game.setScreen(CatWarGame.endScreen);
     }
 
     @Override
