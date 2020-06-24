@@ -66,7 +66,7 @@ public class OnlineManager {
         HttpRequestBuilder requestBuilder = new HttpRequestBuilder();
         // Генерируем запрос
         String query = "query=recordreg&name=" + name + "&session=" + sessionKey + "&score=" + score + "&cat_kills="+ cat_kills + "&triship_kills=" + triship_kills + "&time=" + time + "&difficult=" + difficult + "&shots=" + shots;
-        String sum = name + sessionKey + score + cat_kills + triship_kills + time + difficult + shots;
+        String sum = score + name + sessionKey + score + cat_kills + triship_kills + sessionKey + time + difficult + shots + time;
         Gdx.app.log("TEST", hashing(sum));
         Net.HttpRequest httpRequest = requestBuilder.newRequest().method(Net.HttpMethods.GET).url(GameConfig.onlineServiceURL).content(query).timeout(4000).build();
         // Обработчик запроса
