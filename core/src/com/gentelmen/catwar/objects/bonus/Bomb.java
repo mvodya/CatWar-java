@@ -10,18 +10,24 @@ import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.fx.BoomFX;
 import com.gentelmen.catwar.screens.GameScreen;
 
+/**
+ * Класс бомб
+ */
 public class Bomb extends Bonus {
 
+    // Конструктор бомб
     public Bomb(GameScreen gameScreen, Vector3 spawnPosition) {
         super(gameScreen, spawnPosition);
         instance.materials.get(0).set(ColorAttribute.createDiffuse(GameConfig.bombColor));
     }
 
+    // Обработка столкновения с игроком
     @Override
     public void apply() {
         gameScreen.player.damage(2f);
     }
 
+    // Коллизия объекта
     @Override
     public float getColliderRadius() {
         return 1f;

@@ -11,7 +11,7 @@ import com.gentelmen.catwar.objects.Bullet;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.screens.GameScreen;
 
-/*
+/**
  * Треугольный корабль. Реализует иннерциальное движение, поворот, стрельбу. Используется для класса врага и
  * класса игрока. Поставляется без печенек.
  */
@@ -78,6 +78,7 @@ public class Triship extends Entity {
         return super.tick(delta);
     }
 
+    // Стрельба
     protected void fire() {
         if (fireCooldownState > 0) return;
         GameObject bullet = new Bullet(gameScreen, getPosition(), getRotation(), color, enemyFire);

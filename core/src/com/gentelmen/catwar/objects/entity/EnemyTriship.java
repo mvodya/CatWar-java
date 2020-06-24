@@ -10,18 +10,26 @@ import com.gentelmen.catwar.objects.bonus.HealthBonus;
 import com.gentelmen.catwar.objects.fx.BoomFX;
 import com.gentelmen.catwar.screens.GameScreen;
 
+/**
+ * Вражеский корабль
+ */
 public class EnemyTriship extends Triship {
-
+    // Таймер
     float timer = 3f;
+
     int movementState = 0;
+    // Позиция игрока
     Vector3 lastPlayerPos;
+    // Направление к игроку
     Vector3 lastDirectionToPlayer;
 
+    // Конструктор корабля
     public EnemyTriship(GameScreen gameScreen, Vector3 spawnPosition){
         super(gameScreen, spawnPosition, GameConfig.enemyTrishipHealth, GameConfig.enemyTrishipSpeed, GameConfig.enemyColor, true);
         lastPlayerPos = gameScreen.player.getPosition();
     }
 
+    // Игровая логика
     @Override
     public boolean tick(float delta) {
         timer -= delta;
@@ -31,6 +39,7 @@ public class EnemyTriship extends Triship {
             logic();
         }
 
+        // Направление движения и стрельба зависят от рандома
         switch (movementState) {
             case 0:
                 controlDirection.x = MathUtils.sin(gameScreen.gameTime);
@@ -66,13 +75,15 @@ public class EnemyTriship extends Triship {
         return super.tick(delta);
     }
 
+    // Логика х2
     private void logic() {
-        movementState = MathUtils.random(0, 7); //movementState  = 3;
+        movementState = MathUtils.random(0, 7);
         lastPlayerPos = gameScreen.player.getPosition();
         lastDirectionToPlayer = lastPlayerPos.cpy();
         lastDirectionToPlayer.sub(getPosition()).nor();
     }
 
+    // Смерть объекта
     @Override
     protected void death() {
         spawnDerbits();
@@ -114,11 +125,13 @@ public class EnemyTriship extends Triship {
         kill();
     }
 
+    // Взрыв объекта
     void spawnDerbits() {
         BoomFX boomFX = new BoomFX(gameScreen, getPosition(), getRotation(), Color.CORAL);
         gameScreen.gameObjects.add(boomFX);
     }
 
+    // Звук выстрела
     @Override
     public void fireSound() {
         gameScreen.soundManager.Play(SoundManager.Sounds.SFX_ENEMY_FIRE, getPosition());

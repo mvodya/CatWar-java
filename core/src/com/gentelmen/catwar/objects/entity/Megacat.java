@@ -8,17 +8,24 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.screens.GameScreen;
 
+/**
+ * Класс мегакотов
+ */
 public class Megacat extends Entity {
     AnimationController controller;
+    // Голова мегакота
     MegacatHead head;
 
+    // Координаты мегакота в мире
     Vector3 position;
     Vector3 controlDirection;
     boolean collideAttention = false;
 
-    int x_pos = 3;
-    int z_pos = 6;
+    // Координаты мегакота по карте
+    int x_pos;
+    int z_pos;
 
+    // Конструктор мегакота
     public Megacat(GameScreen gameScreen, Vector3 spawnPosition, int x_pos, int z_pos) {
         super(gameScreen, spawnPosition, 1f);
 
@@ -35,6 +42,7 @@ public class Megacat extends Entity {
         return new Vector3(x_pos * 5, position.y, z_pos * 5);
     }
 
+    // Игровая логика
     @Override
     public boolean tick(float delta) {
         controller.update(delta);
@@ -62,6 +70,7 @@ public class Megacat extends Entity {
         return super.tick(delta);
     }
 
+    // Создание инстанса
     @Override
     public void setup() {
         ModelBuilder modelBuilder = new ModelBuilder();
@@ -89,6 +98,7 @@ public class Megacat extends Entity {
         //super.dispose();
     }
 
+    // Коллизия объекта
     @Override
     public float getColliderRadius() { return 0f; }
 }
