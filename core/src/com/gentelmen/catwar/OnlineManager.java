@@ -66,6 +66,8 @@ public class OnlineManager {
         HttpRequestBuilder requestBuilder = new HttpRequestBuilder();
         // Генерируем запрос
         String query = "query=recordreg&name=" + name + "&session=" + sessionKey + "&score=" + score + "&cat_kills="+ cat_kills + "&triship_kills=" + triship_kills + "&time=" + time + "&difficult=" + difficult + "&shots=" + shots;
+        String sum = name + sessionKey + score + cat_kills + triship_kills + time + difficult + shots;
+        Gdx.app.log("TEST", hashing(sum));
         Net.HttpRequest httpRequest = requestBuilder.newRequest().method(Net.HttpMethods.GET).url(GameConfig.onlineServiceURL).content(query).timeout(4000).build();
         // Обработчик запроса
         Net.HttpResponseListener listener = new Net.HttpResponseListener() {
@@ -91,6 +93,24 @@ public class OnlineManager {
             return sessionKey;
         else
             return "offline";
+    }
+
+    public static String hashing(String text) {
+        return MD5(text);
+    }
+
+    public static String MD5(String md5) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
+            byte[] array = md.digest(md5.getBytes());
+            StringBuffer sb = new StringBuffer();
+            for (int i = 0; i < array.length; ++i) {
+                sb.append(Integer.toHexString((array[i] & 0xFF) | 0x100).substring(1,3));
+            }
+            return sb.toString();
+        } catch (java.security.NoSuchAlgorithmException e) {
+        }
+        return null;
     }
 
     // Проверка статуса online
