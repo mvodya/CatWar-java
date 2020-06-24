@@ -29,6 +29,13 @@ public class Bomb extends Bonus {
         return 1f;
     }
 
+    @Override
+    public boolean tick(float delta) {
+        BoomFX boomFX = new BoomFX(gameScreen, getPosition(), getRotation(), Color.CORAL);
+        gameScreen.gameObjects.add(boomFX);
+        return super.tick(delta);
+    }
+
     // Выгрузка
     @Override
     public void dispose() {
