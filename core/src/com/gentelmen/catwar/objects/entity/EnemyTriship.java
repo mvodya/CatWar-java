@@ -76,33 +76,35 @@ public class EnemyTriship extends Triship {
     @Override
     protected void death() {
         spawnDerbits();
+        Vector3 position = getPosition();
+        position.y = GameConfig.gameHeight;
         gameScreen.player.addScore(50 * (int)(gameScreen.gameTime / 30) + 50);
         switch (GameConfig.difficulty){
             case 0:
                 if(MathUtils.randomBoolean()){
-                    HealthBonus healthBonus = new HealthBonus(gameScreen,getPosition());
+                    HealthBonus healthBonus = new HealthBonus(gameScreen, position);
                     gameScreen.gameObjects.add(healthBonus);
                 }
                 break;
             case 1:
-                if(MathUtils.random(1,5) == 1){
-                    HealthBonus healthBonus = new HealthBonus(gameScreen,getPosition());
+                if(MathUtils.random(1,4) == 1){
+                    HealthBonus healthBonus = new HealthBonus(gameScreen, position);
                     gameScreen.gameObjects.add(healthBonus);
                 }
-                if(MathUtils.random(1,20) == 1){
-                    Bomb bomb = new Bomb(gameScreen,getPosition());
+                if(MathUtils.random(1,10) == 1){
+                    Bomb bomb = new Bomb(gameScreen, position);
                     gameScreen.gameObjects.add(bomb);
                 }
                 break;
             case 2:
-                int i = MathUtils.random(1,10);
+                int i = MathUtils.random(1,4);
                 switch (i){
                     case 1:
-                        HealthBonus healthBonus = new HealthBonus(gameScreen,getPosition());
+                        HealthBonus healthBonus = new HealthBonus(gameScreen,position);
                         gameScreen.gameObjects.add(healthBonus);
                         break;
                     case 2:
-                        Bomb bomb = new Bomb(gameScreen,getPosition());
+                        Bomb bomb = new Bomb(gameScreen,position);
                         gameScreen.gameObjects.add(bomb);
                         break;
                 }

@@ -17,6 +17,9 @@ public class SpawnCoordinator {
     public int megacatCount = 0;
     public int lvl = 0;
 
+    public int megacatKillCount = 0;
+    public int trishipKillCount = 0;
+
     public SpawnCoordinator(GameScreen gameScreen) {
         this.gameScreen = gameScreen;
         switch (GameConfig.difficulty){
@@ -89,13 +92,21 @@ public class SpawnCoordinator {
     }
 
     public void killCounter(GameObject object) {
-        if (object instanceof EnemyTriship) trishipCount--;
-        if (object instanceof Megacat) megacatCount--;
+        if (object instanceof EnemyTriship) {
+            trishipKillCount++;
+            trishipCount--;
+        }
+        if (object instanceof Megacat) {
+            megacatKillCount++;
+            megacatCount--;
+        }
     }
 
     // Обнуление при перезапуске уровня
     public void restart() {
         trishipCount = 0;
         megacatCount = 0;
+        trishipKillCount = 0;
+        megacatKillCount = 0;
     }
 }
