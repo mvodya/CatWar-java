@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
+import com.gentelmen.catwar.objects.fx.BoomFX;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class Bomb extends Bonus {
@@ -16,6 +17,8 @@ public class Bomb extends Bonus {
     @Override
     public void apply() {
         gameScreen.player.damage(2f);
+        BoomFX boomFX = new BoomFX(gameScreen, getPosition(), getRotation(), Color.CORAL);
+        gameScreen.gameObjects.add(boomFX);
     }
 
     @Override
