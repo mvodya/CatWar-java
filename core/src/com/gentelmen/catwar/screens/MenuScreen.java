@@ -85,7 +85,7 @@ public class MenuScreen extends ScreenAdapter {
         // Параметры кнопок
         if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
             // Размеры кнопок (desktop)
-            startSprite.setSize(startSprite.getWidth() * (width / 2000f), startSprite.getHeight() * (width / 2000f));
+            startSprite.setSize(startSprite.getWidth() * 0.5f, startSprite.getHeight() * 0.5f);
             settingsSprite.setSize(settingsSprite.getWidth() * (width / 2000f), settingsSprite.getHeight() * (width / 2000f));
             aboutSprite.setSize(aboutSprite.getWidth() * (width / 2000f), aboutSprite.getHeight() * (width / 2000f));
             exitSprite.setSize(exitSprite.getWidth() * (width / 2000f), exitSprite.getHeight() * (width / 2000f));
