@@ -86,6 +86,7 @@ public class SpawnCoordinator {
             spawnPosition.z = (float) MathUtils.random(3,45);
             if (MathUtils.random(1,3) == 1){
                 HealthBonus healthBonus = new HealthBonus(gameScreen,spawnPosition);
+                gameScreen.gameObjects.add(healthBonus);
             } else {
                 Bomb bomb = new Bomb(gameScreen,spawnPosition);
                 gameScreen.gameObjects.add(bomb);
