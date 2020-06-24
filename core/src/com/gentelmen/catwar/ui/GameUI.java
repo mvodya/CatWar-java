@@ -16,9 +16,9 @@ public class GameUI extends UI {
     // Текстура для тотбражения половинок хп
     TextureRegion regionlife;
     // Шрифт
-    BitmapFont fontpoint;
+    BitmapFont fontpoint, fontpause;
     // Выводимая инфа
-    CharSequence inf_points, inf_time, inf_dif;
+    CharSequence inf_points, inf_time, inf_dif, inf_pause;
 
     public GameUI() {
         // Настройка изображения хп
@@ -28,6 +28,8 @@ public class GameUI extends UI {
         // Настройка шрифта
         fontpoint = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
         fontpoint.getData().setScale(1);
+        fontpause = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
+        fontpause.getData().setScale(5);
     }
 
     @Override
@@ -43,16 +45,6 @@ public class GameUI extends UI {
         // Проверка наличия половинки хп
         if ((int) gameScreen.player.getHealth() % 2 != 0) {
             halflife = true;
-        }
-        // Цикл отрисовки целых хп
-        for (int i = 0; i < lifes; i++) {
-            batch.draw(img_health, 50 * i, 0);
-            // Получение координат для вывода половинки хп
-            lifeX += 50;
-        }
-        // Отрисовка половинки хп при ее наличии
-        if (halflife) {
-            batch.draw(regionlife, lifeX, -10);
         }
         // Формирование строки вывода набранных очков
         inf_points = "Score: " + gameScreen.player.getScore();
@@ -76,12 +68,28 @@ public class GameUI extends UI {
                 inf_dif = "hard";
                 break;
         }
-        // Отрисовка набранных очков
-        fontpoint.draw(batch, inf_points, 5, 50);
-        // Отрисовка инфы о времени
-        fontpoint.draw(batch, inf_time, 5, 70);
-        // Отрисовка инфы о уровне сложности
-        fontpoint.draw(batch,inf_dif,5,90);
+        inf_pause = "pause";
+        if(gameScreen.gamePause){
+            fontpause.draw(batch, inf_pause,Gdx.graphics.getWidth()/6, 300);
+            //System.out.println();
+        } else {
+            // Отрисовка набранных очков
+            fontpoint.draw(batch, inf_points, 5, 50);
+            // Отрисовка инфы о времени
+            fontpoint.draw(batch, inf_time, 5, 70);
+            // Отрисовка инфы о уровне сложности
+            fontpoint.draw(batch,inf_dif,5,90);
+            // Цикл отрисовки целых хп
+            for (int i = 0; i < lifes; i++) {
+                batch.draw(img_health, 50 * i, 0);
+                // Получение координат для вывода половинки хп
+                lifeX += 50;
+            }
+            // Отрисовка половинки хп при ее наличии
+            if (halflife) {
+                batch.draw(regionlife, lifeX, -10);
+            }
+        }
     }
 
     @Override
