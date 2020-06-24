@@ -152,7 +152,7 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
     public boolean keyDown(int keycode) {
         if (keycode == Input.Keys.ENTER){
             // Записываем рекорд
-            OnlineManager.registerRecord(nameString, CatWarGame.gameScreen.player.getScore(), CatWarGame.gameScreen.spawnCoordinator.megacatCount, CatWarGame.gameScreen.spawnCoordinator.trishipCount, (int)CatWarGame.gameScreen.gameTime, GameConfig.difficulty, CatWarGame.gameScreen.player.shotsCount);
+            OnlineManager.registerRecord(nameString, CatWarGame.gameScreen.player.getScore(), CatWarGame.gameScreen.spawnCoordinator.megacatKillCount, CatWarGame.gameScreen.spawnCoordinator.trishipKillCount, (int)CatWarGame.gameScreen.gameTime, GameConfig.difficulty, CatWarGame.gameScreen.player.shotsCount);
             game.setScreen(CatWarGame.menuScreen);
             CatWarGame.gameScreen.soundManager.sound_gameover.stop();
             return true;

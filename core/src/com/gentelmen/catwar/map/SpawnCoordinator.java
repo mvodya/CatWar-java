@@ -106,5 +106,7 @@ public class SpawnCoordinator {
     public void restart() {
         trishipCount = 0;
         megacatCount = 0;
+        trishipKillCount = 0;
+        megacatKillCount = 0;
     }
 }
