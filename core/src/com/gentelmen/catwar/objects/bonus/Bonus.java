@@ -30,6 +30,7 @@ public class Bonus extends GameObject {
             destroy();
             kill();
         }
+        instance.transform.rotate(0, 1, 0, 0.8f);
         return super.tick(delta);
     }
 
