@@ -6,10 +6,12 @@ import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.math.Vector3;
 
 public class SoundManager {
+
     public Sound sound_fire;
     public Sound sound_enemy_fire;
     public Sound sound_cat_fire;
     public Sound sound_boot;
+    public Sound sound_gameover;
     public Music sound_menu0;
     public Music sound_menu1;
     public Music sound_menu2;
@@ -17,6 +19,8 @@ public class SoundManager {
     public float volume, pitch, pan;
     boolean[] music_play = new boolean[3];
     int id_stop = -1;
+
+    // Список зацикливания для главного меню
     Music.OnCompletionListener mainmenu_list = new Music.OnCompletionListener() {
         @Override
         public void onCompletion(Music music) {
@@ -37,11 +41,13 @@ public class SoundManager {
         }
     };
 
+    // Подгрузка файлов
     public SoundManager(){
         sound_fire = Gdx.audio.newSound(Gdx.files.internal("sounds/blaster.mp3"));
         sound_enemy_fire = Gdx.audio.newSound(Gdx.files.internal("sounds/enemy_blaster.mp3"));
         sound_cat_fire = Gdx.audio.newSound(Gdx.files.internal("sounds/cat_blaster.mp3"));
         sound_boot = Gdx.audio.newSound(Gdx.files.internal("sounds/ps1_logo.mp3"));
+        sound_gameover = Gdx.audio.newSound(Gdx.files.internal("sounds/gameover.mp3"));
         sound_menu0 = Gdx.audio.newMusic(Gdx.files.internal("sounds/mainmenu0.mp3"));
         sound_menu1 = Gdx.audio.newMusic(Gdx.files.internal("sounds/mainmenu1.mp3"));
         sound_menu2 = Gdx.audio.newMusic(Gdx.files.internal("sounds/mainmenu2.mp3"));
@@ -83,10 +89,6 @@ public class SoundManager {
         sounds.getSound().play(0.2f, 0.8f, 0.2f);
     }
 
-//    public void Play(Sounds sounds, float volume, float pitch, float pan){
-//        sounds.getSound().play(volume, pitch, pan);
-//    }
-
     public long Play(Sounds sounds, float volume, float pitch, float pan){
         long id;
         id = sounds.getSound().play(volume, pitch, pan);
@@ -123,12 +125,14 @@ public class SoundManager {
         Musics.values()[random_play].music.setOnCompletionListener(mainmenu_list);
     }
 
+    // Удаление всей фоновой музыки
     public void DeleteMenuMusics(){
         sound_menu0.dispose();
         sound_menu1.dispose();
         sound_menu2.dispose();
     }
 
+    // Узнать какой файл проигрывется
     public void WhatsPlaying(){
         music_play[0] = sound_menu0.isPlaying();
         music_play[1] = sound_menu1.isPlaying();
