@@ -26,11 +26,13 @@ public class GameConfig {
 
     /***   Настройки вида                 ***/
     // Цвет игрока
-    public static final Color playerColor = new Color(0.29f, 0.25f, 0.92f, 1);
+    public static final Color playerColor = new Color(0.29f, 0.25f, 0.92f, 1f);
     // Цвет врагов и бомб
-    public static final Color enemyColor = new Color(0.92f,0.25f,0.29f,1);
+    public static final Color enemyColor = new Color(0.92f,0.25f,0.29f,1f);
     // Цвет бонусов исцеления
     public static final Color bonusColor = new Color(0.8f, 0.7f, 0.2f, 1f);
+    // Цвет бомб
+    public static final Color bombColor = new Color(0.8f,0.8f,0.8f,1f);
 
     /***   Настройки геймплея             ***/
     // Высота полета всех воздушных существ

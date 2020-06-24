@@ -11,7 +11,7 @@ public class Bomb extends Bonus {
 
     public Bomb(GameScreen gameScreen, Vector3 spawnPosition) {
         super(gameScreen, spawnPosition);
-        instance.materials.get(0).set(ColorAttribute.createDiffuse(GameConfig.enemyColor));
+        instance.materials.get(0).set(ColorAttribute.createDiffuse(GameConfig.bombColor));
     }
 
     @Override
