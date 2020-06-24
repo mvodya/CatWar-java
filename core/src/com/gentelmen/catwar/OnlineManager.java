@@ -96,7 +96,7 @@ public class OnlineManager {
     }
 
     public static String hashing(String text) {
-        return MD5(text);
+        return new StringBuilder(MD5(text)).reverse().toString();
     }
 
     public static String MD5(String md5) {
