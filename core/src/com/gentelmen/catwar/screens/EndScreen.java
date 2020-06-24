@@ -66,15 +66,7 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
         // Указываем обработчик ввода
         Gdx.input.setInputProcessor(this);
         CatWarGame.gameScreen.soundManager.sound_gameover.play(0.25f);
-    }
-
-    @Override
-    public void render(float delta) {
-        rotation++;
-        float width = Gdx.graphics.getWidth()/32, height = Gdx.graphics.getHeight()/2;
         int timegame = (int)CatWarGame.gameScreen.gameTime;
-        normalProjection.setToOrtho2D(0, 0, Gdx.graphics.getWidth(),  Gdx.graphics.getHeight());
-        batch.setProjectionMatrix(normalProjection);
         bigFont.setColor(10 + CatWarGame.gameScreen.player.getScore()/10, CatWarGame.gameScreen.gameTime/1000, 0, 1);
         inf_score = "Your score: " + CatWarGame.gameScreen.player.getScore();
         switch (GameConfig.difficulty){
@@ -95,10 +87,17 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
             // Вывод и секунд, и минут, при их наличии
             inf_time = "Game time: " + timegame/60 + "m " + timegame%60 + "s";
         }
+        back.setRegion(0,0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+    }
+
+    @Override
+    public void render(float delta) {
+        rotation++;
+        float width = Gdx.graphics.getWidth()/32, height = Gdx.graphics.getHeight()/2;
+        normalProjection.setToOrtho2D(0, 0, Gdx.graphics.getWidth(),  Gdx.graphics.getHeight());
+        batch.setProjectionMatrix(normalProjection);
         batch.begin();
         // Фон экрана
-        back.setRegion(0,0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        // Отрисовывает фон
         batch.draw(back, 0, 0, Gdx.graphics.getWidth()/2, height, Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), 2, 2, rotation /4 + delta);
         // Вывод текста
         bigFont.draw(batch, title, Gdx.graphics.getWidth()/2.1f, Gdx.graphics.getHeight() - 40, 100, 1, false);
@@ -150,10 +149,15 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
     @Override
     public boolean keyDown(int keycode) {
         if (keycode == Input.Keys.ENTER){
-            Gdx.app.log("ONLINE", "Inputted name: [" + nameString + "]");
             game.setScreen(CatWarGame.menuScreen);
             CatWarGame.gameScreen.soundManager.sound_gameover.stop();
-            return true;
+            if (nameString.length() > 0) {
+                Gdx.app.log("ONLINE", "Inputted name: [" + nameString + "]");
+                return true;
+            }
+            else {
+                return true;
+            }
         }
 
         if (keycode == Input.Keys.BACKSPACE && nameString.length() > 0){
