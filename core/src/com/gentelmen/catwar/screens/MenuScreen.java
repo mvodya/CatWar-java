@@ -91,9 +91,9 @@ public class MenuScreen extends ScreenAdapter {
             exitSprite.setSize(exitSprite.getWidth() * (width / 2000f), exitSprite.getHeight() * (width / 2000f));
         } else {
             // Размеры кнопок (web)
-            startSprite.setSize(startSprite.getWidth() * (width / 2500f) - 35f, startSprite.getHeight() * (width / 2500f));
-            settingsSprite.setSize(settingsSprite.getWidth() * (width / 2500f) - 35f, settingsSprite.getHeight() * (width / 2500f));
-            aboutSprite.setSize(aboutSprite.getWidth() * (width / 2500f) - 35f, aboutSprite.getHeight() * (width / 2500f));
+            startSprite.setSize(startSprite.getWidth() * (width / 2500f), startSprite.getHeight() * (width / 2500f));
+            settingsSprite.setSize(settingsSprite.getWidth() * (width / 2500f), settingsSprite.getHeight() * (width / 2500f));
+            aboutSprite.setSize(aboutSprite.getWidth() * (width / 2500f), aboutSprite.getHeight() * (width / 2500f));
         }
     }
 
@@ -177,7 +177,7 @@ public class MenuScreen extends ScreenAdapter {
         camera.setToOrtho(false, width / mincoef, height / mincoef);
 
         // Расположение кнопок
-        logoSprite.setPosition(width / mincoef / 2f - logoSprite.getWidth() / 2f, height / mincoef / 2f - logoSprite.getHeight() / 2.4f);
+        logoSprite.setPosition(width / mincoef / 2f - logoSprite.getWidth() / 2f, height / mincoef / 2f - logoSprite.getHeight() / 2.5f);
         startSprite.setPosition(width / mincoef / 2f - startSprite.getWidth() / 2f, height / mincoef / 2f - startSprite.getHeight() / 2.0f);
         settingsSprite.setPosition(width / mincoef / 2f - settingsSprite.getWidth() / 2f, height / mincoef / 2f - settingsSprite.getHeight() / 0.5f);
         aboutSprite.setPosition(width / mincoef / 2f - aboutSprite.getWidth() / 2f, height / mincoef / 2f - aboutSprite.getHeight() / 0.29f);
