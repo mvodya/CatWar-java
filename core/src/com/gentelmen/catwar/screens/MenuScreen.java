@@ -83,10 +83,10 @@ public class MenuScreen extends ScreenAdapter {
 
         logoSprite.setScale(0.13f);
         // Параметры кнопок
-        startSprite.setScale(0.5f);
-        settingsSprite.setScale(0.5f);
-        aboutSprite.setScale(0.5f);
-        exitSprite.setScale(0.5f);
+        startSprite.setSize(startSprite.getWidth() * (width / 2000f), startSprite.getHeight() * (width / 2000f));
+        settingsSprite.setSize(settingsSprite.getWidth() * (width / 2000f), settingsSprite.getHeight() * (width / 2000f));
+        aboutSprite.setSize(aboutSprite.getWidth() * (width / 2000f), aboutSprite.getHeight() * (width / 2000f));
+        exitSprite.setSize(exitSprite.getWidth() * (width / 2000f), exitSprite.getHeight() * (width / 2000f));
     }
 
     public void touch() {
@@ -171,9 +171,9 @@ public class MenuScreen extends ScreenAdapter {
         // Расположение кнопок
         logoSprite.setPosition(width / mincoef / 2f - logoSprite.getWidth() / 2f, height / mincoef / 2f - logoSprite.getHeight() / 2.4f);
         startSprite.setPosition(width / mincoef / 2f - startSprite.getWidth() / 2f, height / mincoef / 2f - startSprite.getHeight() / 2.0f);
-        settingsSprite.setPosition(width / mincoef / 2f - settingsSprite.getWidth() / 2f, height / mincoef / 2f - settingsSprite.getHeight() / 0.8f);
-        aboutSprite.setPosition(width / mincoef / 2f - aboutSprite.getWidth() / 2f, height / mincoef / 2f - aboutSprite.getHeight() / 0.5f);
-        exitSprite.setPosition(width / mincoef / 2f - exitSprite.getWidth() / 2f, height / mincoef / 2f - exitSprite.getHeight() / 0.38f);
+        settingsSprite.setPosition(width / mincoef / 2f - settingsSprite.getWidth() / 2f, height / mincoef / 2f - settingsSprite.getHeight() / 0.5f);
+        aboutSprite.setPosition(width / mincoef / 2f - aboutSprite.getWidth() / 2f, height / mincoef / 2f - aboutSprite.getHeight() / 0.29f);
+        exitSprite.setPosition(width / mincoef / 2f - exitSprite.getWidth() / 2f, height / mincoef / 2f - exitSprite.getHeight() / 0.205f);
     }
 
     @Override
