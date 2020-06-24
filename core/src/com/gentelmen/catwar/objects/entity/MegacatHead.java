@@ -14,10 +14,13 @@ import com.gentelmen.catwar.objects.bonus.HealthBonus;
 import com.gentelmen.catwar.objects.fx.BoomFX;
 import com.gentelmen.catwar.screens.GameScreen;
 
+/**
+ * Класс головы мегакота. Она поворачивается и стреляет)
+ */
 public class MegacatHead extends Entity {
-
+    // Тело мегакота
     Megacat body;
-
+    // Таймер
     float timer = 3f;
 
     private float fireCooldown = GameConfig.bulletFireCooldown;
@@ -30,6 +33,7 @@ public class MegacatHead extends Entity {
     Vector3 lastPlayerPos;
     Vector3 lastDirectionToPlayer;
 
+    // Конструктор мегакота
     public MegacatHead(GameScreen gameScreen, Vector3 spawnPosition, Megacat body) {
         super(gameScreen, spawnPosition, 10f);
         this.body = body;
@@ -41,6 +45,7 @@ public class MegacatHead extends Entity {
         lastDirectionToPlayer.sub(getPosition());
     }
 
+    // Игровая логика
     @Override
     public boolean tick(float delta) {
         timer -= delta;
@@ -65,6 +70,7 @@ public class MegacatHead extends Entity {
         return super.tick(delta);
     }
 
+    // Создание инстанса
     @Override
     public void setup() {
         ModelBuilder modelBuilder = new ModelBuilder();
@@ -73,6 +79,7 @@ public class MegacatHead extends Entity {
         instance.transform.rotate(Vector3.Y, 180);
     }
 
+    // Логика х2
     protected void logic() {
         lastPlayerPos = gameScreen.player.getPosition();
         lastDirectionToPlayer = lastPlayerPos.cpy();
@@ -87,6 +94,7 @@ public class MegacatHead extends Entity {
         }
     }
 
+    // Стрельба
     protected void fire() {
         if (fireCooldownState > 0) return;
 
@@ -99,9 +107,11 @@ public class MegacatHead extends Entity {
         fireCooldownState = fireCooldown;
     }
 
+    // Коллизия объекта
     @Override
     public float getColliderRadius() { return 4.8f; }
 
+    // Смерть объекта
     @Override
     protected void death() {
         spawnDerbits();
@@ -135,11 +145,13 @@ public class MegacatHead extends Entity {
         harakiri();
     }
 
+    // Выгрузка
     @Override
     public void dispose() {
         //super.dispose();
     }
 
+    // Взрыв объекта
     void spawnDerbits() {
         BoomFX boomFX = new BoomFX(gameScreen, getPosition().add(new Vector3(0, 5f, 0)), getRotation(), Color.CORAL);
         gameScreen.gameObjects.add(boomFX);
