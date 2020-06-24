@@ -4,6 +4,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.GameObject;
+import com.gentelmen.catwar.objects.bonus.Bomb;
 import com.gentelmen.catwar.objects.entity.EnemyTriship;
 import com.gentelmen.catwar.objects.entity.Megacat;
 import com.gentelmen.catwar.screens.GameScreen;
@@ -49,12 +50,12 @@ public class SpawnCoordinator {
         spawnPositionTriship[3]= new Vector3(30f,10f, 95f);
         spawnPositionTriship[4]= new Vector3(130f,10f, 110f);
         Vector3 playerPosition = gameScreen.player.getPosition();
+        spawnPosition = new Vector3();
 
         if (trishipCount < lvl + (int)(gameScreen.gameTime / (125/lvl) ) && trishipCount < lvl*5) {
             if (trishipCount < lvl - 2 || MathUtils.randomBoolean()) {
                 float randPlaceX = MathUtils.random(20f,50f);
                 float randPlaceZ = MathUtils.random(20f,50f);
-                spawnPosition = new Vector3();
                 spawnPosition.add(playerPosition).add(gameScreen.camera.direction.x*randPlaceX,0f,gameScreen.camera.direction.z*randPlaceZ);
                 spawnPosition.y = GameConfig.gameHeight + 10f;
                if (MathUtils.randomBoolean()){
@@ -76,6 +77,14 @@ public class SpawnCoordinator {
                 spawnPosition = spawnPositionMegacat[MathUtils.random(0,4)];
                 createMegacat();
             }
+        }
+
+        if((int)(gameScreen.gameTime % (60/lvl)) == 0){
+            spawnPosition.y = GameConfig.gameHeight;
+            spawnPosition.x = (float) MathUtils.random(3,45);
+            spawnPosition.z = (float) MathUtils.random(3,45);
+            Bomb bomb = new Bomb(gameScreen,spawnPosition);
+            gameScreen.gameObjects.add(bomb);
         }
    }
 

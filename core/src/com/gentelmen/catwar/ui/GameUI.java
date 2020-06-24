@@ -19,6 +19,7 @@ public class GameUI extends UI {
     BitmapFont fontpoint, fontpause;
     // Выводимая инфа
     CharSequence inf_points, inf_time, inf_dif, inf_pause;
+    float mincoef;
 
     public GameUI() {
         // Настройка изображения хп
@@ -70,7 +71,7 @@ public class GameUI extends UI {
         }
         inf_pause = "pause";
         if(gameScreen.gamePause){
-            fontpause.draw(batch, inf_pause,Gdx.graphics.getWidth()/6, 300);
+            fontpause.draw(batch, inf_pause, Gdx.graphics.getWidth() / mincoef / 2f - 140, Gdx.graphics.getHeight() / mincoef / 2f);
             //System.out.println();
         } else {
             // Отрисовка набранных очков
@@ -99,7 +100,7 @@ public class GameUI extends UI {
         // Рассчитываем коэффициент для масштабирование по горизонтали
         float koefY = (float) height/480;
         // Находим меньший из этих коэффициентов
-        float mincoef = koefX > koefY ? koefY : koefX;
+        mincoef = koefX > koefY ? koefY : koefX;
         // Отрисовываем окно в соответствии с изменениями размера окна
         batch.getProjectionMatrix().setToOrtho2D(0, 0, width/mincoef, height/mincoef);
     }

@@ -27,7 +27,7 @@ public class GameConfig {
     /***   Настройки вида                 ***/
     // Цвет игрока
     public static final Color playerColor = new Color(0.29f, 0.25f, 0.92f, 1);
-    // Цвет врагов
+    // Цвет врагов и бомб
     public static final Color enemyColor = new Color(0.92f,0.25f,0.29f,1);
     // Цвет бонусов исцеления
     public static final Color bonusColor = new Color(0.8f, 0.7f, 0.2f, 1f);
@@ -49,6 +49,8 @@ public class GameConfig {
     public static final float bulletLifetime = 5f;
     // Стандартная скорость стрельбы кораблей
     public static final float bulletFireCooldown = 0.3f;
+    // Стандартная скорость жизни бонуса
+    public static final float bonusLifeTime = 20f;
     // Коэфициент замедления кораблей (трение в пространстве)
     public static final float shipFriction = 0.99f;
     // Уровень сложности игры | 0 easy | 1 normal | 2 hard

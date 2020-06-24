@@ -1,11 +1,14 @@
 package com.gentelmen.catwar.objects.bonus;
 
 import com.badlogic.gdx.math.Vector3;
+import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.objects.entity.Player;
 import com.gentelmen.catwar.screens.GameScreen;
 
 public class Bonus extends GameObject {
+
+    float lifetime = 0f;
 
     public Bonus(GameScreen gameScreen, Vector3 spawnPosition) {
         super(gameScreen);
@@ -14,6 +17,9 @@ public class Bonus extends GameObject {
 
     @Override
     public boolean tick(float delta) {
+        // Контроль времени жизни бонуса
+        lifetime += delta;
+        if (lifetime > GameConfig.bonusLifeTime) kill();
         return super.tick(delta);
     }
 
