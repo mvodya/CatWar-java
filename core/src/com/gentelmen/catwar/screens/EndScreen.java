@@ -16,12 +16,12 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
 
     private Texture backTexture;
     private TextureRegion back;
-    int i = 0;
+    int rotation, maxSymbols, timer;
 
     Matrix4 normalProjection;
 
-    BitmapFont standartFont, bigFont;
-    CharSequence name, hint, inf_score, inf_difficulty, inf_time, title;
+    BitmapFont standartFont, bigFont, smallFont;
+    CharSequence name, hint, hint2, inf_score, inf_difficulty, inf_time, title, warning;
     String nameString;
 
     public EndScreen(final CatWarGame game){
@@ -32,12 +32,17 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
 
         batch = new SpriteBatch();
 
+        rotation = 0;
+        maxSymbols = 20;
+        timer = 0;
+
         //Шрифт надписи
         standartFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
         bigFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
+        smallFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
         standartFont.getData().setScale(1.5f);
         bigFont.getData().setScale(5);
-
+        smallFont.getData().setScale(0.7f);
 
         backTexture = new Texture(Gdx.files.internal("images/background.png"));
         back = new TextureRegion(backTexture);
@@ -46,12 +51,14 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
         normalProjection = new Matrix4().setToOrtho2D(0, 0, width,  height);
 
         title = "G a m e  O v e r";
-        hint = "Input name";
-        name = "Name : ";
+        hint = "Only English and numbers without spaces";
+        name = "Input your name: ";
         nameString = "";
         inf_score = "Your score: ";
         inf_difficulty = "Difficulty: ";
         inf_time = "Time in the game: ";
+        warning = "";
+        hint2 = "Press enter to continue";
     }
 
     @Override
@@ -63,14 +70,12 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
 
     @Override
     public void render(float delta) {
-        i++;
+        rotation++;
+        float width = Gdx.graphics.getWidth()/32, height = Gdx.graphics.getHeight()/2;
         int timegame = (int)CatWarGame.gameScreen.gameTime;
-        // Если раскомментировать то фон не будет расплываться
-//        Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-//        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
         normalProjection.setToOrtho2D(0, 0, Gdx.graphics.getWidth(),  Gdx.graphics.getHeight());
         batch.setProjectionMatrix(normalProjection);
-        bigFont.setColor(10 + CatWarGame.gameScreen.player.getScore()/10, CatWarGame.gameScreen.gameTime/100, 0, 1);
+        bigFont.setColor(10 + CatWarGame.gameScreen.player.getScore()/10, CatWarGame.gameScreen.gameTime/1000, 0, 1);
         inf_score = "Your score: " + CatWarGame.gameScreen.player.getScore();
         switch (GameConfig.difficulty){
             case 0:
@@ -92,20 +97,28 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
         }
         batch.begin();
         // Фон экрана
-        // Делает текстуру темнее(прозрачнее). Из-за setColor фон начинает расплываться
-        batch.setColor(255, 255, 255, 0.3f);
         back.setRegion(0,0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         // Отрисовывает фон
-        batch.draw(back, 0, 0, Gdx.graphics.getWidth()/2, Gdx.graphics.getHeight()/2, Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), 2, 2, i/4 + delta);
+        batch.draw(back, 0, 0, Gdx.graphics.getWidth()/2, height, Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), 2, 2, rotation /4 + delta);
         // Вывод текста
         bigFont.draw(batch, title, Gdx.graphics.getWidth()/2.1f, Gdx.graphics.getHeight() - 40, 100, 1, false);
-        standartFont.draw(batch, hint, Gdx.graphics.getWidth()/2, Gdx.graphics.getHeight()/2 + 40, 1, 1, false);
-        standartFont.draw(batch, name, Gdx.graphics.getWidth()/32, Gdx.graphics.getHeight()/2 - 20);
-        standartFont.draw(batch, inf_score, Gdx.graphics.getWidth()/32, Gdx.graphics.getHeight()/2 - 50);
-        standartFont.draw(batch, inf_difficulty, Gdx.graphics.getWidth()/32, Gdx.graphics.getHeight()/2 - 80);
-        standartFont.draw(batch, inf_time, Gdx.graphics.getWidth()/32, Gdx.graphics.getHeight()/2 - 110);
+        smallFont.draw(batch, hint, width, height, 250, 1, false);
+        standartFont.draw(batch, name, width, height - 20);
+        standartFont.draw(batch, inf_score, width, height - 50);
+        standartFont.draw(batch, inf_difficulty, width, height - 80);
+        standartFont.draw(batch, inf_time, width, height - 110);
+        standartFont.draw(batch, hint2, Gdx.graphics.getWidth()/2.8f, Gdx.graphics.getHeight()/6);
+        if (timer != 0){
+            smallFont.draw(batch, warning, Gdx.graphics.getWidth()/3f, height);
+            timer--;
+        }
+        else {
+            warning = "";
+            smallFont.draw(batch, warning, Gdx.graphics.getWidth()/3, height);
+            timer = 0;
+        }
         batch.end();
-        if (i == 1440) i = 0;
+        if (rotation == 1440) rotation = 0;
     }
 
     @Override
@@ -145,7 +158,7 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
 
         if (keycode == Input.Keys.BACKSPACE && nameString.length() > 0){
             nameString = nameString.substring(0, nameString.length() - 1);
-            name = "Name : " + nameString;
+            name = "Input your name: " + nameString;
             return true;
         }
         return false;
@@ -159,9 +172,15 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
     @Override
     public boolean keyTyped(char character) {
         if (isAllowChar(character)) {
-            nameString += character;
-            name = "Name : " + nameString;
-            return true;
+            if (nameString.length() < maxSymbols) {
+                nameString += character;
+                name = "Input your name: " + nameString;
+                return true;
+            }
+            else{
+                warning = "! Warning !  Exceeded the number of characters";
+                timer = 80;
+            }
         }
         return false;
     }
