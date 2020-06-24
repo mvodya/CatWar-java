@@ -150,17 +150,13 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
     @Override
     public boolean keyDown(int keycode) {
         if (keycode == Input.Keys.ENTER){
-            // Записываем рекорд
-            OnlineManager.registerRecord(nameString, CatWarGame.gameScreen.player.getScore(), CatWarGame.gameScreen.spawnCoordinator.megacatKillCount, CatWarGame.gameScreen.spawnCoordinator.trishipKillCount, (int)CatWarGame.gameScreen.gameTime, GameConfig.difficulty, CatWarGame.gameScreen.player.shotsCount);
-            game.setScreen(CatWarGame.menuScreen);
             CatWarGame.gameScreen.soundManager.sound_gameover.stop();
             if (nameString.length() > 0) {
-                Gdx.app.log("ONLINE", "Inputted name: [" + nameString + "]");
-                return true;
+                // Записываем рекорд
+                OnlineManager.registerRecord(nameString, CatWarGame.gameScreen.player.getScore(), CatWarGame.gameScreen.spawnCoordinator.megacatKillCount, CatWarGame.gameScreen.spawnCoordinator.trishipKillCount, (int)CatWarGame.gameScreen.gameTime, GameConfig.difficulty, CatWarGame.gameScreen.player.shotsCount);
             }
-            else {
-                return true;
-            }
+            game.setScreen(CatWarGame.menuScreen);
+            return true;
         }
 
         if (keycode == Input.Keys.BACKSPACE && nameString.length() > 0){
