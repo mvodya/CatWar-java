@@ -84,6 +84,9 @@ public class MenuScreen extends ScreenAdapter {
         logoSprite.setScale(0.13f);
         // Параметры кнопок
         startSprite.setSize(startSprite.getWidth() * 0.5f, startSprite.getHeight() * 0.5f);
+        settingsSprite.setSize(settingsSprite.getWidth() * 0.5f, settingsSprite.getHeight() * 0.5f);
+        aboutSprite.setSize(aboutSprite.getWidth() *0.5f, aboutSprite.getHeight() * 0.5f);
+        exitSprite.setSize(exitSprite.getWidth() * 0.5f, exitSprite.getHeight() * 0.5f);
     }
 
     public void touch() {
