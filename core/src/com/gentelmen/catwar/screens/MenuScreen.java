@@ -44,6 +44,7 @@ public class MenuScreen extends ScreenAdapter {
     Vector3 temp = new Vector3();
     // Переменная для сдвига изображения по Y
     int srcy;
+    float mincoef;
 
     public MenuScreen(CatWarGame game) {
         this.game = game;
@@ -57,7 +58,7 @@ public class MenuScreen extends ScreenAdapter {
         batch = new SpriteBatch();
         // Установка шрифта
         standartFont = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
-        standartFont.getData().setScale(1);
+        standartFont.getData().setScale(1f);
         // Получение версии приложения
         version = GameConfig.gameVersion;
         // Получение последнего коммита
@@ -79,32 +80,13 @@ public class MenuScreen extends ScreenAdapter {
         settingsSprite = new Sprite(settingsTexture);
         aboutSprite = new Sprite(aboutTexture);
         exitSprite = new Sprite(exitTexture);
-        // Параметры логотипа
-        logoSprite.setSize(logoSprite.getWidth() * (width / 6500f), logoSprite.getHeight() * (width / 6500f));
 
-        if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
-            // Размеры кнопок (desktop)
-            //startSprite.setSize(startSprite.getWidth() * (width / 2000f), startSprite.getHeight() * (width / 2000f));
-            settingsSprite.setSize(settingsSprite.getWidth() * (width / 2000f), settingsSprite.getHeight() * (width / 2000f));
-            aboutSprite.setSize(aboutSprite.getWidth() * (width / 2000f), aboutSprite.getHeight() * (width / 2000f));
-            exitSprite.setSize(exitSprite.getWidth() * (width / 2000f), exitSprite.getHeight() * (width / 2000f));
-            // Расположение кнопок (desktop)
-            logoSprite.setPosition((width / 2f - logoSprite.getWidth() / 2f), width / 3f);
-            //startSprite.setPosition((width / 2f - startSprite.getWidth() / 2f) , width / 4.1f);
-            settingsSprite.setPosition((width / 2f - settingsSprite.getWidth() / 2f), width / 5.5f);
-            aboutSprite.setPosition((width / 2f - aboutSprite.getWidth() / 2f), width / 8.5f);
-            exitSprite.setPosition((width / 2f - exitSprite.getWidth() / 2f), width / 18.5f);
-        } else {
-            // Размеры кнопок (web)
-            startSprite.setSize(startSprite.getWidth() * (width / 3000f) - 35f, startSprite.getHeight() * (width / 3000f));
-            settingsSprite.setSize(settingsSprite.getWidth() * (width / 3000f) - 35f, settingsSprite.getHeight() * (width / 3000f));
-            aboutSprite.setSize(aboutSprite.getWidth() * (width / 3000f) - 35f, aboutSprite.getHeight() * (width / 3000f));
-            // Расположение кнопок (web)
-            logoSprite.setPosition((width / 2f - logoSprite.getWidth() / 2f), width / 4f);
-            startSprite.setPosition((width / 2f - startSprite.getWidth() / 2f), width / 6.8f);
-            settingsSprite.setPosition((width / 2f - settingsSprite.getWidth() / 2f), width / 10f);
-            aboutSprite.setPosition((width / 2f - aboutSprite.getWidth() / 2f), width / 18.5f);
-        }
+        logoSprite.setScale(0.13f);
+        // Параметры кнопок
+        startSprite.setScale(0.5f);
+        settingsSprite.setScale(0.5f);
+        aboutSprite.setScale(0.5f);
+        exitSprite.setScale(0.5f);
     }
 
     public void touch() {
@@ -116,8 +98,7 @@ public class MenuScreen extends ScreenAdapter {
             // Действие кнопки Start
             if ((touchX >= startSprite.getX()) && touchX <= (startSprite.getX() + startSprite.getWidth())
                     && (touchY >= startSprite.getY()) && touchY <= (startSprite.getY() + startSprite.getHeight())) {
-                //game.setScreen(CatWarGame.gameScreen);
-                Gdx.app.log("TEST", "START!!!");
+                game.setScreen(CatWarGame.gameScreen);
                 CatWarGame.gameScreen.soundManager.StopMenuMusics();
             }
             // Действие кнопки Settings
@@ -153,15 +134,15 @@ public class MenuScreen extends ScreenAdapter {
         // Отрисовка всех элементов главного меню
         batch.begin();
         // Фон
-        batch.draw(backGroundTexture, 0, 0, 0, srcy, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        batch.draw(backGroundTexture, 0, 0, 0, srcy, (int)(Gdx.graphics.getWidth() / mincoef), (int)(Gdx.graphics.getHeight() / mincoef));
         srcy += 2;
         // Логотип
         logoSprite.draw(batch);
         // Текст
-        standartFont.draw(batch, version, Gdx.graphics.getWidth() - 50, 20, 0, 1, false);
-        standartFont.draw(batch, commit, Gdx.graphics.getWidth() - 50, 40, 0, 1, false);
+        standartFont.draw(batch, version, Gdx.graphics.getWidth() / mincoef - 50, 20, 0, 1, false);
+        standartFont.draw(batch, commit, Gdx.graphics.getWidth() / mincoef - 50, 40, 0, 1, false);
         if (OnlineManager.getOnlineStatus()) {
-            standartFont.draw(batch, session, Gdx.graphics.getWidth() - 50, 60, 0, 1, false);
+            standartFont.draw(batch, session, Gdx.graphics.getWidth() / mincoef - 50, 60, 0, 1, false);
         }
         // Спрайты
         startSprite.draw(batch);
@@ -171,14 +152,6 @@ public class MenuScreen extends ScreenAdapter {
             exitSprite.draw(batch);
         }
         // Ожидание клика по кнопке
-
-        /*ShapeRenderer sr = new ShapeRenderer();
-        sr.setColor(Color.RED);
-        sr.setProjectionMatrix(camera.combined);
-        sr.begin(ShapeRenderer.ShapeType.Filled);
-        sr.rectLine(startSprite.getBoundingRectangle().getX(), startSprite.getBoundingRectangle().getY(), startSprite.getBoundingRectangle().getX() + startSprite.getBoundingRectangle().getWidth(), startSprite.getBoundingRectangle().getY() + startSprite.getBoundingRectangle().getHeight(), 1f);
-        sr.end();*/
-
         touch();
         batch.end();
     }
@@ -190,21 +163,17 @@ public class MenuScreen extends ScreenAdapter {
         // Рассчитываем коэффициент для масштабирование по горизонтали
         float koefY = (float) height / 480;
         // Находим меньший из этих коэффициентов
-        float mincoef = koefX > koefY ? koefY : koefX;
+        mincoef = koefX > koefY ? koefY : koefX;
         // Отрисовываем окно в соответствии с изменениями размера окна
         batch.getProjectionMatrix().setToOrtho2D(0, 0, width / mincoef, height / mincoef);
         camera.setToOrtho(false, width / mincoef, height / mincoef);
 
-        // Параметры логотипа
-        logoSprite.setOriginCenter();
-        logoSprite.setScale(0.8f);
-        logoSprite.setPosition(width / mincoef / 2 - logoSprite.getWidth() / 2, height / mincoef / 2 - logoSprite.getHeight() / 2);
-
-
-        //startSprite.setSize(startSprite.getWidth() * (width / 2000f), startSprite.getHeight() * (width / 2000f));
-        startSprite.setOriginCenter();
-        startSprite.setScale(1f);
-        startSprite.setPosition(width / mincoef / 2 - startSprite.getWidth() / 2, height / mincoef / 2 - startSprite.getHeight());
+        // Расположение кнопок
+        logoSprite.setPosition(width / mincoef / 2f - logoSprite.getWidth() / 2f, height / mincoef / 2f - logoSprite.getHeight() / 2.4f);
+        startSprite.setPosition(width / mincoef / 2f - startSprite.getWidth() / 2f, height / mincoef / 2f - startSprite.getHeight() / 2.0f);
+        settingsSprite.setPosition(width / mincoef / 2f - settingsSprite.getWidth() / 2f, height / mincoef / 2f - settingsSprite.getHeight() / 0.8f);
+        aboutSprite.setPosition(width / mincoef / 2f - aboutSprite.getWidth() / 2f, height / mincoef / 2f - aboutSprite.getHeight() / 0.5f);
+        exitSprite.setPosition(width / mincoef / 2f - exitSprite.getWidth() / 2f, height / mincoef / 2f - exitSprite.getHeight() / 0.38f);
     }
 
     @Override
