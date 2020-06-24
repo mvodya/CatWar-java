@@ -30,7 +30,7 @@ public class GameConfig {
     // Цвет врагов и бомб
     public static final Color enemyColor = new Color(0.92f,0.25f,0.29f,1f);
     // Цвет бонусов исцеления
-    public static final Color healColor = new Color( 0.016416f, 0.064367f, 0.432f, 1f);
+    public static final Color healColor = new Color( 0.29f, 0.25f, 0.92f, 1f);
     // Цвет бомб
     public static final Color bombColor = new Color(0.1f,0.1f,0.1f,1f);
 
