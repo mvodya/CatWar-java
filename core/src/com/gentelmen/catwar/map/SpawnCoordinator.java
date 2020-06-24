@@ -5,6 +5,7 @@ import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.GameObject;
 import com.gentelmen.catwar.objects.bonus.Bomb;
+import com.gentelmen.catwar.objects.bonus.HealthBonus;
 import com.gentelmen.catwar.objects.entity.EnemyTriship;
 import com.gentelmen.catwar.objects.entity.Megacat;
 import com.gentelmen.catwar.screens.GameScreen;
@@ -79,12 +80,17 @@ public class SpawnCoordinator {
             }
         }
 
-        if((int)(gameScreen.gameTime % (60/lvl)) == 0){
+        if((int)(gameScreen.gameTime % (30/lvl)) == 0){
             spawnPosition.y = GameConfig.gameHeight;
             spawnPosition.x = (float) MathUtils.random(3,45);
             spawnPosition.z = (float) MathUtils.random(3,45);
-            Bomb bomb = new Bomb(gameScreen,spawnPosition);
-            gameScreen.gameObjects.add(bomb);
+            if (MathUtils.random(1,3) == 1){
+                HealthBonus healthBonus = new HealthBonus(gameScreen,spawnPosition);
+                gameScreen.gameObjects.add(healthBonus);
+            } else {
+                Bomb bomb = new Bomb(gameScreen,spawnPosition);
+                gameScreen.gameObjects.add(bomb);
+            }
         }
    }
 

@@ -10,6 +10,7 @@ import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.SoundManager;
 import com.gentelmen.catwar.objects.Bullet;
 import com.gentelmen.catwar.objects.GameObject;
+import com.gentelmen.catwar.objects.bonus.HealthBonus;
 import com.gentelmen.catwar.objects.fx.BoomFX;
 import com.gentelmen.catwar.screens.GameScreen;
 
@@ -104,7 +105,32 @@ public class MegacatHead extends Entity {
     @Override
     protected void death() {
         spawnDerbits();
+        HealthBonus healthBonus;
         gameScreen.player.addScore(200 * (int)(gameScreen.gameTime / 30));
+        Vector3 position = getPosition();
+        position.y = GameConfig.gameHeight;
+        gameScreen.player.addScore(50 * (int)(gameScreen.gameTime / 30) + 50);
+        switch (GameConfig.difficulty){
+            case 0:
+                healthBonus = new HealthBonus(gameScreen, position);
+                gameScreen.gameObjects.add(healthBonus);
+                break;
+            case 1:
+                if(MathUtils.random(1,3) == 1){
+                    healthBonus = new HealthBonus(gameScreen, position);
+                    gameScreen.gameObjects.add(healthBonus);
+                }
+                break;
+            case 2:
+                int i = MathUtils.random(1,4);
+                switch (i){
+                    case 1:
+                        healthBonus = new HealthBonus(gameScreen,position);
+                        gameScreen.gameObjects.add(healthBonus);
+                        break;
+                }
+                break;
+        }
         body.harakiri();
         harakiri();
     }
