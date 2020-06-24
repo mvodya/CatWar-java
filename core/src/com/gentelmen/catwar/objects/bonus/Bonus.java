@@ -22,8 +22,6 @@ public class Bonus extends GameObject {
         // Контроль времени жизни бонуса
         lifetime += delta;
         if (lifetime > GameConfig.bonusLifeTime) {
-            BoomFX boomFX = new BoomFX(gameScreen, getPosition(), getRotation(), Color.CORAL);
-            gameScreen.gameObjects.add(boomFX);
             kill();
         }
         return super.tick(delta);
