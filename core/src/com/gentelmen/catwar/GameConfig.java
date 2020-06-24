@@ -4,7 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 
 public class GameConfig {
     /***   ВЕРСИЯ ИГРЫ                    ***/
-    public static final String gameVersion = "alpha 0.6.15";
+    public static final String gameVersion = "alpha 0.7.0";
     public static final String gameGitInfo = "{CI_INFO}";
 
     /***   Основные настройки игры        ***/
