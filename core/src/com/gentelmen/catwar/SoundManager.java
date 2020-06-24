@@ -97,7 +97,7 @@ public class SoundManager {
 
     public long Play(Sounds sounds, Vector3 position){
         long id;
-        pitch = 1.8f;
+        pitch = 1f;
         pan = 0.8f;
         volume = 0.015f;
         float distance = (float)Math.sqrt(Math.pow(CatWarGame.gameScreen.player.getPosition().x - position.x, 2) +
@@ -105,6 +105,8 @@ public class SoundManager {
                 Math.pow(CatWarGame.gameScreen.player.getPosition().z - position.z, 2));
         // Какая-нибудь формула расчета volume, pitch и pan из distance
         volume -= distance/10000;
+        if (volume > 0.2) volume = 0.1f;
+        if (volume <= 0) volume = 0;
         id = sounds.getSound().play(volume, pitch, pan);
         return 1;
     }
