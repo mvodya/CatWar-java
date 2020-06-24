@@ -54,6 +54,37 @@ public class OnlineManager {
         Gdx.net.sendHttpRequest(httpRequest, listener);
     }
 
+    // Регистрация рекорда
+    public static void registerRecord(String name, int score, int cat_kills, int triship_kills, int time, int difficult, int shots) {
+        // Если Online режим выключен
+        if (!GameConfig.onlineMode) {
+            onlineStatus = false;
+            return;
+        }
+
+        // Создаем запрос
+        HttpRequestBuilder requestBuilder = new HttpRequestBuilder();
+        // Генерируем запрос
+        String query = "query=recordreg&name=" + name + "&session=" + sessionKey + "&score=" + score + "&cat_kills="+ cat_kills + "&triship_kills=" + triship_kills + "&time=" + time + "&difficult=" + difficult + "&shots=" + shots;
+        Net.HttpRequest httpRequest = requestBuilder.newRequest().method(Net.HttpMethods.GET).url(GameConfig.onlineServiceURL).content(query).timeout(4000).build();
+        // Обработчик запроса
+        Net.HttpResponseListener listener = new Net.HttpResponseListener() {
+            @Override
+            public void handleHttpResponse(Net.HttpResponse httpResponse) { Gdx.app.log("ONLINE", "Sent record to online service"); }
+
+            @Override
+            public void failed(Throwable t) { Gdx.app.log("ONLINE", "Sent record to online service failed. " + t.getMessage()); }
+
+            @Override
+            public void cancelled() {
+                Gdx.app.log("ONLINE", "Sent record to online cancelled");
+            }
+        };
+
+        // Делаем запрос
+        Gdx.net.sendHttpRequest(httpRequest, listener);
+    }
+
     // Получение ключа сессии
     public static String getSessionKey() {
         if (onlineStatus)

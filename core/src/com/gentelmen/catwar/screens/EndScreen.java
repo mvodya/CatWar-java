@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Matrix4;
 import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.GameConfig;
+import com.gentelmen.catwar.OnlineManager;
 
 public class EndScreen extends ScreenAdapter implements InputProcessor{
 
@@ -150,7 +151,8 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
     @Override
     public boolean keyDown(int keycode) {
         if (keycode == Input.Keys.ENTER){
-            Gdx.app.log("ONLINE", "Inputted name: [" + nameString + "]");
+            // Записываем рекорд
+            OnlineManager.registerRecord(nameString, CatWarGame.gameScreen.player.getScore(), CatWarGame.gameScreen.spawnCoordinator.megacatKillCount, CatWarGame.gameScreen.spawnCoordinator.trishipKillCount, (int)CatWarGame.gameScreen.gameTime, GameConfig.difficulty, CatWarGame.gameScreen.player.shotsCount);
             game.setScreen(CatWarGame.menuScreen);
             CatWarGame.gameScreen.soundManager.sound_gameover.stop();
             return true;
