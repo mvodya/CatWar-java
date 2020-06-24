@@ -1,7 +1,10 @@
 package com.gentelmen.catwar.objects.bonus;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g3d.Model;
+import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
+import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.fx.BoomFX;
@@ -24,5 +27,20 @@ public class Bomb extends Bonus {
     @Override
     public float getColliderRadius() {
         return 1f;
+    }
+
+    // Выгрузка
+    @Override
+    public void dispose() {
+        // Отключена, модель общая, выгружать не надо
+        //super.dispose();
+    }
+
+    // Создание инстанса
+    @Override
+    public void setup() {
+        ModelBuilder modelBuilder = new ModelBuilder();
+        model = gameScreen.assetManager.get("models/bomb.g3dj", Model.class);
+        instance = new ModelInstance(model);
     }
 }
