@@ -26,9 +26,6 @@ public class Bonus extends GameObject {
         // Контроль времени жизни бонуса
         lifetime += delta;
         if (lifetime > GameConfig.bonusLifeTime) {
-            // Взрыв бонуса при столкновении
-            BoomFX boomFX = new BoomFX(gameScreen, getPosition(), getRotation(), Color.CORAL);
-            gameScreen.gameObjects.add(boomFX);
             // И уничтожение
             destroy();
             kill();
