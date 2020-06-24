@@ -29,6 +29,8 @@ public class Triship extends Entity {
 
     // Кулдаун стрельбы
     private float fireCooldownState = 0f;
+    // Количество сделанных выстрелов
+    public int shotsCount = 0;
 
     // Цвет игрока
     private Color color;
@@ -81,6 +83,7 @@ public class Triship extends Entity {
         GameObject bullet = new Bullet(gameScreen, getPosition(), getRotation(), color, enemyFire);
         gameScreen.gameObjects.add(bullet);
         fireSound();
+        shotsCount++;
 
         // Запускаем кулдаун
         fireCooldownState = GameConfig.bulletFireCooldown;
