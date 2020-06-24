@@ -32,7 +32,7 @@ public class GameConfig {
     // Цвет бонусов исцеления
     public static final Color bonusColor = new Color(0.8f, 0.7f, 0.2f, 1f);
     // Цвет бомб
-    public static final Color bombColor = new Color(0.8f,0.8f,0.8f,1f);
+    public static final Color bombColor = new Color(0.1f,0.1f,0.1f,1f);
 
     /***   Настройки геймплея             ***/
     // Высота полета всех воздушных существ
