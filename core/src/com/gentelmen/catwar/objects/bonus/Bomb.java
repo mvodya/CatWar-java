@@ -20,8 +20,6 @@ public class Bomb extends Bonus {
     @Override
     public void apply() {
         gameScreen.player.damage(2f);
-        BoomFX boomFX = new BoomFX(gameScreen, getPosition(), getRotation(), Color.CORAL);
-        gameScreen.gameObjects.add(boomFX);
     }
 
     @Override
@@ -42,5 +40,11 @@ public class Bomb extends Bonus {
         ModelBuilder modelBuilder = new ModelBuilder();
         model = gameScreen.assetManager.get("models/bomb.g3dj", Model.class);
         instance = new ModelInstance(model);
+    }
+
+    @Override
+    public void destroy() {
+        BoomFX boomFX = new BoomFX(gameScreen, getPosition(), getRotation(), Color.CORAL);
+        gameScreen.gameObjects.add(boomFX);
     }
 }

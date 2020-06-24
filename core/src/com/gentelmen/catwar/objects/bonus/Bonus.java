@@ -22,20 +22,21 @@ public class Bonus extends GameObject {
         // Контроль времени жизни бонуса
         lifetime += delta;
         if (lifetime > GameConfig.bonusLifeTime) {
-            BoomFX boomFX = new BoomFX(gameScreen, getPosition(), getRotation(), Color.CORAL);
-            gameScreen.gameObjects.add(boomFX);
+            destroy();
             kill();
         }
         return super.tick(delta);
     }
 
-    public void apply(){
-    }
+    public void apply() {}
+
+    public void destroy() {}
 
     @Override
     public void collision(GameObject other) {
         if (other instanceof Player) {
             apply();
+            destroy();
             kill();
         }
         super.collision(other);
@@ -45,5 +46,6 @@ public class Bonus extends GameObject {
     public float getColliderRadius() {
         return super.getColliderRadius();
     }
+
 
 }
