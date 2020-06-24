@@ -91,11 +91,10 @@ public class MenuScreen extends ScreenAdapter {
             exitSprite.setSize(exitSprite.getWidth() * (width / 2000f), exitSprite.getHeight() * (width / 2000f));
         } else {
             // Размеры кнопок (web)
-            startSprite.setSize(startSprite.getWidth() * (width / 3000f) - 35f, startSprite.getHeight() * (width / 2500f));
-            settingsSprite.setSize(settingsSprite.getWidth() * (width / 3000f) - 35f, settingsSprite.getHeight() * (width / 2500f));
-            aboutSprite.setSize(aboutSprite.getWidth() * (width / 3000f) - 35f, aboutSprite.getHeight() * (width / 2500f));
+            startSprite.setSize(startSprite.getWidth() * (width / 2500f) - 35f, startSprite.getHeight() * (width / 2500f));
+            settingsSprite.setSize(settingsSprite.getWidth() * (width / 2500f) - 35f, settingsSprite.getHeight() * (width / 2500f));
+            aboutSprite.setSize(aboutSprite.getWidth() * (width / 2500f) - 35f, aboutSprite.getHeight() * (width / 2500f));
         }
-
     }
 
     public void touch() {
