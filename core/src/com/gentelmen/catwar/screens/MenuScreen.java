@@ -83,18 +83,10 @@ public class MenuScreen extends ScreenAdapter {
 
         logoSprite.setScale(0.13f);
         // Параметры кнопок
-        if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
-            // Размеры кнопок (desktop)
-            startSprite.setSize(startSprite.getWidth() * 0.5f, startSprite.getHeight() * 0.5f);
-            settingsSprite.setSize(settingsSprite.getWidth() * (width / 2000f), settingsSprite.getHeight() * (width / 2000f));
-            aboutSprite.setSize(aboutSprite.getWidth() * (width / 2000f), aboutSprite.getHeight() * (width / 2000f));
-            exitSprite.setSize(exitSprite.getWidth() * (width / 2000f), exitSprite.getHeight() * (width / 2000f));
-        } else {
-            // Размеры кнопок (web)
-            startSprite.setSize(startSprite.getWidth() * (width / 3000f) - 35, startSprite.getHeight() * (width / 2500f));
-            settingsSprite.setSize(settingsSprite.getWidth() * (width / 3000f) - 35, settingsSprite.getHeight() * (width / 2500f));
-            aboutSprite.setSize(aboutSprite.getWidth() * (width / 3000f) - 35, aboutSprite.getHeight() * (width / 2500f));
-        }
+        startSprite.setSize(startSprite.getWidth() * 0.5f, startSprite.getHeight() * 0.5f);
+        settingsSprite.setSize(settingsSprite.getWidth() * 0.5f, settingsSprite.getHeight() * 0.5f);
+        aboutSprite.setSize(aboutSprite.getWidth() *0.5f, aboutSprite.getHeight() * 0.5f);
+        exitSprite.setSize(exitSprite.getWidth() * 0.5f, exitSprite.getHeight() * 0.5f);
     }
 
     public void touch() {
