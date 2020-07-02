@@ -15,6 +15,8 @@ public class GameUI extends UI {
     Texture img_health;
     // Текстура для тотбражения половинок хп
     TextureRegion regionlife;
+    // Текстура для паузы
+    Texture blackout;
     // Шрифт
     BitmapFont fontpoint, fontpause;
     // Выводимая инфа
@@ -26,6 +28,8 @@ public class GameUI extends UI {
         img_health = new Texture("images/health.png");
         // Настройка изображения половинки хп
         regionlife = new TextureRegion(img_health, 25, 50);
+        // Настройка текстуры для паузы
+        blackout = new Texture("images/blackout.png");
         // Настройка шрифта
         fontpoint = new BitmapFont(Gdx.files.internal("fonts/chava.fnt"), false);
         fontpoint.getData().setScale(1);
@@ -72,6 +76,7 @@ public class GameUI extends UI {
         inf_pause = "pause";
         if(gameScreen.gamePause){
             fontpause.draw(batch, inf_pause, Gdx.graphics.getWidth() / mincoef / 2f - 140, Gdx.graphics.getHeight() / mincoef / 2f);
+            batch.draw(blackout, 0, 0, Gdx.graphics.getWidth() / mincoef, Gdx.graphics.getHeight() / mincoef);
             //System.out.println();
         } else {
             // Отрисовка набранных очков
