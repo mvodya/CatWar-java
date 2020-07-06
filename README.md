@@ -6,4 +6,9 @@
 
 [[Гайд для тестеров]](https://git.frogling.com/gentlemens/catwar-java/-/wikis/Testing/how-to), [[Соглашение с тестером]](https://git.frogling.com/gentlemens/catwar-java/-/wikis/Testing/legal-info), [[Game Design Document]](https://git.frogling.com/gentlemens/catwar-java/uploads/f5238797df46d173f9a29fd81c5e0d81/CatWAR.pdf)
 
-TODO: Немного описания
+Получите свой личный треугольный корабль и спасите этот город от инопланетных котов-захватчиков!
+
+Вам предстоит:
+- Управлять нереально крутым треугольным кораблем
+- Сражаться против нереально умного ИИ, тоже управляющего треугольными кораблями
+- Уничтожать нереально тупых мегакотов
