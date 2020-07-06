@@ -23,7 +23,6 @@ public class NullObject extends GameObject {
         super(gameScreen);
         collisionRadius = radius;
         instance.transform.setToTranslation(position);
-        System.out.println(position);
     }
 
     // Пустая выгрузка (не нужна)
