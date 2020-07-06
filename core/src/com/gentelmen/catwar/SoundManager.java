@@ -7,6 +7,7 @@ import com.badlogic.gdx.math.Vector3;
 
 public class SoundManager {
 
+    // Звуки и музыка
     public Sound sound_fire;
     public Sound sound_enemy_fire;
     public Sound sound_cat_fire;
@@ -16,6 +17,7 @@ public class SoundManager {
     public Music sound_menu1;
     public Music sound_menu2;
     public Music anthem;
+    // Настройки звуков
     public float volume, pitch, pan;
     boolean[] music_play = new boolean[3];
     int id_stop = -1;
@@ -89,6 +91,7 @@ public class SoundManager {
         sounds.getSound().play(0.2f, 0.8f, 0.2f);
     }
 
+    // id возвращается, для того чтобы можно было восстановить звук по id(работает только с Sound)
     public long Play(Sounds sounds, float volume, float pitch, float pan){
         long id;
         id = sounds.getSound().play(volume, pitch, pan);
@@ -100,10 +103,10 @@ public class SoundManager {
         pitch = 1f;
         pan = 0.8f;
         volume = 0.015f;
+        // Расчет громкости звука в зависимости от расстояния
         float distance = (float)Math.sqrt(Math.pow(CatWarGame.gameScreen.player.getPosition().x - position.x, 2) +
                 Math.pow(CatWarGame.gameScreen.player.getPosition().y - position.y, 2) +
                 Math.pow(CatWarGame.gameScreen.player.getPosition().z - position.z, 2));
-        // Какая-нибудь формула расчета volume, pitch и pan из distance
         volume -= distance/10000;
         if (volume > 0.2) volume = 0.1f;
         if (volume <= 0) volume = 0;
@@ -111,6 +114,7 @@ public class SoundManager {
         return 1;
     }
 
+    // Музыка в главном меню
     public void PlayMainMenu(){
         for (int i = 0; i < Musics.values().length; i++){
             if (Musics.values()[i].music.isPlaying()) return;

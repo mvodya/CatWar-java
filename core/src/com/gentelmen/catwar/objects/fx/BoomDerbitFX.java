@@ -21,9 +21,11 @@ public class BoomDerbitFX extends FX{
 
     public BoomDerbitFX(GameScreen gameScreen, Vector3 position, Quaternion rotation, Color color, float up, float left) {
         super(gameScreen);
+        // Положение и угол взрва
         instance.transform.setToTranslation(position);
         instance.transform.rotate(rotation);
         instance.materials.get(0).set(ColorAttribute.createDiffuse(color));
+        // Разброс
         this.up = up;
         this.left = left;
         direction = new Vector3(up, left, 0.5f);
@@ -48,15 +50,16 @@ public class BoomDerbitFX extends FX{
 
     @Override
     public boolean tick(float delta) {
+        // Изменение координат частиц
         Vector3 position = getPosition();
         position.add(direction);
-        // Добавил if, чтобы уменьшить мерцание из-за MathUtils.random(-0.2f, 0.2f)
+        instance.transform.setTranslation(position);
+        // Смена цвета раз в 2 кадра
         if (r % 2 == 0) {
             instance.materials.get(0).set(ColorAttribute.createDiffuse(Color.YELLOW.r, Color.YELLOW.g - lifetimeDuration * lifetime * 1.5f + MathUtils.random(-0.2f, 0.2f), Color.YELLOW.b, Color.YELLOW.a));
             r++;
         }
         else r = 2;
-        instance.transform.setTranslation(position);
         lifetime += delta;
         if (lifetime > lifetimeDuration) kill();
         return super.tick(delta);
