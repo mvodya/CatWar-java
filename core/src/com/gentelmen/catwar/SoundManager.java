@@ -145,7 +145,7 @@ public class SoundManager {
         WhatsPlaying();
         for (int i = 0; i < Musics.values().length; i++){
             if (music_play[i]) {
-                Musics.values()[i].music.pause();
+                Musics.values()[i].music.stop();
                 id_stop = i;
             }
         }
