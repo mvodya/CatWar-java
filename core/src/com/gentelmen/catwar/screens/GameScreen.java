@@ -3,14 +3,12 @@ package com.gentelmen.catwar.screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
-import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.controllers.Controllers;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.PerspectiveCamera;
 import com.badlogic.gdx.graphics.g3d.Environment;
 import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.ModelBatch;
-import com.badlogic.gdx.graphics.g3d.ModelCache;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.environment.DirectionalLight;
 import com.badlogic.gdx.math.MathUtils;
@@ -22,7 +20,6 @@ import com.gentelmen.catwar.SoundManager;
 import com.gentelmen.catwar.map.GameMap;
 import com.gentelmen.catwar.map.SpawnCoordinator;
 import com.gentelmen.catwar.objects.GameObject;
-import com.gentelmen.catwar.objects.entity.Megacat;
 import com.gentelmen.catwar.objects.entity.Player;
 import com.gentelmen.catwar.objects.fx.FX;
 import com.gentelmen.catwar.ui.DebugUI;
@@ -136,6 +133,9 @@ public class GameScreen extends ScreenAdapter {
             // Удаляем итератор
             objectIterator.remove();
         }
+
+        // Создаем объекты коллизий на карте
+        gameMap.generateCollision(this);
 
         // Создаем игрока
         player = new Player(this, new Vector3(10, GameConfig.gameHeight, 10));

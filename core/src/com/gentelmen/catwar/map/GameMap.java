@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g3d.ModelCache;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.utils.Array;
 import com.gentelmen.catwar.GameConfig;
+import com.gentelmen.catwar.screens.GameScreen;
 
 /**
  * Занимается запуском композиторов (генерации и загрузки) и хранением кеша карты.
@@ -50,9 +51,15 @@ public class GameMap {
         cache.end();
     }
 
-    private void setupCollision() {
-        // TODO: Генерация и установка коллизии
-        // может эта стадия не понадобится, пока хз
+    // Генерация и установка коллизии
+    public void generateCollision(GameScreen gameScreen) {
+        // Перебор чанков
+        for(int z = 0; z < 50; z++) {
+            for (int x = 0; x < 50; x++) {
+                // Генерация коллизии для специальных объектов (например мостов)
+                gameScreen.gameObjects.addAll(specialBuildings.generateCollision(gameScreen, x, z));
+            }
+        }
     }
 
     public ModelCache getCache() {

@@ -5,6 +5,9 @@ import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
+import com.gentelmen.catwar.objects.GameObject;
+import com.gentelmen.catwar.objects.NullObject;
+import com.gentelmen.catwar.screens.GameScreen;
 
 /*
  * Генерирует специальные модельки, здания, мосты. По сути вся задача состоит в том, чтобы выбрать модель (на основании
@@ -38,5 +41,22 @@ public class SpecialBuildingsComposer extends MapComposer {
             instances.add(instance);
         }
         return instances;
+    }
+
+    // Возвращает объекты коллизий
+    @Override
+    public Array<GameObject> generateCollision(GameScreen gameScreen, int x, int z) {
+        Array<GameObject> collision = new Array<GameObject>();
+        // Мост
+        if (map[x][z] == 9) {
+            NullObject object = new NullObject(gameScreen, 10f, new Vector3(x * 5 + 7, 8f, z * 5));
+            collision.add(object);
+        }
+        // Мост с поворотом
+        if (map[x][z] == 8) {
+            NullObject object = new NullObject(gameScreen, 10f, new Vector3(x * 5, 8f, z * 5 + 7));
+            collision.add(object);
+        }
+        return collision;
     }
 }

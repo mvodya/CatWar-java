@@ -9,6 +9,7 @@ import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.objects.Bullet;
 import com.gentelmen.catwar.objects.GameObject;
+import com.gentelmen.catwar.objects.NullObject;
 import com.gentelmen.catwar.screens.GameScreen;
 
 /**
@@ -116,7 +117,7 @@ public class Triship extends Entity {
     public void collision(GameObject other) {
         super.collision(other);
         // Реализация эффекта магнита, при столкновении с кораблями или мегакэта
-        if (other instanceof Triship || other instanceof MegacatHead) {
+        if (other instanceof Triship || other instanceof MegacatHead || other instanceof NullObject) {
             Vector3 addition = getPosition();
             Vector3 otherPosition = other.getPosition();
 

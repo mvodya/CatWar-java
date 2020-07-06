@@ -7,6 +7,8 @@ import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.utils.Array;
 import com.gentelmen.catwar.GameConfig;
+import com.gentelmen.catwar.objects.GameObject;
+import com.gentelmen.catwar.screens.GameScreen;
 
 import java.util.Random;
 
@@ -59,4 +61,7 @@ public abstract class MapComposer {
 
     // Возвращает инстанс чанка (определяется уже у наследников)
     public Array<ModelInstance> generate(int x, int z) { return null; }
+
+    // Возвращает объекты коллизий
+    public Array<GameObject> generateCollision(GameScreen gameScreen, int x, int z) { return null; }
 }
