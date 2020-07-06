@@ -4,6 +4,9 @@ body {
 
   color: white;
   font-family: monospace;
+
+  -webkit-animation:mymove 35s linear infinite;
+  animation:mymove 35s linear infinite;
 }
 
 .footer {
@@ -21,4 +24,21 @@ a {
 
 a:hover {
   color: #eeeeee;
+}
+
+@-webkit-keyframes mymove {
+  from {
+      background-position: 0% 0%;
+  }
+  to {
+      background-position: 0% 1024px;
+  }
+}
+@keyframes mymove {
+  from {
+      background-position: 0% 0%;
+  }
+  to {
+      background-position: 0% 1024px;
+  }
 }
