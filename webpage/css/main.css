@@ -6,7 +6,7 @@ body {
   font-family: monospace;
 
   -webkit-animation:bgmove 35s linear infinite;
-  animation:bgmove 35s linear infinite;
+          animation:bgmove 35s linear infinite;
 }
 
 .footer {
@@ -39,5 +39,79 @@ a:hover {
   }
   to {
       background-position: 0% 1024px;
+  }
+}
+
+.logo {
+  position: relative;
+  text-align: center;
+}
+
+#splash {
+  text-align: center;
+  color: #ff0;
+  text-shadow: 1px 1px 0px #000;
+  position: absolute;
+  top: 60px;
+  right: 0px;
+  -webkit-animation: splash 0.25s;
+          animation: splash 0.25s;
+  -webkit-animation-direction: alternate;
+          animation-direction: alternate;
+  -webkit-animation-iteration-count: infinite;
+          animation-iteration-count: infinite;
+}
+
+@media (max-width: 390px) {
+  .logo {
+    margin-bottom: 50px;
+  }
+}
+
+@media (max-width: 500px) {
+  .logo {
+    margin-bottom: 20px;
+  }
+}
+
+@media (min-width: 576px) {
+  #splash {
+    font-size: small;
+    top: 60px;
+  }
+}
+
+@media (min-width: 992px) {
+  #splash {
+    font-size: large;
+    top: 70px;
+  }
+}
+
+@media (min-width: 1200px) {
+  #splash {
+    font-size: x-large;
+    top: 75px;
+  }
+}
+
+@-webkit-keyframes splash {
+  0% {
+    -webkit-transform: scale(0.875) rotate(-20deg);
+            transform: scale(0.875) rotate(-20deg);
+  }
+  100% {
+    -webkit-transform: scale(1) rotate(-20deg);
+            transform: scale(1) rotate(-20deg);
+  }
+}
+@keyframes splash {
+  0% {
+    -webkit-transform: scale(0.875) rotate(-20deg);
+            transform: scale(0.875) rotate(-20deg);
+  }
+  100% {
+    -webkit-transform: scale(1) rotate(-20deg);
+            transform: scale(1) rotate(-20deg);
   }
 }
