@@ -86,6 +86,7 @@ public class EnemyTriship extends Triship {
     // Смерть объекта
     @Override
     protected void death() {
+        int i;
         spawnDerbits();
         Vector3 position = getPosition();
         position.y = GameConfig.gameHeight;
@@ -98,17 +99,18 @@ public class EnemyTriship extends Triship {
                 }
                 break;
             case 1:
-                if(MathUtils.random(1,4) == 1){
+                i = MathUtils.random(1,20);
+                if(i == 1 || i ==2 || i == 3 || i == 4 || i == 5){
                     HealthBonus healthBonus = new HealthBonus(gameScreen, position);
                     gameScreen.gameObjects.add(healthBonus);
                 }
-                if(MathUtils.random(1,10) == 1){
+                if(i == 6 || i == 7){
                     Bomb bomb = new Bomb(gameScreen, position);
                     gameScreen.gameObjects.add(bomb);
                 }
                 break;
             case 2:
-                int i = MathUtils.random(1,4);
+                i = MathUtils.random(1,4);
                 switch (i){
                     case 1:
                         HealthBonus healthBonus = new HealthBonus(gameScreen,position);
