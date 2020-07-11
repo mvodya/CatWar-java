@@ -49,14 +49,13 @@ public class SpawnCoordinator {
 
     public void update() {
         // Массивы автоспавна
-        spawnPositionMegacat = new Vector3[5];
+        spawnPositionMegacat = new Vector3[4];
         spawnPositionTriship = new Vector3[5];
         // Заполнения массивов автоспавна
-        spawnPositionMegacat[0] = new Vector3(3f,0f,3f);
-        spawnPositionMegacat[1]= new Vector3(12f,0f,14f);
-        spawnPositionMegacat[2]= new Vector3(10f,0f,41f);
-        spawnPositionMegacat[3]= new Vector3(38f,0f,10f);
-        spawnPositionMegacat[4]= new Vector3(40f,0f,38f);
+        spawnPositionMegacat[0]= new Vector3(12f,0f,14f);
+        spawnPositionMegacat[1]= new Vector3(10f,0f,41f);
+        spawnPositionMegacat[2]= new Vector3(38f,0f,10f);
+        spawnPositionMegacat[3]= new Vector3(40f,0f,38f);
         spawnPositionTriship[0]= new Vector3(130f,10f, 110f);
         spawnPositionTriship[1]= new Vector3(65f,10f, 150f);
         spawnPositionTriship[2]= new Vector3(20f,10f, 150f);
