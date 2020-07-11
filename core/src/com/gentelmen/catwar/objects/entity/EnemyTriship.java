@@ -100,7 +100,7 @@ public class EnemyTriship extends Triship {
                 break;
             case 1:
                 i = MathUtils.random(1,20);
-                if(i == 1 || i ==2 || i == 3 || i == 4 || i == 5){
+                if(i == 1 || i == 2 || i == 3 || i == 4 || i == 5){
                     HealthBonus healthBonus = new HealthBonus(gameScreen, position);
                     gameScreen.gameObjects.add(healthBonus);
                 }

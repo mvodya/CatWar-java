@@ -99,7 +99,7 @@ public class SpawnCoordinator {
             }
             else {
                 // Больше рандома богу рандома
-                spawnPosition = spawnPositionMegacat[MathUtils.random(0,4)];
+                spawnPosition = spawnPositionMegacat[MathUtils.random(0,3)];
                 createMegacat();
             }
         }
