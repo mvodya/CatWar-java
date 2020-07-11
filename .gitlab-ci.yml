@@ -11,7 +11,8 @@ pages:
     - 'sed "s/{CI_INFO}/$CI_COMMIT_SHORT_SHA/g" core/src/com/gentelmen/catwar/GameConfig.java > core/src/com/gentelmen/catwar/GameConfig.java2 && mv core/src/com/gentelmen/catwar/GameConfig.java2 core/src/com/gentelmen/catwar/GameConfig.java'
     - 'cat core/src/com/gentelmen/catwar/GameConfig.java'
     - 'gradle --build-cache html:dist'
-    - 'mv html/build/dist public'
+    - 'mv webpage public'
+    - 'mv html/build/dist public/game'
   environment:
     name: test
     url: http://gentelmens.s.frogling.com/catwar-java
