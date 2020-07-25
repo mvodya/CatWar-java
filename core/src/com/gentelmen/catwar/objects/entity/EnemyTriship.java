@@ -91,6 +91,7 @@ public class EnemyTriship extends Triship {
         Vector3 position = getPosition();
         position.y = GameConfig.gameHeight;
         gameScreen.player.addScore(50 * (int)(gameScreen.gameTime / 30) + 50);
+
         switch (GameConfig.difficulty){
             case 0:
                 if(MathUtils.randomBoolean()){
@@ -108,6 +109,9 @@ public class EnemyTriship extends Triship {
                     Bomb bomb = new Bomb(gameScreen, position);
                     gameScreen.gameObjects.add(bomb);
                 }
+                if(MathUtils.randomBoolean()){
+                    gameScreen.player.addScoreHealth(2);
+                }
                 break;
             case 2:
                 i = MathUtils.random(1,4);
@@ -120,6 +124,9 @@ public class EnemyTriship extends Triship {
                         Bomb bomb = new Bomb(gameScreen,position);
                         gameScreen.gameObjects.add(bomb);
                         break;
+                }
+                if(MathUtils.randomBoolean()){
+                    gameScreen.player.addScoreHealth(1);
                 }
                 break;
         }

@@ -20,7 +20,7 @@ public class GameUI extends UI {
     // Шрифт
     BitmapFont fontpoint, fontpause;
     // Выводимая инфа
-    CharSequence inf_points, inf_time, inf_dif, inf_pause;
+    CharSequence inf_points, inf_time, inf_dif, inf_pause, inf_scoreHealth;
     float mincoef;
 
     public GameUI() {
@@ -73,6 +73,8 @@ public class GameUI extends UI {
                 inf_dif = "hard";
                 break;
         }
+        //
+        inf_scoreHealth = "Heal: " + gameScreen.player.getScoreHealth() + "/" + GameConfig.maxScoreHealth;
         inf_pause = "pause";
         if(gameScreen.gamePause){
             fontpause.draw(batch, inf_pause, Gdx.graphics.getWidth() / mincoef / 2f - 140, Gdx.graphics.getHeight() / mincoef / 2f);
@@ -83,8 +85,10 @@ public class GameUI extends UI {
             fontpoint.draw(batch, inf_points, 5, 50);
             // Отрисовка инфы о времени
             fontpoint.draw(batch, inf_time, 5, 70);
+            // Отрисовка количества отхилок
+            fontpoint.draw(batch,inf_scoreHealth,5,90);
             // Отрисовка инфы о уровне сложности
-            fontpoint.draw(batch,inf_dif,5,90);
+            fontpoint.draw(batch,inf_dif,5,110);
             // Цикл отрисовки целых хп
             for (int i = 0; i < lifes; i++) {
                 batch.draw(img_health, 50 * i, 0);

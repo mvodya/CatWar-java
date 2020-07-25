@@ -20,6 +20,7 @@ import com.gentelmen.catwar.screens.GameScreen;
 public class Player extends Triship implements InputProcessor, ControllerListener {
     // Игровые очки
     private int score;
+    private int scoreHealth;
 
     // Зажатие клавиш
     private boolean moveUp = false;
@@ -48,6 +49,7 @@ public class Player extends Triship implements InputProcessor, ControllerListene
     public Player(GameScreen gameScreen, Vector3 spawnPosition) {
         super(gameScreen, spawnPosition, GameConfig.playerHealth, GameConfig.playerSpeed, GameConfig.playerColor, false);
         score = 0;
+        scoreHealth = 0;
         canMove = true;
     }
 
@@ -198,6 +200,9 @@ public class Player extends Triship implements InputProcessor, ControllerListene
                 break;
             case Input.Keys.NUM_3:
                 GameConfig.difficulty = 2;
+                break;
+            case Input.Keys.H:
+                useHeal(2);
                 break;
         }
 
@@ -350,7 +355,7 @@ public class Player extends Triship implements InputProcessor, ControllerListene
     @Override
     public boolean damage(float value) {
         // Урон не наносится в режиме бога
-        if (godMode) return false;
+        if (isGod()) return false;
         // Если не бог - караем игрока
         return super.damage(value);
     }
@@ -358,8 +363,31 @@ public class Player extends Triship implements InputProcessor, ControllerListene
     // Возвращение текущего количества очков
     public int getScore() { return score; }
 
+    // Возвращение текущего количества очков для отхила
+    public int getScoreHealth() { return scoreHealth; }
+
     // Добавление очков
     public void addScore(int value) { score += value; }
+
+    // Добавление очков для отхиливания
+    public boolean addScoreHealth(int value) {
+        if (scoreHealth == GameConfig.maxScoreHealth) return false;
+        scoreHealth += value;
+        if (scoreHealth > GameConfig.maxScoreHealth) scoreHealth = GameConfig.maxScoreHealth;
+        return true;
+    }
+
+    // Отхилка
+    public boolean useHeal(int value) {
+        if(scoreHealth < 2) return false;
+        if(getHealth() == getMaxHealth()){
+            return false;
+        }
+        scoreHealth -= value;
+
+        heal(2);
+        return true;
+    }
 
     // Возвращает принадлежность друзьям
     @Override

@@ -4,7 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 
 public class GameConfig {
     /***   ВЕРСИЯ ИГРЫ                    ***/
-    public static final String gameVersion = "pre 0.9.0";
+    public static final String gameVersion = "pre 0.10.0";
     public static final String gameGitInfo = "{CI_INFO}";
 
     /***   Основные настройки игры        ***/
@@ -57,4 +57,6 @@ public class GameConfig {
     public static final float shipFriction = 0.99f;
     // Уровень сложности игры | 0 easy | 1 normal | 2 hard
     public static int difficulty = 1;
+    // Максимальное количество для отхила
+    public static int maxScoreHealth = 10;
 }

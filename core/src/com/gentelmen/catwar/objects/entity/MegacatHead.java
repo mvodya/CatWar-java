@@ -120,6 +120,7 @@ public class MegacatHead extends Entity {
         Vector3 position = getPosition();
         position.y = GameConfig.gameHeight;
         gameScreen.player.addScore(50 * (int)(gameScreen.gameTime / 30) + 50);
+        gameScreen.player.addScoreHealth(4);
         switch (GameConfig.difficulty){
             case 0:
                 healthBonus = new HealthBonus(gameScreen, position);
