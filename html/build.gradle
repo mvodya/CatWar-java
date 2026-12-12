@@ -1,82 +1,72 @@
-gwt {
-    gwtVersion='2.8.2' // Should match the gwt version used for building the gwt backend
-    maxHeapSize="1G" // Default 256m is not enough for gwt compiler. GWT is HUNGRY
-    minHeapSize="1G"
+// Match the GWT version used by the libGDX backend.
+def gwtVersion = '2.11.0'
+def moduleName = 'com.gentelmen.catwar.GdxDefinition'
 
-    src = files(file("src/")) // Needs to be in front of "modules" below.
-    modules 'com.gentelmen.catwar.GdxDefinition'
-    devModules 'com.gentelmen.catwar.GdxDefinitionSuperdev'
-    project.webAppDirName = 'webapp'
-
-    compiler {
-        strict = true;
-        disableCastChecking = true;
-    }
+configurations {
+    gwtCompiler
 }
 
-import org.wisepersist.gradle.plugins.gwt.GwtSuperDev
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx-backend-gwt:$gdxVersion"
+    implementation "com.badlogicgames.gdx-controllers:gdx-controllers-gwt:$controllersVersion"
 
-def HttpFileServer server = null
-def httpFilePort = 8080
-
-task startHttpServer () {
-    dependsOn draftCompileGwt
-
-    String output = project.buildDir.path + "/gwt/draftOut"
-
-    doLast {
-        copy {
-            from "webapp"
-            into output
-        }
-
-        copy {
-            from "war"
-            into output
-        }
-
-        server = new SimpleHttpFileServerFactory().start(new File(output), httpFilePort)
-
-        println "Server started in directory " + server.getContentRoot() + ", http://localhost:" + server.getPort()
-    }
+    // GWT translates Java sources, including the libraries used by the game.
+    gwtCompiler "org.gwtproject:gwt-dev:$gwtVersion"
+    gwtCompiler "com.badlogicgames.gdx:gdx:$gdxVersion:sources"
+    gwtCompiler "com.badlogicgames.gdx:gdx-backend-gwt:$gdxVersion:sources"
+    gwtCompiler "com.badlogicgames.gdx:gdx-box2d:$gdxVersion:sources"
+    gwtCompiler "com.badlogicgames.gdx:gdx-box2d-gwt:$gdxVersion:sources"
+    gwtCompiler "com.badlogicgames.gdx-controllers:gdx-controllers-core:$controllersVersion:sources"
+    gwtCompiler "com.badlogicgames.gdx-controllers:gdx-controllers-gwt:$controllersVersion:sources"
 }
 
-task superDev (type: GwtSuperDev) {
-    dependsOn startHttpServer
-    doFirst {
-        gwt.modules = gwt.devModules
-    }
+def gwtOutput = layout.buildDirectory.dir('gwt/out')
+def sources = files(sourceSets.main.java.srcDirs, project(':core').sourceSets.main.java.srcDirs)
+def gwtClasspath = sources + sourceSets.main.runtimeClasspath + configurations.gwtCompiler
+def port = providers.gradleProperty('httpPort').getOrElse('8080')
+
+tasks.register('compileGwt', JavaExec) {
+    mainClass = 'com.google.gwt.dev.Compiler'
+    classpath = gwtClasspath
+    maxHeapSize = '2g'
+    inputs.dir rootProject.file('core/assets')
+    outputs.dir gwtOutput
+    args '-war', gwtOutput.get().asFile, '-logLevel', 'ERROR', '-failOnError',
+         '-localWorkers', '2', '-sourceLevel', '11', moduleName
 }
 
-
-task dist(dependsOn: [clean, compileGwt]) {
-    doLast {
-        file("build/dist").mkdirs()
-        copy {
-            from "build/gwt/out"
-            into "build/dist"
-        }
-        copy {
-            from "webapp"
-            into "build/dist"
-            }
-        copy {
-            from "war"
-            into "build/dist"
-        }
-    }
+tasks.register('dist', Sync) {
+    group = 'build'
+    description = 'Build the static game in html/build/dist.'
+    from tasks.named('compileGwt')
+    from 'webapp'
+    exclude 'WEB-INF/**', 'soundmanager2-*.js'
+    into layout.buildDirectory.dir('dist')
 }
 
-task addSource {
-    doLast {
-        sourceSets.main.compileClasspath += files(project(':core').sourceSets.main.allJava.srcDirs)
-    }
+tasks.register('run', JavaExec) {
+    group = 'application'
+    description = 'Serve the compiled game on localhost (JDK 18+, default port 8080).'
+    dependsOn 'dist'
+    mainModule = 'jdk.httpserver'
+    args '-b', '127.0.0.1', '-p', port, '-d', layout.buildDirectory.dir('dist').get().asFile
 }
 
-tasks.compileGwt.dependsOn(addSource)
-tasks.draftCompileGwt.dependsOn(addSource)
+tasks.register('prepareSuperDev', Sync) {
+    from 'webapp'
+    exclude 'soundmanager2-*.js'
+    into layout.buildDirectory.dir('superDev')
+}
 
-sourceCompatibility = 1.7
-sourceSets.main.java.srcDirs = [ "src/" ]
-
-eclipse.project.name = appName + "-html"
+tasks.register('superDev', JavaExec) {
+    group = 'application'
+    description = 'Run the GWT development server with recompilation on reload.'
+    dependsOn 'prepareSuperDev'
+    mainClass = 'com.google.gwt.dev.DevMode'
+    classpath = gwtClasspath
+    maxHeapSize = '2g'
+    args '-war', layout.buildDirectory.dir('superDev').get().asFile,
+         '-bindAddress', '127.0.0.1', '-port', port, '-sourceLevel', '11',
+         '-startupUrl', 'index.html', "${moduleName}Superdev"
+}

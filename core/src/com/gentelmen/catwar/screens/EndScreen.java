@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.math.Matrix4;
 import com.gentelmen.catwar.CatWarGame;
 import com.gentelmen.catwar.GameConfig;
 import com.gentelmen.catwar.OnlineManager;
@@ -19,7 +18,7 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
     private TextureRegion back;
     int rotation, maxSymbols, timer;
 
-    Matrix4 normalProjection;
+    private float viewWidth, viewHeight;
 
     BitmapFont standartFont, bigFont, smallFont;
     CharSequence name, hint, hint2, inf_score, inf_difficulty, inf_time, title, warning;
@@ -27,9 +26,6 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
 
     public EndScreen(final CatWarGame game){
         this.game = game;
-
-        float width = Gdx.graphics.getWidth();
-        float height= Gdx.graphics.getHeight();
 
         batch = new SpriteBatch();
 
@@ -47,9 +43,6 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
 
         backTexture = new Texture(Gdx.files.internal("images/background.png"));
         back = new TextureRegion(backTexture);
-
-        // Матрица для выравнивания текста
-        normalProjection = new Matrix4().setToOrtho2D(0, 0, width,  height);
 
         title = "G a m e  O v e r";
         hint = "Only English and numbers without spaces";
@@ -94,27 +87,25 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
     @Override
     public void render(float delta) {
         rotation++;
-        float width = Gdx.graphics.getWidth()/32, height = Gdx.graphics.getHeight()/2;
-        normalProjection.setToOrtho2D(0, 0, Gdx.graphics.getWidth(),  Gdx.graphics.getHeight());
-        batch.setProjectionMatrix(normalProjection);
+        float width = viewWidth / 32, height = viewHeight / 2;
         batch.begin();
         // Фон экрана
-        batch.draw(back, 0, 0, Gdx.graphics.getWidth()/2, height, Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), 2, 2, rotation /4 + delta);
+        batch.draw(back, 0, 0, viewWidth/2, height, viewWidth, viewHeight, 2, 2, rotation /4 + delta);
         // Вывод текста
-        bigFont.draw(batch, title, Gdx.graphics.getWidth()/2.1f, Gdx.graphics.getHeight() - 40, 100, 1, false);
+        bigFont.draw(batch, title, viewWidth/2.1f, viewHeight - 40, 100, 1, false);
         smallFont.draw(batch, hint, width, height, 250, 1, false);
         standartFont.draw(batch, name, width, height - 20);
         standartFont.draw(batch, inf_score, width, height - 50);
         standartFont.draw(batch, inf_difficulty, width, height - 80);
         standartFont.draw(batch, inf_time, width, height - 110);
-        standartFont.draw(batch, hint2, Gdx.graphics.getWidth()/2.8f, Gdx.graphics.getHeight()/6);
+        standartFont.draw(batch, hint2, viewWidth/2.8f, viewHeight/6);
         if (timer != 0){
-            smallFont.draw(batch, warning, Gdx.graphics.getWidth()/3f, height);
+            smallFont.draw(batch, warning, viewWidth/3f, height);
             timer--;
         }
         else {
             warning = "";
-            smallFont.draw(batch, warning, Gdx.graphics.getWidth()/3, height);
+            smallFont.draw(batch, warning, viewWidth/3, height);
             timer = 0;
         }
         batch.end();
@@ -123,7 +114,13 @@ public class EndScreen extends ScreenAdapter implements InputProcessor{
 
     @Override
     public void resize(int width, int height) {
-        batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
+        if (width <= 0 || height <= 0) return;
+        // В узком окне оставляем место для заголовка и подсказок.
+        float scale = Math.min(1f, Math.min((float) width / GameConfig.screenWidth,
+                (float) height / GameConfig.screenHeight));
+        viewWidth = width / scale;
+        viewHeight = height / scale;
+        batch.getProjectionMatrix().setToOrtho2D(0, 0, viewWidth, viewHeight);
     }
 
     @Override
