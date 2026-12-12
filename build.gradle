@@ -7,6 +7,10 @@ allprojects {
     }
 
     repositories {
+        // Shared GitHub runners can hit Maven Central's rate limit.
+        if (providers.environmentVariable('GITHUB_ACTIONS').orNull == 'true') {
+            maven { url = uri('https://maven-central.storage-download.googleapis.com/maven2/') }
+        }
         mavenCentral()
     }
 }
