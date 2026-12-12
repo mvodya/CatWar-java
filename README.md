@@ -2,7 +2,7 @@
 
 ![catwar-logo](assets/catwar-logo.png)
 
-[[Открыть WEB игру]](https://mvodya.github.io/CatWar-java/game/) (обновляется автоматически)
+[[Открыть WEB игру]](https://mvodya.github.io/CatWar-java/)
 
 [[Game Design Document]](assets/CatWAR.pdf)
 

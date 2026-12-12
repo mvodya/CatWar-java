@@ -127,6 +127,11 @@ public class MenuScreen extends ScreenAdapter {
         session = OnlineManager.getSessionKey();
     }
 
+    // Отрисовка фона главного меню и титров
+    void drawBackground(SpriteBatch batch, int width, int height) {
+        batch.draw(backGroundTexture, 0, 0, 0, srcy, width, height);
+    }
+
     @Override
     public void render(float delta) {
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getBackBufferWidth(), Gdx.graphics.getBackBufferHeight());
@@ -134,7 +139,7 @@ public class MenuScreen extends ScreenAdapter {
         // Отрисовка всех элементов главного меню
         batch.begin();
         // Фон
-        batch.draw(backGroundTexture, 0, 0, 0, srcy, (int)(Gdx.graphics.getWidth() / mincoef), (int)(Gdx.graphics.getHeight() / mincoef));
+        drawBackground(batch, (int)(Gdx.graphics.getWidth() / mincoef), (int)(Gdx.graphics.getHeight() / mincoef));
         srcy += 2;
         // Логотип
         logoSprite.draw(batch);

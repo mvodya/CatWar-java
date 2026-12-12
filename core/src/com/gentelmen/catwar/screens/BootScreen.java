@@ -9,17 +9,10 @@ import com.badlogic.gdx.graphics.PerspectiveCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g3d.*;
-import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
-import com.badlogic.gdx.graphics.g3d.environment.DirectionalLight;
-import com.badlogic.gdx.graphics.g3d.shaders.DefaultShader;
-import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
-import com.badlogic.gdx.graphics.g3d.utils.DefaultTextureBinder;
-import com.badlogic.gdx.graphics.g3d.utils.RenderContext;
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
 import com.gentelmen.catwar.CatWarGame;
+import com.gentelmen.catwar.ui.HatRenderer;
 
 /**
  * Отображение <s>прикольного</s> логотипа при старте программы
@@ -32,18 +25,11 @@ public class BootScreen extends ScreenAdapter {
     public PerspectiveCamera camera;
     private Vector3 startCameraPosition = new Vector3(0f, 3f, 0f);
 
-    // Освещение / окружение
-    public Environment environment;
-    // Отрисовка с шейдером
-    public Renderable renderable;
-    public RenderContext renderContext;
-
     // Отрисовка 2D для логотипа
     private SpriteBatch batch;
 
     // Джентельменская шляпа
-    public ModelInstance hat;
-    public Shader hatShader;
+    private final HatRenderer hatRenderer;
 
     // Время для анимаций
     private float timer = 0f;
@@ -59,14 +45,11 @@ public class BootScreen extends ScreenAdapter {
 
     float metawait = 0f;
 
-    public BootScreen(CatWarGame game) {
+    public BootScreen(CatWarGame game, HatRenderer hatRenderer) {
         this.game = game;
 
-        // Создаем окружение (свет)
-        environment = new Environment();
-        // Общий свет
-        environment.set(new ColorAttribute(ColorAttribute.AmbientLight, 0.4f, 0.4f, 0.4f, 1f));
-        environment.add(new DirectionalLight().set(0.8f, 0.8f, 0.8f, -1f, -0.8f, -0.2f));
+        // Инициализация джентельменской шляпы
+        this.hatRenderer = hatRenderer;
 
         // Отрисовка 2D для логотипа
         batch = new SpriteBatch();
@@ -80,20 +63,6 @@ public class BootScreen extends ScreenAdapter {
         startTexture = new Texture(Gdx.files.internal("images/any_key_start.png"));
         startSprite = new Sprite(startTexture);
         startSprite.setAlpha(0f);
-
-        // Инициализация джентельменской шляпы
-        hat = new ModelInstance(game.gameScreen.assetManager.get("models/gentlemen-hat.g3dj", Model.class));
-
-        renderable = new Renderable();
-        hat.model.getNode("hat").parts.get(0).setRenderable(renderable);
-        renderable.environment = environment;
-        renderable.worldTransform.idt();
-
-        renderContext = new RenderContext(new DefaultTextureBinder(DefaultTextureBinder.LRU, 1));
-        String vert = Gdx.files.internal("shaders/hat.vertex.glsl").readString();
-        String frag = Gdx.files.internal("shaders/hat.fragment.glsl").readString();
-        hatShader = new DefaultShader(renderable, new DefaultShader.Config(vert, frag));
-        hatShader.init();
 
         // Создаем камеру
         camera = new PerspectiveCamera(67, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -152,8 +121,7 @@ public class BootScreen extends ScreenAdapter {
             }
         }
 
-        angle += delta * 10;
-        renderable.worldTransform.setToRotation(Vector3.Y, angle * 1.5f);
+        angle += delta * 15f;
 
         // Быстрый пропуск
         if (Gdx.input.isKeyPressed(Input.Keys.ESCAPE)) {
@@ -166,13 +134,7 @@ public class BootScreen extends ScreenAdapter {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
 
         // Начало отрисовки c шейдером
-        renderContext.begin();
-
-        hatShader.begin(camera, renderContext);
-        hatShader.render(renderable);
-        hatShader.end();
-
-        renderContext.end();
+        hatRenderer.draw(camera, angle, 0f);
         // Конец отрисовки
 
         // Начало отрисовки логотипа
@@ -217,8 +179,9 @@ public class BootScreen extends ScreenAdapter {
 
     @Override
     public void dispose() {
-        hatShader.dispose();
-        hat.model.dispose();
+        digTexture.dispose();
+        startTexture.dispose();
+        batch.dispose();
     }
 
 
