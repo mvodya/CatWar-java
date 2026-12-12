@@ -89,7 +89,7 @@ public class BootScreen extends ScreenAdapter {
         renderable.environment = environment;
         renderable.worldTransform.idt();
 
-        renderContext = new RenderContext(new DefaultTextureBinder(DefaultTextureBinder.WEIGHTED, 1));
+        renderContext = new RenderContext(new DefaultTextureBinder(DefaultTextureBinder.LRU, 1));
         String vert = Gdx.files.internal("shaders/hat.vertex.glsl").readString();
         String frag = Gdx.files.internal("shaders/hat.fragment.glsl").readString();
         hatShader = new DefaultShader(renderable, new DefaultShader.Config(vert, frag));
@@ -162,7 +162,7 @@ public class BootScreen extends ScreenAdapter {
         }
 
         // Чистим кадр
-        Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        Gdx.gl.glViewport(0, 0, Gdx.graphics.getBackBufferWidth(), Gdx.graphics.getBackBufferHeight());
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
 
         // Начало отрисовки c шейдером

@@ -1,1 +1,4 @@
-include 'desktop', 'html', 'core'
+rootProject.name = 'CatWar-java'
+
+// The legacy GWT build needs a separate migration to Gradle 9.
+include 'core', 'desktop'

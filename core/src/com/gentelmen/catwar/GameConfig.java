@@ -9,7 +9,7 @@ public class GameConfig {
 
     /***   Основные настройки игры        ***/
     // Режим online
-    public static final boolean onlineMode = true;
+    public static final boolean onlineMode = false;
     // Сайт с online сервисом
     public static final String onlineServiceURL = "http://catwar.t.frogling.com";
     // Размер окна при старте
