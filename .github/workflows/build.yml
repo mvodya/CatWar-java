@@ -1,0 +1,60 @@
+name: Build Cat WAR
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Stamp the game with the commit ID
+        run: |
+          config=core/src/com/gentelmen/catwar/GameConfig.java
+          sed "s/{CI_INFO}/${GITHUB_SHA:0:8}/g" "$config" > "$RUNNER_TEMP/GameConfig.java"
+          mv "$RUNNER_TEMP/GameConfig.java" "$config"
+
+      - name: Build desktop and web
+        run: ./gradlew --no-daemon build :desktop:dist :html:dist
+
+      - name: Assemble and check the static site
+        run: |
+          mkdir -p build/site/game
+          cp -R webpage/. build/site/
+          cp -R html/build/dist/. build/site/game/
+          test -s build/site/index.html
+          test -s build/site/game/index.html
+          test -s build/site/game/html/html.nocache.js
+          test -s build/site/game/assets/assets.txt
+
+      - name: Upload desktop JAR
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: catwar-desktop
+          path: desktop/build/libs/*-dist.jar
+          if-no-files-found: error
+
+      - name: Upload static site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: catwar-web
+          path: build/site/
+          if-no-files-found: error
